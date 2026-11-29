@@ -1,7 +1,7 @@
 ---
 title: Zakaj takrat?
 question: Obrestne mere, ne ChatGPT
-minutes: 2
+minutes: 2.5
 owner: A
 ---
 ## Odpuščanja so prišla za dražjim denarjem
@@ -21,6 +21,16 @@ Pol leta po prvem zvišanju obrestne mere je bilo napovedi **15-krat več** kot 
 {{figure: 2w_pred_po}}
 
 {{govor: Pogosto slišimo, da je odpuščanja povzročila umetna inteligenca. Naši podatki tega ne kažejo: ko je izšel ChatGPT, je bil val že na vrhu in se ni povečal. Skok po zvišanju obrestne mere je bil večji kot pri 95 odstotkih vseh drugih datumov, ki smo jih preizkusili. To pa je opis, ne dokaz vzroka: obrestna mera ni bila edino, kar se je takrat spremenilo.}}
+
+---
+
+## Je vsaka država sledila svoji centralni banki?
+
+Češka, Madžarska, Poljska in Romunija so obresti dvignile že leta 2021, skoraj leto pred evrsko območje. Prosta delovna mesta v IT pa so v obeh skupinah držav dosegla vrh **v istem četrtletju**, v začetku leta 2022.
+
+{{figure: 2w_drzave}}
+
+{{govor: To je hipoteza G, zapisana vnaprej. Če bi zaposlovanje v IT sledilo domači centralni banki, bi države, ki so obresti dvignile prej, morale prej nehati iskati ljudi. Tega ne vidimo: povezave med domačo obrestno mero in prostimi delovnimi mesti ne najdemo, p je 0,52, zato hipoteza ni potrjena. To ne pomeni, da obresti niso pomembne. Pomeni, da je val zadel vse države hkrati, kot en skupen sunek: Fed, ECB in svetovni tehnološki cikel. Zato je v Evropi prišel takrat kot v ZDA, ne takrat, ko je obresti dvignila domača banka.}}
 
 ---
 

@@ -29,7 +29,8 @@ def test_every_figure_the_story_can_show_has_sources():
     from analysis import compare_viz, hypotheses_viz, viz, viz_text_geo
     names = figure_names_in(viz) | figure_names_in(viz_text_geo) | figure_names_in(compare_viz) | figure_names_in(hypotheses_viz)
     builders = {"analysis.compare_text_geo": "build_figures", "analysis.hypotheses2_b": "build_figures_b",
-                "analysis.web_figures_a": "build_web_figures", "analysis.web_figures_b": "build_web_figures"}
+                "analysis.web_figures_a": "build_web_figures", "analysis.web_figures_b": "build_web_figures",
+                "analysis.hypotheses23_viz": "build_figures"}
     for mod, func in builders.items():                            # later modules (Stream B's, the website's), once they exist
         try:
             names |= figure_names_in(importlib.import_module(mod), func)

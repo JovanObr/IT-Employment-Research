@@ -136,7 +136,8 @@ FIGURE_SOURCES = {
     "4w_porocila": [_LAYOFFS, "data/raw/sec_company_matches.csv"],       # earnings dates: SEC 8-K filings (item 2.02), named in the text
     "6w_register": ["data/raw/surs_0700921S.csv", "data/raw/eurostat_isoc_sks_itspt.csv"],
     "7w_hipoteze": ["data/raw/sec_headcount.csv", _LAYOFFS, "data/processed/event_study_events.csv", "data/raw/eurostat_isoc_sks_itspt.csv",
-                    "data/raw/bls_qcew_areas_it_industries.csv", "data/raw/surs_0700921S.csv"],
+                    "data/raw/bls_qcew_areas_it_industries.csv", "data/raw/surs_0700921S.csv",
+                    "data/raw/eurostat_jvs_q_nace2.csv", "data/raw/eurostat_irt_st_m.csv"],
     # notebook 11, round 2 hypotheses and the Slovenia check, Stream B (analysis/hypotheses2_b.py build_figures_b)
     "11a2_dohitevanje": ["data/raw/eurostat_isoc_sks_itspt.csv"],
     "11f_obali": ["data/processed/metro_map_data.csv"],

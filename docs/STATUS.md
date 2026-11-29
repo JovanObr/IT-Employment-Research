@@ -168,3 +168,16 @@ Website (Slovenian): `web/`, built into a self-contained `web/dist/` (GitHub Pag
   same (lags 0/2, without SI, all industries, leave-one-out). Descriptive: ICT vacancies peaked in 2022Q1 in both the early hikers and the
   ECB-rate countries. Dossier `docs/methods/G.md` (facts block for Jovan), figure `2w_drzave`, chapter 6 screen for H, `web/data/b.md` and
   `web/background/b.md` rows. Not done: a human read-through of the Slovenian text, rehearsal of chapter 6 at 3 minutes.
+- 2026-11-29 (A): review of G (Stream B). Registration `849b2ea` precedes the run `837ac39`; design checks and synthetic calibration are
+  disclosed (wild cluster bootstrap holds about 5 %, CR1 t over-rejects 13-21 %). Result b = +0.024 (CR1 interval -0.048 to +0.097),
+  wild p = 0.516, so **G not supported**; round 3 Holm: H 0.0002, G 0.516. Not yet recomputed independently (the Eurostat files are on
+  Petar's machine; Jovan to run `python collect.py --sources eurostat_g`, then compare hashes). Chapter 2 gets the G screen (2 -> 2.5 min,
+  total 16 of 20); `7w_hipoteze` re-exported with round 3 complete (3 of 10 supported); display fix in `2w_drzave` (subtitle and the
+  blue label were cut off; rebuilt from the results file, data unchanged); `7w_hipoteze` sources list the two new Eurostat files.
+- 2026-11-29 (A): **G recomputed independently**: the Eurostat files downloaded on Jovan's machine have the same SHA-256 as in
+  `reports/hypotheses3_b_results.json`; b = +0.02433 and CR1 se 0.03523 reproduced exactly with separate code (wild bootstrap p not re-run).
+- 2026-11-29 (A): **Notebook 11** `notebooks/11_hipoteze2_SL.ipynb` (+ `reports/11_hipoteze2_SL.html`): rounds 2 and 3 as two families
+  (Holm m = 4 and m = 2), all three rounds summarised (3 of 10 supported: C2, E, H), one section per hypothesis with figure, four explanation
+  parts and sources; Stream B's A2, F and Slovenia figures from `hypotheses2_b.build_figures_b` (their "decided in notebook 11" sentence is
+  replaced by the verdict). Module `analysis/hypotheses23_viz.py` reads only the results files (H's figure also needs the SURS file);
+  tests `tests/test_hypotheses23_viz.py`; figure names shared with the website, so no new `FIGURE_SOURCES` rows.

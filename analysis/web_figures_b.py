@@ -240,7 +240,7 @@ def fig_countries(g: dict) -> go.Figure:
     fig.add_trace(go.Scatter(x=x, y=s["vac_euro"].round(2), mode="lines+markers", name="države z obrestno mero ECB",
                              line=dict(color=ROLE["contrast"], width=3), hovertemplate="%{x|%Y}: %{y:.1f} %<extra>evro</extra>"))
     _layout(fig, 480)
-    wt.direct_labels(fig)
+    wt.direct_labels(fig, fmt=lambda name, y: "Češka, Madžarska,<br>Poljska, Romunija" if name.startswith("Češka") else "obresti ECB")
     for d, label, side in (("2021-06-22", "prve podražitve<br>(Češka, Madžarska)", "right"), ("2022-07-21", "prva podražitev<br>ECB", "left")):
         fig.add_shape(type="line", x0=d, x1=d, y0=0, y1=1, yref="paper", line=dict(color=PALETTE["grey"], width=1, dash="dot"))
         fig.add_annotation(x=d, y=0.03, yref="paper", text=label, showarrow=False, xanchor=side, yanchor="bottom",
@@ -252,7 +252,7 @@ def fig_countries(g: dict) -> go.Figure:
     head = ("Kjer so obresti dvignili prej, je povpraševanje po kadrih IKT upadlo prej" if supported else
             (f"Prosta mesta v IKT so povsod začela padati leta {peak_e[:4]}, ne glede na to, kdaj so dvignili obresti"
              if peak_e == peak_u else "Povpraševanje po kadrih IKT ni sledilo lastni centralni banki"))
-    wt.title(fig, head, "stopnja prostih delovnih mest v informacijskih in komunikacijskih dejavnostih (%), povprečje držav v skupini (z obrestno mero ECB: 19 držav z evrom, Hrvaška in Bolgarija)")
+    wt.title(fig, head, "prosta delovna mesta v IKT (%), povprečje držav; »obresti ECB« = države z evrom, Hrvaška, Bolgarija")
     fig.update_layout(yaxis=dict(title="prosta delovna mesta (%)", rangemode="tozero"),
                       xaxis=dict(title="", range=[_qdate(s["quarter"].iloc[0])[:7] + "-01", f"{int(s['quarter'].iloc[-1][:4]) + 1}-09-01"]))
     return fig
