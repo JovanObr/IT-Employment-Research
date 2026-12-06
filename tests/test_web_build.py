@@ -46,10 +46,12 @@ def test_a_correct_site_has_no_errors(tmp_path):
     assert r.errors == [] and r.minutes == 5
 
 
-def test_time_budget_warns_above_15_and_fails_above_20(tmp_path):
+def test_time_budget_warns_above_15_and_fails_above_17(tmp_path):
+    ok = wb.check(site(tmp_path / "o", {"01_a": ch(7.5), "02_b": ch(7.5)}), sources=SOURCES)
+    assert ok.errors == [] and ok.warnings == []
     w = wb.check(site(tmp_path / "w", {"01_a": ch(8), "02_b": ch(8)}), sources=SOURCES)
     assert w.errors == [] and any("16" in x for x in w.warnings)
-    e = wb.check(site(tmp_path / "e", {"01_a": ch(11), "02_b": ch(10)}), sources=SOURCES)
+    e = wb.check(site(tmp_path / "e", {"01_a": ch(9), "02_b": ch(8.5)}), sources=SOURCES)
     assert any("time budget" in x for x in e.errors)
 
 

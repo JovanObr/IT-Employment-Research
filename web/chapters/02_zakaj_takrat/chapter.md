@@ -1,7 +1,7 @@
 ---
 title: Zakaj takrat?
 question: Obrestne mere, ne ChatGPT
-minutes: 2.5
+minutes: 2
 owner: A
 ---
 ## Odpuščanja so prišla za dražjim denarjem
@@ -24,16 +24,6 @@ Pol leta po prvem zvišanju obrestne mere je bilo napovedi **15-krat več** kot 
 
 ---
 
-## Je vsaka država sledila svoji centralni banki?
-
-Češka, Madžarska, Poljska in Romunija so obresti dvignile že leta 2021, skoraj leto pred evrsko območje. Prosta delovna mesta v IT pa so v obeh skupinah držav dosegla vrh **v istem četrtletju**, v začetku leta 2022.
-
-{{figure: 2w_drzave}}
-
-{{govor: To je hipoteza G, zapisana vnaprej. Če bi zaposlovanje v IT sledilo domači centralni banki, bi države, ki so obresti dvignile prej, morale prej nehati iskati ljudi. Tega ne vidimo: povezave med domačo obrestno mero in prostimi delovnimi mesti ne najdemo, p je 0,52, zato hipoteza ni potrjena. To ne pomeni, da obresti niso pomembne. Pomeni, da je val zadel vse države hkrati, kot en skupen sunek: Fed, ECB in svetovni tehnološki cikel. Zato je v Evropi prišel takrat kot v ZDA, ne takrat, ko je obresti dvignila domača banka.}}
-
----
-
 {{poudarek: Val odpuščanj se je začel **po** zvišanju obrestne mere, ne ob izidu ChatGPT. Uradna statistika odpuščanj v celotnem informacijskem sektorju ZDA pa se skoraj ni premaknila (1,17 % zaposlenih na mesec prej, 1,15 % potem).}}
 
-{{govor: Zadnja številka je pomembna, da ne pretiravamo. Napovedi so zadele znana tehnološka podjetja, ki so v novicah. Celoten informacijski sektor je veliko večji, in tam je mesečna stopnja odpuščanj ostala skoraj enaka. Vir je uradna raziskava JOLTS ameriškega statističnega urada.}}
+{{govor: Zadnja številka je pomembna, da ne pretiravamo. Napovedi so zadele znana tehnološka podjetja, ki so v novicah. Celoten informacijski sektor je veliko večji, in tam je mesečna stopnja odpuščanj ostala skoraj enaka. Vir je uradna raziskava JOLTS ameriškega statističnega urada. Še to: tudi v Evropi je val prišel hkrati v vseh državah, ne takrat, ko je obresti dvignila domača centralna banka (hipoteza G); bil je en skupen sunek.}}

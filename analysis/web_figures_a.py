@@ -82,6 +82,8 @@ def prepare_web_data() -> dict:
            "panel": panel, "challenger": cp.challenger_compare(ev), "results": load_results()}
     if (ROOT / "data" / "raw" / "surs_0700921S.csv").exists():
         out["slovenia"] = slovenia_series()
+    out["e_timing"] = e_timing()
+    out["h_calibration"] = h_calibration()
     heads = load_headcount()
     if heads is not None:
         boom = cs.run_h3(d["fin"], d["revenue"], d["universe"], d["matches"], ev)["used"]
@@ -207,14 +209,15 @@ def fig_hiring(h: dict) -> go.Figure:
 def fig_c2(c2: dict) -> go.Figure:
     p = c2["primary"]
     vals = [100 * np.expm1(p["median_not"]), 100 * np.expm1(p["median_announced"])]
-    names = [f"brez napovedi<br>({p['n_not']} podjetje-let)", f"z napovedjo odpuščanj<br>({p['n_announced']} podjetje-let)"]
+    # One case = one company in one year (a company with reports for 2024 and 2025 counts twice), hence "primerov", not "podjetij".
+    names = [f"brez napovedi<br>({p['n_not']} primerov)", f"z napovedjo odpuščanj<br>({p['n_announced']} primerov)"]
     fig = go.Figure(go.Bar(x=names, y=vals, marker_color=[wt.ROLE["context"], wt.ROLE["loss"]],
                            text=[("+" if v > 0 else "") + _fmt(v, 1) + " %" for v in vals], textposition="outside",
-                           hovertemplate="%{x}<br>srednja sprememba: %{y:.1f} %<extra></extra>"))
+                           hovertemplate="%{x}<br>mediana spremembe: %{y:.1f} %<extra></extra>"))
     fig.add_hline(y=0, line=dict(color=PALETTE["ink"], width=1))
     _layout(fig, height=460)
     wt.title(fig, "Kdor je napovedal odpuščanja, je imel konec leta res manj zaposlenih",
-             "srednja sprememba števila zaposlenih v letu napovedi (letna poročila 10-K), tehnološka podjetja v ZDA, 2024 in 2025")
+             f"mediana spremembe zaposlenih v letu (10-K); primer = eno podjetje v enem letu, {p['n_rows']} primerov iz {p['n_companies']} podjetij")
     lo = min(vals)
     fig.update_yaxes(title_text="sprememba zaposlenih (%)", range=[min(-6, lo * 1.5), max(3, max(vals) * 2.5)])
     return fig
@@ -267,6 +270,114 @@ def fig_register(d: dict) -> go.Figure:
     return fig
 
 
+
+# ---------------------------------------------------------------------------------------- chapter 4, deep dive E
+E_SPAN = 15          # business days shown either side of the nearest earnings release
+
+
+def _bday_offset(day, releases) -> int:
+    """Signed business days from the nearest release to `day` (0 = release day, +1 = next business day); an announcement exactly between two releases counts as after the earlier one (positive)."""
+    o = [int(np.busday_count(r, day)) if day >= r else -int(np.busday_count(day, r)) for r in releases]
+    return min(o, key=lambda x: (abs(x), -x))
+
+
+def e_timing(span: int = E_SPAN) -> dict:
+    """E's sample (as registered: analysis.hypotheses2_a.event_table) by business day relative to the nearest earnings release.
+    observed[k] = announcements k business days from a release; expected[k] = the same count if each announcement fell on a random business
+    day of its own year (exact: share of that year's business days at offset k, summed over announcements). Also the steps from the
+    whole tracker to the test sample. Only counts leave this function."""
+    from analysis import causes as cs
+    from analysis import hypotheses2_a as h2
+    d = cs.load_inputs()
+    ev, matches = d["events"], d["matches"]
+    ann = h2.announcements(ev, matches)
+    period = ann[(ann["date"] >= pd.Timestamp(h2.E_START)) & (ann["date"] <= pd.Timestamp(h2.E_END))]
+    rel = h2.load_releases(sorted(ann["cik"].unique()))
+    t = h2.event_table(ann, rel)
+    obs, exp = np.zeros(2 * span + 1), np.zeros(2 * span + 1)
+    for e in t.itertuples(index=False):
+        rels = [h2._bday(r) for r in rel[e.cik] if int(r[:4]) in (e.year - 1, e.year, e.year + 1)]
+        k = _bday_offset(np.datetime64(e.date.date()), rels)
+        if abs(k) <= span:
+            obs[k + span] += 1
+        days = np.arange(np.datetime64(f"{e.year}-01-01"), np.datetime64(f"{e.year + 1}-01-01"))
+        days = days[np.is_busday(days)]
+        ks = np.array([_bday_offset(x, rels) for x in days])
+        inside = np.abs(ks) <= span
+        exp += np.bincount(ks[inside] + span, minlength=2 * span + 1) / len(days)
+    funnel = {"rows": len(ev), "matched_rows": int(ev["company"].isin(matches["layoffs_company"].dropna()).sum()),
+              "unique": len(ann), "period": len(period), "usable": len(t), "near": int(t["near"].sum()), "expected_near": float(t["p"].sum())}
+    return {"offsets": list(range(-span, span + 1)), "observed": obs.tolist(), "expected": exp.tolist(), "funnel": funnel}
+
+
+def fig_heartbeat(et: dict) -> go.Figure:
+    k, obs, exp = et["offsets"], np.array(et["observed"]), np.array(et["expected"])
+    peak = int(np.argmax(obs))
+    colors = [wt.ROLE["main"] if -3 <= x <= 3 else wt.ROLE["muted"] for x in k]
+    fig = go.Figure([
+        go.Bar(x=k, y=obs, name="napovedi", marker_color=colors, hovertemplate="%{x:+d} delovnih dni: %{y:.0f} napovedi<extra></extra>"),
+        go.Scatter(x=k, y=exp, name="če bi bil dan naključen", mode="lines", line=dict(color=wt.ROLE["contrast"], width=3, dash="dash"),
+                   hovertemplate="%{x:+d}: pričakovano %{y:.1f}<extra>naključni dan</extra>")])
+    fig.add_vrect(x0=-3.5, x1=3.5, fillcolor=PALETTE["light_grey"], opacity=0.35, line_width=0, layer="below")
+    _layout(fig, height=480)
+    ratio = obs[peak] / exp[peak]
+    wt.title(fig, f"Na dan poročila o poslovanju {_fmt(ratio, 0)}-krat več napovedi odpuščanj, kot bi jih bilo po naključju",
+             f"{_fmt(et['funnel']['usable'])} napovedi po delovnih dneh od najbližjega četrtletnega poročila; sivo polje = okno testa (±3 dni)")
+    wt.callout(fig, k[peak], obs[peak], f"{_fmt(obs[peak])} napovedi na dan poročila<br>(po naključju okoli {_fmt(exp[peak])})", ax=150, ay=10)
+    fig.update_xaxes(title_text="delovni dnevi od najbližjega poročila (0 = dan poročila, +1 = dan po njem)", dtick=3, zeroline=False)
+    fig.update_yaxes(title_text="število napovedi")
+    fig.update_layout(showlegend=True, bargap=0.15)
+    return fig
+
+
+def fig_funnel(et: dict) -> go.Figure:
+    """From the whole tracker to the announcements near a report: each step of the registered sample rules, as a funnel."""
+    f = et["funnel"]
+    steps = [("vse napovedi na seznamu", f["rows"]), ("podjetje je na ameriški borzi", f["matched_rows"]),
+             ("ena napoved na podjetje in dan", f["unique"]), ("od 11. 3. 2020 do 30. 6. 2026", f["period"]),
+             ("znan koledar poročil (vsaj 3 v letu)", f["usable"]), ("<b>±3 delovne dni od poročila</b>", f["near"])]
+    colors = [wt.ROLE["context"]] * 4 + [wt.ROLE["main"], wt.ROLE["contrast"]]
+    fig = go.Figure(go.Funnel(y=[n for n, _ in steps], x=[v for _, v in steps], marker=dict(color=colors),
+                              texttemplate="%{value:,.0f}", textposition="auto", textfont=dict(size=16), cliponaxis=False,
+                              connector=dict(line=dict(color=PALETTE["light_grey"], width=1)),
+                              hovertemplate="%{y}: %{x:,.0f}<extra></extra>"))
+    _layout(fig, height=480)
+    wt.title(fig, f"Od {_fmt(f['rows'])} napovedi do {_fmt(f['usable'])} v vzorcu; ob poročilih {_fmt(f['near'])}, po naključju bi jih bilo {_fmt(f['expected_near'])}",
+             "vsak korak je pravilo, zapisano pred testom")
+    fig.update_layout(margin=dict(l=300), showlegend=False)
+    return fig
+
+
+# ---------------------------------------------------------------------------------------- chapter 6b, deep dive H
+def h_calibration(phis=(0.3, 0.6, 0.9), sd: float = 0.03) -> dict:
+    """The check made before H was registered (simulated data only): how often each test finds a change that is not there,
+    24 monthly values with AR(1) noise. Same calls as in the registration (docs/hypotheses/round3/H.md)."""
+    from analysis import hypotheses3_a as h3
+    return {"phi": list(phis),
+            "newey_west": [float((h3.simulate(f, sd, 0.0, 500, 3, test="nw") < 0.05).mean()) for f in phis],
+            "simulated_null": [float((h3.simulate(f, sd, 0.0, 1000, 3) < 0.05).mean()) for f in phis]}
+
+
+def fig_calibration(c: dict) -> go.Figure:
+    x = [f"šibko<br>(phi = {_fmt(f, 1)})" if f < 0.5 else (f"srednje<br>(phi = {_fmt(f, 1)})" if f < 0.8 else f"močno<br>(phi = {_fmt(f, 1)})")
+         for f in c["phi"]]
+    nw, sim = [100 * v for v in c["newey_west"]], [100 * v for v in c["simulated_null"]]
+    fig = go.Figure([
+        go.Bar(x=x, y=nw, name="običajni test (Newey-West)", marker_color=wt.ROLE["loss"], text=[_fmt(v, 0) + " %" for v in nw],
+               textposition="outside", hovertemplate="%{x}: %{y:.1f} %<extra>običajni test</extra>"),
+        go.Bar(x=x, y=sim, name="naš test (simulirano nihanje)", marker_color=wt.ROLE["main"], text=[_fmt(v, 0) + " %" for v in sim],
+               textposition="outside", hovertemplate="%{x}: %{y:.1f} %<extra>naš test</extra>")])
+    fig.add_hline(y=5, line=dict(color=PALETTE["ink"], width=1.5, dash="dot"))
+    fig.add_annotation(x=1.0, xref="paper", y=5, text="dovoljeno:<br>5 %", showarrow=False, xanchor="left", xshift=6, align="left",
+                       font=dict(color=PALETTE["ink"]))
+    _layout(fig, height=460)
+    fig.update_layout(barmode="group", legend=dict(orientation="h", x=0, y=1.0, yanchor="bottom"))
+    wt.title(fig, f"Načrtovani test bi »našel« spremembo, ki je ni, v do {_fmt(max(nw), 0)} % primerov; zato smo ga zamenjali",
+             "izmišljeni mesečni podatki brez spremembe (24 mesecev); skupine: kako močno je mesec podoben prejšnjemu")
+    fig.update_yaxes(title_text="zmotno najdena sprememba (%)", rangemode="tozero", range=[0, max(nw) * 1.2])
+    fig.update_layout(margin=dict(r=100))
+    return fig
+
 # ---------------------------------------------------------------------------------------- chapter 7
 # Every hypothesis in plain words: the question and what we expected (both streams; the table fills in as results arrive).
 HYPOTHESES = {
@@ -276,7 +387,7 @@ HYPOTHESES = {
         ("B", "Je po zvišanju obrestne mere San Francisco izgubil proti Austinu?")],
     2: [("C2", "Se napoved odpuščanj 2024-2025 pokaže v številu zaposlenih?"),
         ("E", "Podjetja odpuščanja napovedo ob četrtletnih poročilih?"),
-        ("A2", "So države EU z več IKT leta 2021 do 2024 rasle počasneje?"),
+        ("A2", "Je delež IKT 2021-2024 zrasel za manj točk v državah z višjim izhodiščem?"),
         ("F", "Je bila rast IT 2019-2024 na vzhodni obali drugačna kot na zahodni?")],
     3: [("G", "So prosta delovna mesta v IT v državah EU sledila lastni obrestni meri?"),
         ("H", "Je delež IT v Sloveniji po registru 2021-2023 zrasel (anketa: padec)?")],
@@ -344,6 +455,8 @@ def build_web_figures(data: dict | None = None) -> dict[str, go.Figure]:
             **({"4w_zaposleni": fig_c2(res["C2"])} if "C2" in res else {}),
             **({"4w_porocila": fig_e(res["E"])} if "E" in res else {}),
             **({"6w_register": fig_register(data["slovenia"])} if data.get("slovenia") else {}),
+            **({"4w_srcni_utrip": fig_heartbeat(data["e_timing"]), "4w_lijak": fig_funnel(data["e_timing"])} if data.get("e_timing") else {}),
+            **({"6bw_kalibracija": fig_calibration(data["h_calibration"])} if data.get("h_calibration") else {}),
             "7w_hipoteze": fig_hypotheses(hypothesis_table(res))}
 
 
@@ -360,6 +473,13 @@ def facts(data: dict) -> dict:
          "size": (round(dec["share"].iloc[0], 3), round(dec["share"].iloc[-1], 3))}
     if data.get("headcount") and "quartiles" in data["headcount"]:
         f["hiring_quartiles"] = [round(r, 3) for r in data["headcount"]["quartiles"]["rate"]]
+    if data.get("e_timing"):
+        et = data["e_timing"]
+        f["e_day0"] = (et["observed"][E_SPAN], round(et["expected"][E_SPAN], 1))
+        f["e_day1"] = (et["observed"][E_SPAN + 1], round(et["expected"][E_SPAN + 1], 1))
+        f["e_funnel"] = et["funnel"]
+    if data.get("h_calibration"):
+        f["h_calibration"] = data["h_calibration"]
     f["hypotheses"] = hypothesis_table(data["results"])[["oznaka", "p_holm", "odgovor"]].round(4).values.tolist()
     return f
 

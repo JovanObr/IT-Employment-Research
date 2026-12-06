@@ -1,7 +1,7 @@
 # Website contract (final presentation)
 
 How the presentation website is built, and the rules both streams follow so each can work alone. Stream A owns this file;
-changes are announced in `docs/STATUS.md`. The site is in **Slovenian**, for a **general audience**, **15-20 minutes** in total.
+changes are announced in `docs/STATUS.md`. The site is in **Slovenian**, for a **general audience**, **about 15 minutes** in total (cap confirmed 2026-12-06; the build warns above 15 and fails above 17).
 
 ## Commands
 ```
@@ -27,7 +27,8 @@ data that GitHub does not have.
 | `web/background/a.md`, `web/background/b.md` | Background page "Za radovedne" (questions and answers, methods) | A / B |
 | `web/data/a.md`, `web/data/b.md` | Data section "Podatki": which data, from where, which period, what was used, why | A / B |
 | `web/assets/`, `analysis/web_theme.py`, `analysis/web_build.py`, `web/vzorec.md`, this file | Theme, scripts, build, style guide | A |
-New chapters later: a new folder with the next free number (e.g. `09_...`), owner in its front matter. Chapters are shown in folder-name order.
+New chapters later: a new folder with the next free number (e.g. `09_...`), owner in its front matter. Chapters are shown in folder-name order;
+to place a chapter between two others add a letter after the number (`06b_slovenija` comes after `06_kje` and before `07_...`).
 
 ## Chapter format (`chapter.md`)
 ```
@@ -92,7 +93,7 @@ See it all on one page: `python -m analysis.web_build --sample` writes `web/buil
 One term per line, `izraz: razlaga v enem ali dveh stavkih.` Lowercase term, no colon inside the term. The same term must not be in both files.
 
 ## Background page (`web/background/a.md`, `b.md`)
-Markdown, shown at the end under "Za radovedne" (not part of the 15-20 minutes). Sections with `##`; for each hypothesis a short summary with
+Markdown, shown at the end under "Za radovedne" (not part of the 15 minutes). Sections with `##`; for each hypothesis a short summary with
 a link to its dossier on GitHub (`docs/methods/<id>.md`), and the likely questions with short answers (`**Vprašanje?** Odgovor.`).
 
 ## Data section (`web/data/a.md`, `b.md`)
@@ -106,7 +107,7 @@ Every number in a chapter's text must also be in a chart, or come from the figur
 prints the numbers chapters 1-4 and 7 quote under "numbers quoted in the chapters"). After a re-run, compare the printed numbers with the text.
 
 ## Checks the build enforces (`--check`, and in pytest)
-- Total `minutes` of all chapters <= 20 (error); above 15 prints a warning (the 5-minute reserve for later milestones is being used).
+- Total `minutes` of all chapters <= 17 (error); above 15 prints a warning. New material has to replace something: the talk is at 15.
 - Every chapter has the four front-matter fields, at least one screen, and no screen with more than one figure.
 - Every `{{figure: ...}}` exists as JSON and has a `FIGURE_SOURCES` row; every `[[term]]` is in a glossary file; no glossary term in both files.
 A missing figure JSON is only a warning while building (a grey box says which figure is missing), so a chapter can be written before its

@@ -33,6 +33,12 @@ code { font-size: .8em; background: var(--tint); padding: .05em .3em; border-rad
 /* figures */
 .figure { margin: 1.2em 0 0; width: 100%; }
 .figure .plot { width: 100%; height: clamp(340px, 60vh, 720px); }
+/* A screen with a chart is exactly one window high: the chart takes whatever room the heading and text leave, so nothing has to be
+   scrolled on a projector (checked at 1366x768). Browsers without :has() fall back to the fixed height above. */
+.screen:has(.figure) { height: 100vh; height: 100svh; min-height: 0; padding-top: 5vh; padding-bottom: 3vh; }
+.screen:has(.figure) .figure { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; margin-top: .4em; }
+.screen:has(.figure) .figure .plot { flex: 1 1 0; height: auto; min-height: 260px; }
+.screen:has(.figure) h2 { margin-bottom: .3em; }
 .figure.missing { border: 2px dashed var(--line); color: var(--muted); padding: 3em 1em; text-align: center; border-radius: 6px; }
 .sources { font-size: .62em; color: var(--muted); margin-top: .4em; line-height: 1.4; }
 .sources p { max-width: none; margin: 0; }

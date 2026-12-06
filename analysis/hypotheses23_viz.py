@@ -23,15 +23,30 @@ OWNER = {"C2": "A", "E": "A", "H": "A", "A2": "B", "F": "B", "G": "B"}
 NAMES = {"C2": "Napovedi odpuščanj in število zaposlenih (2024-2025)", "E": "Napovedi odpuščanj in četrtletna poročila",
          "A2": "Dohitevanje med državami EU", "F": "Vzhodna proti zahodni obali ZDA",
          "H": "Slovenija: register zaposlenih proti anketi", "G": "Lastna centralna banka ali skupni sunek"}
-PREDICTION = {"C2": "podjetja z napovedjo odpuščanj v letu t imajo konec leta t manj zaposlenih kot ostala",
-              "E": "napovedi pridejo v treh delovnih dneh okoli poročila pogosteje kot po naključju",
-              "A2": "države z višjim deležem IKT v letih 2019-2020 so od 2021 do 2024 rasle počasneje",
-              "F": "rast IT delovnih mest 2019-2024 je bila na zahodni obali manjša kot na vzhodni",
-              "H": "po registru je bil delež zaposlenih v IT podjetjih v Sloveniji leta 2023 večji kot 2021",
-              "G": "dvig domače obrestne mere sledi padec prostih delovnih mest v IKT, poleg skupnega sunka"}
-TEST = {"C2": "razlika median, permutacije znotraj leta", "E": "opazovano proti pričakovanemu, simulacija koledarja",
-        "A2": "naklon, permutacijski test", "F": "Mann-Whitney", "H": "razlika letnih povprečij, simulirani šum",
-        "G": "panel s fiksnimi učinki, divji bootstrap po državah"}
+# Each hypothesis stated so that it is clearly defined, measurable and testable (who, what in which units, period, comparison, direction).
+# Restatements of the registrations in docs/hypotheses/round2/ and round3/, not changes to them.
+STATEMENT = {
+    "C2": "Ameriška tehnološka podjetja, ki so v letu t (2024 ali 2025) napovedala odpuščanja, imajo manjšo mediano spremembe števila "
+          "zaposlenih od konca leta t-1 do konca leta t (letna poročila 10-K) kot tehnološka podjetja brez napovedi v istem letu.",
+    "E": "Med 708 napovedmi odpuščanj ameriških borznih podjetij (2020-2026) je delež napovedi, objavljenih največ 3 delovne dni pred ali po "
+         "četrtletnem poročilu istega podjetja (poročilo 8-K, točka 2.02), večji od deleža, ki bi ga pričakovali, če bi bil dan napovedi "
+         "naključen delovni dan istega leta (pričakovano 11,2 %).",
+    "A2": "V 27 državah EU je sprememba deleža strokovnjakov IKT med vsemi zaposlenimi od 2021 do 2024, v odstotnih točkah, tem manjša, "
+          "čim večji je bil izhodiščni delež (povprečje 2019-2020): naklon premice med izhodiščem in spremembo je manjši od 0.",
+    "F": "Mediana rasti števila zaposlenih v IT storitvah (NAICS 5415, v %) od 2019 do 2024 se razlikuje med mestnimi območji zahodne obale "
+         "ZDA (Washington, Oregon, Kalifornija) in vzhodne obale (od Maina do Floride, s Pensilvanijo); napovedali smo, da je na zahodu nižja.",
+    "H": "Povprečni mesečni delež vseh delovno aktivnih v Sloveniji, ki delajo v dejavnostih J62 in J63 (register Statističnega urada RS), "
+         "je bil leta 2023 večji kot leta 2021 (razlika v odstotnih točkah je večja od 0).",
+    "G": "V 27 državah EU (2019-2024) dvigu domače trimesečne obrestne mere v enem letu sledi (četrtletje pozneje) padec stopnje prostih "
+         "delovnih mest v IKT v enem letu, poleg sprememb, skupnih vsem državam v istem četrtletju: naklon je manjši od 0.",
+}
+PREDICTION = STATEMENT          # kept for older callers
+TEST = {"C2": "razlika median obeh skupin; p iz 10.000 naključnih premešanj oznake »z napovedjo« znotraj vsakega leta",
+        "E": "dejansko število napovedi ob poročilih proti pričakovanemu; p iz 10.000 simulacij z naključnimi dnevi napovedi",
+        "A2": "naklon premice; p iz 10.000 naključnih premešanj sprememb med državami",
+        "F": "primerjava rangov obeh skupin mest (Mann-Whitneyjev test, dvostranski)",
+        "H": "razlika letnih povprečij; p iz 10.000 simulacij mesečnega nihanja, izmerjenega v letih 2015-2019",
+        "G": "regresija z učinki države in četrtletja; p iz 9.999 ponovnih vzorčenj po državah (divji bootstrap)"}
 REGISTRATION = {2: "`docs/hypotheses/round2/C2_E.md` (commit `ad835e5`, 20. 11. 2026) in `docs/hypotheses/round2/A2_F.md` (commit `fdd6e00`, 23. 11. 2026)",
                 3: "`docs/hypotheses/round3/H.md` (commit `c28fcb4`, 25. 11. 2026) in `docs/hypotheses/round3/G.md` (commit `849b2ea`, 28. 11. 2026)"}
 
@@ -83,13 +98,13 @@ def verdicts(results: dict) -> pd.DataFrame:
 
 
 def verdict_markdown(v: pd.DataFrame, rnd: int) -> str:
-    head = ("| | Hipoteza (napoved) | Glavni test | Tok | Smer | p | p po popravku (Holm) | Sklep |\n"
-            "|---|---|---|---|---|---|---|---|\n")
+    head = ("| | Tema | Hipoteza (merljivo, kot je zapisana vnaprej) | Glavni test | Tok | Smer | p | p po popravku (Holm) | Sklep |\n"
+            "|---|---|---|---|---|---|---|---|---|\n")
     lines = []
     for r in v[v["krog"] == rnd].itertuples():
         p = "" if np.isnan(r.p) else _p(r.p)
         ph = "" if np.isnan(r.p_holm) else _p(r.p_holm)
-        lines.append(f"| **{r.hipoteza}** | {NAMES[r.hipoteza]}: {PREDICTION[r.hipoteza]} | {TEST[r.hipoteza]} | {OWNER[r.hipoteza]} | "
+        lines.append(f"| **{r.hipoteza}** | {NAMES[r.hipoteza]} | {STATEMENT[r.hipoteza]} | {TEST[r.hipoteza]} | {OWNER[r.hipoteza]} | "
                      f"{r.smer} | {p} | {ph} | **{r.sklep}** |")
     return head + "\n".join(lines)
 
@@ -107,32 +122,47 @@ def overall_markdown(v: pd.DataFrame) -> str:
     return "\n".join(lines) + f"\n\nSkupaj **{yes} od {total}** vnaprej zapisanih hipotez."
 
 
+def hypothesis_box(k: str) -> str:
+    """The hypothesis as registered, how it is tested, and when it counts as supported (shown under each section heading)."""
+    rnd = next(r for r, names in ROUNDS.items() if k in names)
+    m = {2: "oba testa", 4: "vse štiri teste"}[len(ROUNDS[rnd])]
+    return (f"**Hipoteza (zapisana vnaprej).** {STATEMENT[k]}\n\n**Kako jo preverimo.** {TEST[k][0].upper() + TEST[k][1:]}.\n\n"
+            f"**Kdaj je potrjena.** Če je p po popravku za {m} {rnd}. kroga (Holm) manjši od 0,05 in je učinek v napovedani smeri.")
+
+
 def _verdict_sentence(v: pd.DataFrame, k: str) -> str:
     r = v.set_index("hipoteza").loc[k]
     m = {2: "dva testa", 4: "štiri teste"}[len(ROUNDS[int(r["krog"])])]
     if r["sklep"] == "potrjena":
-        return f"Po popravku za {m} teste v tem krogu je p {_p(r['p_holm'])}, zato je hipoteza **potrjena**."
+        return f"Po popravku za {m} v tem krogu je p {_p(r['p_holm'])}, zato je hipoteza **potrjena**."
     if r["sklep"] == "ni potrjena" and not np.isnan(r["p_holm"]):
-        return f"Po popravku za {m} teste v tem krogu je p {_p(r['p_holm'])}, zato hipoteza **ni potrjena**."
+        return f"Po popravku za {m} v tem krogu je p {_p(r['p_holm'])}, zato hipoteza **ni potrjena**."
     return "Končni sklep bo znan, ko bodo izračunani vsi testi kroga."
 
 
 # ---------------------------------------------------------------------------------------- explanations (Stream A's C2, E, H and G)
 def explain_c2(res: dict, v: pd.DataFrame) -> dict:
     p, s, pl = res["primary"], res["secondary"], res["placebo"]
+    pct = lambda x, d=0: sl_num(100 * np.expm1(x), d)
     return {
-        "kaj": (f"Za vsako tehnološko podjetje in leto (2024 in 2025) smo iz letnih poročil 10-K izračunali, kako se je spremenilo število "
-                f"zaposlenih od konca prejšnjega leta. Stolpca kažeta mediano (srednjo vrednost) za {p['n_announced']} podjetje-let z napovedjo "
-                f"odpuščanj v tem letu in za {p['n_not']} brez nje ({p['n_companies']} podjetij)."),
-        "zakaj": ("Napoved še ni odpuščanje. V prvem krogu smo razliko opazili le v oknu 2022-2023, ki ga nismo vnaprej izbrali, zato smo jo "
-                  "preverili na novih letih, ki je niso navdihnila; podatke za 2024 in 2025 smo prenesli šele po registraciji."),
-        "pomen": (f"Podjetja z napovedjo so imela v sredini {_pct_log(p['median_announced'])} zaposlenih, ostala {_pct_log(p['median_not'])}; "
-                  f"razlika {_pp(p['diff_median'], 3)} log-točke (95 % interval od {sl_num(p['ci_lo'], 3)} do {sl_num(p['ci_hi'], 3)}), p {_p(p['p'])}. "
-                  f"Ista smer v obeh letih (2024: p {_p(s['year_2024']['p'])}, 2025: p {_p(s['year_2025']['p'])}) in v regresiji z velikostjo in panogo "
-                  f"(p {_p(s['ols']['p'])}). {_verdict_sentence(v, 'C2')}"),
+        "kaj": (f"Vsako tehnološko podjetje smo pogledali posebej za leto 2024 in za leto 2025: za vsako leto smo iz letnih poročil 10-K "
+                f"izračunali, za koliko odstotkov se je spremenilo število zaposlenih od konca prejšnjega leta. En **primer** je torej eno "
+                f"podjetje v enem letu; podjetje, ki ima poročila za obe leti, šteje kot dva primera. Tako dobimo {p['n_rows']} primerov iz "
+                f"{p['n_companies']} podjetij: {p['n_announced']} primerov, ko je podjetje v tistem letu napovedalo odpuščanja, in "
+                f"{p['n_not']}, ko jih ni. Stolpca kažeta mediano (srednjo vrednost) vsake skupine."),
+        "zakaj": ("Napoved še ni odpuščanje. V prvem krogu smo razliko opazili le v obdobju 2022-2023, ki ga nismo vnaprej izbrali, zato smo jo "
+                  "preverili na novih letih, ki je niso navdihnila; podatke za 2024 in 2025 smo prenesli šele po registraciji. Leti štejemo "
+                  "ločeno, ker se napoved nanaša na leto, v katerem je bila objavljena."),
+        "pomen": (f"Ob napovedi se je število zaposlenih v sredini spremenilo za {_pct_log(p['median_announced'])}, brez nje za "
+                  f"{_pct_log(p['median_not'])}: razlika približno {sl_num(100 * (np.expm1(p['median_not']) - np.expm1(p['median_announced'])), 0)} "
+                  f"odstotnih točk (95 % interval približno od {pct(-p['ci_hi'], 0)} do {pct(-p['ci_lo'], 0)} točk), p {_p(p['p'])}. Ista smer v "
+                  f"obeh letih (2024: p {_p(s['year_2024']['p'])}, 2025: p {_p(s['year_2025']['p'])}) in v izračunu, ki upošteva velikost in "
+                  f"panogo podjetja (p {_p(s['ols']['p'])}). "
+                  f"{_verdict_sentence(v, 'C2')}"),
         "omejitve": (f"Število zaposlenih je en dan na leto in prebrano iz besedila poročila; napoved lahko zadeva ljudi v tujini; prevzemi "
-                     f"spreminjajo število. Placebo (premešane napovedi) je dal p < 0,05 v {sl_num(100 * pl['false_positive_rate'], 1)} % primerov. "
-                     f"Test zanesljivo opazi razliko okoli {sl_num(p['mde_log'], 3)} log-točke."),
+                     f"spreminjajo število. Placebo (oznake »z napovedjo« naključno premešane) je dal p < 0,05 v "
+                     f"{sl_num(100 * pl['false_positive_rate'], 1)} % primerov, kot mora. Test zanesljivo opazi razliko okoli "
+                     f"{pct(p['mde_log'])} odstotnih točk; manjše razlike bi lahko spregledal."),
     }
 
 
@@ -170,7 +200,8 @@ def explain_h(res: dict, v: pd.DataFrame) -> dict:
                   f"{_verdict_sentence(v, 'H')} Padec v anketi je zato najverjetneje naključje majhnega vzorca."),
         "omejitve": ("Register šteje ljudi v IT podjetjih (tudi tiste, ki niso strokovnjaki), anketa strokovnjake IKT v vseh panogah; razlika je "
                      "lahko tudi resnična. Da bi bil padec v anketi pravi, bi moralo zunaj IT podjetij v dveh letih izginiti okoli 9.000 do 12.000 "
-                     "strokovnjakov. Test smo pred registracijo zamenjali (Newey-West je pri 24 mesecih preveč pogosto našel učinek, ki ga ni); "
+                     "strokovnjakov. Test smo pred registracijo zamenjali: običajni test (Newey-West) je na izmišljenih podatkih brez učinka pri samo 24 "
+                     "mesečnih podatkih »našel« učinek v 24-54 % primerov namesto v 5 %; "
                      f"placebo iz resničnega šuma 2015-2019 je dal p < 0,05 v {sl_num(100 * pl['share_p_below_005'], 1)} % primerov, torej je test, "
                      "če kaj, previden."),
     }
@@ -184,8 +215,9 @@ def explain_g(res: dict, v: pd.DataFrame) -> dict:
                 "Poljski in Romuniji, ki so obresti dvignile že leta 2021; oranžna v državah z obrestno mero ECB (prvi dvig julija 2022). "
                 "Navpični črti označujeta prve podražitve."),
         "zakaj": ("V 2. poglavju vidimo, da so odpuščanja prišla za dražjim denarjem. V ZDA je bil en datum, v Evropi pa so države obresti "
-                  "dvigovale ob različnih časih: naravni poskus. Model s fiksnimi učinki za četrtletja odstrani vse, kar je bilo vsem državam "
-                  "skupno (Fed, ECB, svetovni tehnološki cikel), in ostane le vpliv domače obrestne mere."),
+                  "dvigovale ob različnih časih: naravni poskus. Izračun odstrani vse, kar je bilo vsem državam "
+                  "skupno (Fed, ECB, svetovni tehnološki cikel): vsako državo primerjamo z ostalimi v istem četrtletju, zato ostane le vpliv domače "
+                  "obrestne mere."),
         "pomen": (f"Ocena je {_pp(p['b'], 3)} točke prostih mest na točko obresti (95 % interval od {sl_num(p['ci95_cr1'][0], 3)} do "
                   f"{sl_num(p['ci95_cr1'][1], 3)}), p {_p(p['p'])}: celo v nasprotni smeri od napovedi in daleč od dokaza. Obe skupini sta dosegli "
                   f"vrh v istem četrtletju. Brez katere koli od šestih držav z lastno obrestno mero ostane p nad "
@@ -194,7 +226,8 @@ def explain_g(res: dict, v: pd.DataFrame) -> dict:
         "omejitve": (f"Le štiri države nosijo skoraj vso informacijo, najbolj Madžarska. Prosta delovna mesta niso zaposlenost. Test zanesljivo "
                      f"opazi učinek okoli {sl_num(p['mde_b'], 2)} točke, torej majhnega vpliva ne izključimo. Obrestna mera se lahko tudi sama odziva "
                      f"na domače gospodarstvo. Placebo (premešane poti obresti) je dal p < 0,05 v {sl_num(100 * pl['share_p_below_005'], 1)} % "
-                     "primerov. Običajni test z grozdi bi pri tem načrtu zmotno našel učinek v 13-21 % primerov, zato je glavni test divji bootstrap."),
+                     "primerov. Običajni test bi pri tem načrtu na izmišljenih podatkih zmotno našel učinek v 13-21 % primerov, zato p izračunamo s "
+                     "ponovnim vzorčenjem po državah (divji bootstrap), ki se drži 5 %."),
     }
 
 

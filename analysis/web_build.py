@@ -18,7 +18,7 @@ import markdown
 
 ROOT = Path(__file__).resolve().parent.parent
 WEB = ROOT / "web"
-MAX_MINUTES, CORE_MINUTES = 20.0, 15.0
+MAX_MINUTES, CORE_MINUTES = 17.0, 15.0     # the talk is capped at about 15 minutes (confirmed 2026-12-06); 17 is the hard limit
 REQUIRED = ("title", "question", "minutes", "owner")
 FIG_RE = re.compile(r"^\{\{\s*figure:\s*([^}\s]+)\s*\}\}\s*$", re.M)
 NOTE_RE = re.compile(r"\{\{\s*govor:\s*(.*?)\}\}", re.S)
@@ -70,7 +70,7 @@ def split_screens(body: str) -> list[str]:
 
 def load_chapters(web: Path = WEB) -> list[Chapter]:
     out = []
-    for d in sorted(p for p in (web / "chapters").iterdir() if p.is_dir() and re.match(r"^\d\d_", p.name)) if (web / "chapters").exists() else []:
+    for d in sorted(p for p in (web / "chapters").iterdir() if p.is_dir() and re.match(r"^\d\d[a-z]?_", p.name)) if (web / "chapters").exists() else []:
         f = d / "chapter.md"
         if not f.exists():
             continue
@@ -142,7 +142,7 @@ def check(web: Path = WEB, sources: dict | None = None, strict: bool = False) ->
     if r.minutes > MAX_MINUTES:
         r.errors.append(f"time budget: {r.minutes:g} minutes > {MAX_MINUTES:g}")
     elif r.minutes > CORE_MINUTES:
-        r.warnings.append(f"time budget: {r.minutes:g} minutes (above the {CORE_MINUTES:g}-minute core; reserve left {MAX_MINUTES - r.minutes:g})")
+        r.warnings.append(f"time budget: {r.minutes:g} minutes (above the {CORE_MINUTES:g}-minute cap; the hard limit is {MAX_MINUTES:g})")
     return r
 
 
@@ -211,7 +211,7 @@ def build(web: Path = WEB, out: Path | None = None, sources_md=None) -> Path:
                 f'<h1>{html.escape(intro_meta.get("title", ""))}</h1><p class="subtitle">{html.escape(intro_meta.get("subtitle", ""))}</p>'
                 f'{render_text(intro_body, terms)[0]}<p class="authors">{html.escape(intro_meta.get("authors", ""))}</p></div></section>')
     for k, c in enumerate(chapters, 1):
-        cid = f"poglavje-{c.folder[:2]}"
+        cid = f"poglavje-{c.folder.split('_')[0]}"
         toc.append(f'<li><a href="#{cid}"><span class="num">{k}</span> {html.escape(c.meta.get("title", c.folder))}</a></li>')
         screens = [f'<div class="screen chapter-title" data-chapter="{k}"><p class="kicker">{k}. poglavje</p>'
                    f'<h2>{html.escape(c.meta.get("title", ""))}</h2><p class="question">{html.escape(c.meta.get("question", ""))}</p></div>']

@@ -181,3 +181,26 @@ Website (Slovenian): `web/`, built into a self-contained `web/dist/` (GitHub Pag
   parts and sources; Stream B's A2, F and Slovenia figures from `hypotheses2_b.build_figures_b` (their "decided in notebook 11" sentence is
   replaced by the verdict). Module `analysis/hypotheses23_viz.py` reads only the results files (H's figure also needs the SURS file);
   tests `tests/test_hypotheses23_viz.py`; figure names shared with the website, so no new `FIGURE_SOURCES` rows.
+
+## Final presentation (after milestone 4; talk capped at about 15 minutes)
+Reviewer notes 2026-12-06: (1) a few creative visualizations, (2) go deep on 2-3 hypotheses (chosen: E and H), (3) "podjetje-let" unclear,
+(4) hypotheses must read as clearly defined, measurable and testable.
+- [x] (A) 2026-12-06, notes 3 and 4: every hypothesis restated from its registration (who, what in which units, period, comparison, direction)
+  in `hypotheses_viz.STATEMENT` and `hypotheses23_viz.STATEMENT`, shown in a box under each heading in notebooks 10 and 11 with the test in
+  plain words and the verdict rule; A2's "počasneje" now says percentage points (Petar to confirm). C2's unit is a "primer" (one company in one
+  year), explained under the chart and in its subtitle; log points replaced by approximate percentage points. Notebooks re-run.
+- [x] (A) 2026-12-06, notes 1 and 2: deep dive E in chapter 4 (5 screens: question and hypothesis, data funnel `4w_lijak`, the "heartbeat"
+  chart `4w_srcni_utrip` = announcements by business day from the nearest earnings report: 132 on the report day vs 11.4 by chance, checks,
+  takeaway); deep dive H as its own chapter `06b_slovenija` (question, survey vs register table, the pre-registration calibration
+  `6bw_kalibracija` (simulated data: Newey-West 24/31/54 % vs our test 5.3/5.1/5.6 %), result `6w_register`, takeaway). Both reproduce the
+  registered numbers exactly (219 vs 79.05; calibration rates). Cuts in A's chapters: chapter 1 without the Challenger screen (now in a
+  speaker note), chapter 3 without the size screen, chapter 7 without "how we know tests work", chapter 4 without the stock screen (both moved
+  to `web/background/a.md`). Time 19 of 20: the rest of the cut (chapter 2, B's chapters 5-6) is the next step.
+  `web_build` accepts chapter folders like `06b_`; `data_sources.SIMULATED` describes figures drawn from simulated data only.
+- [x] (A) 2026-12-06, the cut to 15 minutes (A's take, including B's chapters; B may change it, see the brief for B):
+  chapter 2 without the G screen (2.5 -> 2; G in one speaker-note sentence, chapter 7's table and `web/background/b.md`), chapter 3 one chart
+  (1), chapter 4 (3), chapter 5 without the juniors screen (2 -> 1.5; answer on b.md), chapter 6 without the Slovenia, H and A2 screens
+  (3 -> 1.5; Slovenia now opens chapter 6b with B's `6w_slovenija`; A2 in chapter 7's table and on b.md), chapter 6b (2.5), 7 (1), 8 (1):
+  **15 minutes**. Time check now warns above 15 and fails above 17 (`web_build.MAX_MINUTES`). Theme: a screen with a chart is exactly
+  one window high and the chart takes the room left (checked: no screen taller than 1366x768, no console errors).
+- [ ] (B) Review A's changes and suggestions: `docs/tasks/FINAL_PRESENTATION.md` (rule: the agent proposes, Petar decides, then edits).

@@ -39,3 +39,9 @@ C je primerjala obdobje 2021-2023, ki vključuje leto 2021, ko so ista podjetja 
 
 **Ali ste velikost podjetja upoštevali?**
 Da. Velika podjetja so pogosteje na seznamu, tudi zato, ker so v novicah. Pri vseh primerjavah podjetij (rast zaposlovanja, prihodki) smo velikost upoštevali v modelu ali pa primerjali podjetja s samimi seboj skozi čas.
+
+**Ali se je borza na napovedi odpuščanj odzvala?**
+Komaj. V dneh ob objavi se je cena delnice v povprečju spremenila za −0,6 % glede na celotno borzo (interval od −1,3 do +0,1 %), kar je v mejah naključja. Tudi hipoteza D (ponovljene napovedi borza kaznuje bolj) ni potrjena.
+
+**Kako je velikost podjetja povezana z odpuščanji?**
+Pri največji desetini javnih tehnoloških podjetij je napoved sledila skoraj vsakemu sedmemu četrtletju (15 %), pri najmanjši desetini nobenemu. Del razlike je vidnost: o velikih podjetjih poročajo mediji, zato jih seznam pogosteje ujame.

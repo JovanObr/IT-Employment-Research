@@ -19,10 +19,31 @@ from analysis.viz_theme import PALETTE, base_layout, sl_num
 
 NAMES = {"A": "Slovenija in strokovnjaki IKT", "B": "San Francisco in Austin po prvem zvišanju obrestne mere",
          "C": "Napovedana odpuščanja in dejansko število zaposlenih", "D": "Ponovljene napovedi odpuščanj in borza"}
-PREDICTION = {"A": "delež strokovnjakov IKT je v Sloveniji 2021-2024 zrasel bolj kot v večini držav EU",
-              "B": "po zvišanju obrestne mere je zaposlenost v IT v San Franciscu padla glede na Austin",
-              "C": "podjetja, ki so napovedala odpuščanja, so imela 2021-2023 večji padec zaposlenih",
-              "D": "ponovljene napovedi borza kaznuje bolj kot prve"}
+# Each hypothesis stated so that it is clearly defined, measurable and testable: who is measured, what (units), over which period,
+# compared with what, and in which direction. Restatements of docs/hypotheses/PREREGISTRATION.md, not changes to it.
+STATEMENT = {
+    "A": "Sprememba deleža strokovnjakov IKT med vsemi zaposlenimi od 2021 do 2024, v odstotnih točkah (Eurostat, anketa o delovni sili), "
+         "je v Sloveniji večja od povprečne spremembe ostalih 26 držav EU, in sicer bolj, kot to dopuščajo običajne razlike med državami.",
+    "B": "Logaritem razmerja med številom zaposlenih v IT storitvah (NAICS 5415, četrtletno, BLS QCEW) v San Franciscu in v Austinu je od "
+         "2. četrtletja 2022 (po prvem dvigu obrestne mere Fed 16. 3. 2022) nižji kot v obdobju 2019Q1-2022Q1, ob upoštevanju trenda pred dvigom.",
+    "C": "Ameriška tehnološka podjetja, ki so v letih 2022-2023 napovedala odpuščanja, imajo manjšo mediano (srednjo vrednost) spremembe "
+         "števila zaposlenih od konca 2021 do konca 2023 (letna poročila 10-K) kot tehnološka podjetja brez napovedi.",
+    "D": "Povprečni nenavadni donos delnice v dneh 0 in +1 po objavi (glede na indeks NASDAQ) je pri ponovljenih napovedih odpuščanj istega "
+         "podjetja nižji kot pri njegovi prvi napovedi.",
+}
+PREDICTION = STATEMENT          # kept for older callers
+TEST = {"A": "Slovenijo primerjamo s povprečjem in razpršenostjo ostalih 26 držav (napovedni interval, t-test s 25 prostostnimi stopnjami)",
+        "B": "regresija razlike na oznako »po dvigu« in trend; napaka, ki upošteva povezanost zaporednih četrtletij (Newey-West, 4 zamiki)",
+        "C": "razlika median obeh skupin; Mann-Whitneyjev test (primerja range, ne predpostavlja oblike porazdelitve)",
+        "D": "razlika povprečij; p iz 10.000 naključnih premešanj oznak »prva« in »ponovljena«"}
+
+
+def hypothesis_box(k: str) -> str:
+    """The hypothesis as registered, how it is tested, and when it counts as supported (shown under each section heading)."""
+    return (f"**Hipoteza (zapisana vnaprej).** {STATEMENT[k]}\n\n**Kako jo preverimo.** {TEST[k][0].upper() + TEST[k][1:]}.\n\n"
+            f"**Kdaj je potrjena.** Če je p po popravku za vse štiri teste 1. kroga (Holm) manjši od 0,05 in je učinek v napovedani smeri.")
+
+
 EU_SL = {"AT": "Avstrija", "BE": "Belgija", "BG": "Bolgarija", "CY": "Ciper", "CZ": "Češka", "DE": "Nemčija", "DK": "Danska",
          "EE": "Estonija", "EL": "Grčija", "ES": "Španija", "FI": "Finska", "FR": "Francija", "HR": "Hrvaška", "HU": "Madžarska",
          "IE": "Irska", "IT": "Italija", "LT": "Litva", "LU": "Luksemburg", "LV": "Latvija", "MT": "Malta", "NL": "Nizozemska",
@@ -68,12 +89,12 @@ def verdicts(results: dict[str, dict | None]) -> pd.DataFrame:
 
 
 def verdict_markdown(v: pd.DataFrame) -> str:
-    head = "| | Hipoteza (napoved) | Smer | p | p po popravku (Holm) | Sklep |\n|---|---|---|---|---|---|\n"
+    head = "| | Tema | Hipoteza (merljivo, kot je zapisana vnaprej) | Smer | p | p po popravku (Holm) | Sklep |\n|---|---|---|---|---|---|---|\n"
     lines = []
     for r in v.itertuples():
         p = "" if np.isnan(r.p) else _p(r.p)
         ph = "" if np.isnan(r.p_holm) else _p(r.p_holm)
-        lines.append(f"| **{r.hipoteza}** | {r.tema}: {PREDICTION[r.hipoteza]} | {r.smer} | {p} | {ph} | **{r.sklep}** |")
+        lines.append(f"| **{r.hipoteza}** | {r.tema} | {STATEMENT[r.hipoteza]} | {r.smer} | {p} | {ph} | **{r.sklep}** |")
     return head + "\n".join(lines)
 
 

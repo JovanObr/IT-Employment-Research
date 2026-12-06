@@ -1,7 +1,7 @@
 ---
 title: Kaj se je spremenilo pri delovnih mestih?
 question: Delo na daljavo, umetna inteligenca in mladi
-minutes: 2
+minutes: 1.5
 owner: B
 ---
 ## Delo na daljavo je ostalo
@@ -21,16 +21,6 @@ Do leta 2022 je umetno inteligenco omenjala približno vsaka šesta objava (2019
 {{figure: 5w_ui}}
 
 {{govor: Štejemo objave, ki omenjajo umetno inteligenco, strojno učenje ali velike jezikovne modele. Pomembno: to ne pomeni, da je umetna inteligenca povzročila odpuščanja. Kot smo videli v drugem poglavju, se je val odpuščanj začel pred ChatGPT. Spremenilo pa se je, kaj podjetja od ljudi zahtevajo.}}
-
----
-
-## Za mlade ne moremo reči
-
-{{stevilka: 37 % | objav, ki jih je naše pravilo označilo kot delo za začetnike, je bilo pri ročnem pregledu 240 objav res takih}}
-
-Pravilo za iskanje del za začetnike smo preverili tako, da smo 240 objav prebrali sami. Vnaprej smo zahtevali, da je pravilno vsaj **80 %** označenih. Doseglo je 37 %, zato trenda za mlade ne pokažemo.
-
-{{govor: To je primer, ko podatki ne zadoščajo. Pravilo je kot delo za začetnike pogosto označilo objave, ki to niso bile, in hkrati zgrešilo skoraj polovico pravih. Namesto da bi pokazali graf, ki bi ga lahko narobe razumeli, povemo, da tega iz teh podatkov ne moremo zanesljivo izmeriti.}}
 
 ---
 

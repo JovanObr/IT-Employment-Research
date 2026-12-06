@@ -88,6 +88,12 @@ DERIVED = {
 _LAYOFFS = "data/processed/layoffs_clean.csv"
 _H3 = _SEC_PANEL                                        # causes.run_h3: revenue and cost growth 2019-2021 of tech companies
 _STOCK = [_LAYOFFS, "data/raw/sec_company_matches.csv", "data/raw/prices_daily.csv"]
+# Figures that show simulated data only (no data file): what the simulation is and where its code lives.
+SIMULATED = {
+    "6bw_kalibracija": "brez resničnih podatkov: izmišljeni (simulirani) mesečni podatki brez učinka, s katerimi smo pred registracijo "
+                       "preizkusili oba testa (`analysis/hypotheses3_a.py`, funkcija `simulate`; isti preizkus je v `tests/test_hypotheses3_a.py`).",
+}
+
 FIGURE_SOURCES = {
     # chapter 1
     "1_casovnica": [_LAYOFFS, "data/raw/fred_series.csv", "data/processed/hn_flags_monthly.csv"],
@@ -155,6 +161,10 @@ FIGURE_SOURCES = {
     "6w_dohitevanje": ["data/raw/eurostat_isoc_sks_itspt.csv"],
     # chapter 2 screen for G (drawn from reports/hypotheses3_b_results.json, computed by analysis.hypotheses3_b from these files)
     "2w_drzave": ["data/raw/eurostat_jvs_q_nace2.csv", "data/raw/eurostat_irt_st_m.csv"],
+    # final presentation, deep dives (analysis/web_figures_a.py): E timing and data path, H test calibration (simulated data only)
+    "4w_srcni_utrip": [_LAYOFFS, "data/raw/sec_company_matches.csv"],   # earnings dates: SEC 8-K item 2.02 (cached SEC submissions)
+    "4w_lijak": [_LAYOFFS, "data/raw/sec_company_matches.csv"],
+    "6bw_kalibracija": [],
     # notebook 09, Stream B (analysis/compare_text_geo.py); published numbers are named in the text
     "9b_daljava_primerjava": ["data/processed/hn_flags_monthly.csv", "data/processed/indeed_remote_monthly.csv"],
     "9b_ui_primerjava": ["data/processed/hn_flags_monthly.csv"],
@@ -222,7 +232,8 @@ def problems(manifest: dict[str, dict] | None = None, figures: dict | None = Non
     out = []
     for name, files in figures.items():
         if not files:
-            out.append(f"{name}: no data files listed")
+            if name not in SIMULATED:
+                out.append(f"{name}: no data files listed (or describe its simulated data in SIMULATED)")
         for f in originals(files, derived):
             if f not in manifest:
                 out.append(f"{name}: {f} is not in data/manifest.json (and not a derived file in DERIVED)")
@@ -238,8 +249,11 @@ def problems(manifest: dict[str, dict] | None = None, figures: dict | None = Non
 
 def sources_markdown(name: str, figures: dict | None = None, derived: dict | None = None, labels: dict | None = None) -> str:
     """One Markdown paragraph for under a figure: original sources with their exact files, then the derived files it reads.
-    Raises KeyError for a figure that is not in FIGURE_SOURCES (so a new graph cannot be shown without its sources)."""
+    Raises KeyError for a figure that is not in FIGURE_SOURCES (so a new graph cannot be shown without its sources).
+    A figure drawn from simulated data only (empty FIGURE_SOURCES row) says so, from SIMULATED."""
     figures = FIGURE_SOURCES if figures is None else figures
+    if name in figures and not figures[name] and name in SIMULATED:
+        return f"**Viri podatkov:** {SIMULATED[name]}"
     derived = DERIVED if derived is None else derived
     labels = SOURCE_LABELS if labels is None else labels
     if name not in figures:
