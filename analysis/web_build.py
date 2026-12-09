@@ -26,7 +26,11 @@ TERM_RE = re.compile(r"\[\[([^\]|]+)(?:\|([^\]]+))?\]\]")
 NUMBER_RE = re.compile(r"^\{\{\s*stevilka:\s*([^|}]+?)\s*\|\s*([^}]+?)\s*\}\}\s*$", re.M)
 TAKEAWAY_RE = re.compile(r"^\{\{\s*poudarek:\s*(.+?)\s*\}\}\s*$", re.M | re.S)
 ANY_TAG_RE = re.compile(r"\{\{\s*([a-zčšž]+)\s*:")
-KNOWN_TAGS = {"figure", "govor", "stevilka", "poudarek"}
+# {{interaktivno: name | fallback}} or {{interaktivno: name@scene | fallback}}: an interactive element (web/CONTRACT.md, "Interactive elements")
+IA_RE = re.compile(r"^\{\{\s*interaktivno:\s*([a-z0-9_]+)(?:@(\d+))?\s*\|\s*([^}\s]+)\s*\}\}\s*$", re.M)
+IA_ANY_RE = re.compile(r"\{\{\s*interaktivno:[^}]*\}\}")
+KNOWN_TAGS = {"figure", "govor", "stevilka", "poudarek", "interaktivno"}
+IA_SHARED = "_skupno"          # web/assets/interactive/_skupno.js: helpers every element uses; inlined first when any element is on the page
 
 
 @dataclass
@@ -101,15 +105,31 @@ def load_figures(web: Path = WEB) -> dict[str, dict]:
     return {f.stem: json.loads(f.read_text(encoding="utf-8")) for f in sorted((web / "figures").glob("*/*.json"))} if (web / "figures").exists() else {}
 
 
+def load_interactive(web: Path = WEB) -> tuple[dict[str, str], dict[str, str]]:
+    """(data, code) of the interactive elements: web/interactive/<a|b>/<name>.json (text) and web/assets/interactive/<name>.js."""
+    data = {f.stem: f.read_text(encoding="utf-8") for f in sorted((web / "interactive").glob("*/*.json"))} if (web / "interactive").exists() else {}
+    code = {f.stem: f.read_text(encoding="utf-8") for f in sorted((web / "assets" / "interactive").glob("*.js"))} \
+        if (web / "assets" / "interactive").exists() else {}
+    return data, code
+
+
 # ---------------------------------------------------------------------------------------- checks
-def check(web: Path = WEB, sources: dict | None = None, strict: bool = False) -> Report:
+def check(web: Path = WEB, sources: dict | None = None, strict: bool = False, ia_sources: dict | None = None) -> Report:
     if sources is None:
         from analysis.data_sources import FIGURE_SOURCES as sources
+    if ia_sources is None:
+        from analysis.data_sources import INTERACTIVE_SOURCES as ia_sources
     r = Report()
     chapters = load_chapters(web)
     terms, gerr = load_glossary(web)
     r.errors += gerr
     figs = load_figures(web)
+    ia_data, ia_code = load_interactive(web)
+    for name, text in ia_data.items():
+        try:
+            json.loads(text)
+        except ValueError as e:
+            r.errors.append(f"interactive data {name}.json is not valid JSON ({e})")
     if not chapters:
         r.errors.append("no chapters in web/chapters/")
     for c in chapters:
@@ -133,6 +153,25 @@ def check(web: Path = WEB, sources: dict | None = None, strict: bool = False) ->
                     r.errors.append(f"{c.folder}: figure '{n}' has no FIGURE_SOURCES row in analysis/data_sources.py")
                 if n not in figs:
                     (r.errors if strict else r.warnings).append(f"{c.folder}: figure '{n}' has no JSON in web/figures/ yet")
+            ias = IA_RE.findall(s)
+            if len(IA_ANY_RE.findall(s)) > len(ias):
+                r.errors.append(f"{c.folder} screen {i}: write an interactive element as {{{{interaktivno: name | fallback figure}}}} "
+                                f"on its own line")
+            if len(ias) + len(names) > 1:
+                r.errors.append(f"{c.folder} screen {i}: more than one figure or interactive element")
+            for n, _, fb in ias:
+                if n not in ia_code:
+                    r.errors.append(f"{c.folder}: interactive element '{n}' has no code web/assets/interactive/{n}.js")
+                if n not in ia_data:
+                    r.errors.append(f"{c.folder}: interactive element '{n}' has no data web/interactive/<a|b>/{n}.json")
+                if n not in ia_sources:
+                    r.errors.append(f"{c.folder}: interactive element '{n}' has no INTERACTIVE_SOURCES row in analysis/data_sources.py")
+                if fb not in figs:
+                    r.errors.append(f"{c.folder}: fallback figure '{fb}' of '{n}' has no JSON in web/figures/ (the fallback is required)")
+                if fb not in sources:
+                    r.errors.append(f"{c.folder}: fallback figure '{fb}' has no FIGURE_SOURCES row in analysis/data_sources.py")
+            if ias and IA_SHARED not in ia_code:
+                r.errors.append(f"web/assets/interactive/{IA_SHARED}.js (shared helpers) is missing")
             for tag in ANY_TAG_RE.findall(s):
                 if tag not in KNOWN_TAGS:
                     r.errors.append(f"{c.folder} screen {i}: unknown element {{{{{tag}: ...}}}} (known: {sorted(KNOWN_TAGS)})")
@@ -157,6 +196,8 @@ def render_text(text: str, terms: dict[str, str]) -> tuple[str, list[str], list[
     text = NOTE_RE.sub("", text)
     names = FIG_RE.findall(text)
     text = FIG_RE.sub(lambda m: f'\n\n<div class="figure-slot" data-figure="{html.escape(m.group(1))}"></div>\n\n', text)
+    text = IA_RE.sub(lambda m: f'\n\n<div class="ia-slot" data-ia="{m.group(1)}" data-scene="{m.group(2) or 1}" '
+                               f'data-fallback="{html.escape(m.group(3))}"></div>\n\n', text)
     text = NUMBER_RE.sub(lambda m: f'\n\n<div class="big-number"><span class="value">{html.escape(m.group(1))}</span>'
                                    f'<span class="label">{html.escape(m.group(2))}</span></div>\n\n', text)
     text = TAKEAWAY_RE.sub(lambda m: f'\n\n<div class="takeaway" markdown="1">\n\n{m.group(1)}\n\n</div>\n\n', text)
@@ -174,6 +215,20 @@ def _figure_html(name: str, figs: dict, sources_line: str) -> str:
         return f'<div class="figure missing">Graf <code>{html.escape(name)}</code> še manjka.</div>'
     return (f'<figure class="figure"><div class="plot" data-figure="{html.escape(name)}"></div>'
             f'<figcaption class="sources">{_md(sources_line)}</figcaption></figure>')
+
+
+IA_SLOT_RE = re.compile(r'<div class="ia-slot" data-ia="([a-z0-9_]+)" data-scene="(\d+)" data-fallback="([^"]+)"></div>')
+
+
+def _interactive_html(name: str, scene: str, fallback: str, sources_line: str, web: Path = WEB) -> str:
+    """An interactive element: the stage the script draws into, and the fallback chart (drawn only if the script cannot run).
+    The sources line is the element's own (same data as the fallback chart) plus where its code and its data file are."""
+    data = next((f.relative_to(web.parent).as_posix() for f in (web / "interactive").glob(f"*/{name}.json")), f"web/interactive/{name}.json")
+    code = f" Animacija: `web/assets/interactive/{name}.js`; njeni podatki (samo seštevki): `{data}`."
+    return (f'<figure class="figure interactive" data-interactive="{name}" data-scene="{scene}">'
+            f'<div class="ia-stage" role="img" aria-label="interaktivni prikaz"></div>'
+            f'<div class="plot ia-fallback" data-figure="{html.escape(fallback)}" hidden></div>'
+            f'<figcaption class="sources">{_md(sources_line + code)}</figcaption></figure>')
 
 
 def data_section() -> str:
@@ -199,12 +254,17 @@ def _inline(text: str) -> str:
     return re.sub(r"</(script)", r"<\\/\1", text, flags=re.I)
 
 
-def build(web: Path = WEB, out: Path | None = None, sources_md=None) -> Path:
+def build(web: Path = WEB, out: Path | None = None, sources_md=None, ia_sources_md=None) -> Path:
     from analysis import web_theme
     if sources_md is None:
         from analysis.data_sources import sources_markdown as sources_md
+    if ia_sources_md is None:
+        from analysis.data_sources import INTERACTIVE_SOURCES, sources_markdown
+        ia_sources_md = lambda n: sources_markdown(n, figures=INTERACTIVE_SOURCES)   # noqa: E731
     out = out or web / "dist" / "index.html"
     chapters, (terms, _), figs = load_chapters(web), load_glossary(web), load_figures(web)
+    ia_data, ia_code = load_interactive(web)
+    used_ia: list[str] = []
     intro_meta, intro_body = split_front_matter((web / "intro.md").read_text(encoding="utf-8")) if (web / "intro.md").exists() else ({}, "")
     used, toc, body = [], [], []
     body.append(f'<section class="chapter intro" id="uvod"><div class="screen title-screen">'
@@ -221,6 +281,11 @@ def build(web: Path = WEB, out: Path | None = None, sources_md=None) -> Path:
                 used.append(n)
                 h = h.replace(f'<div class="figure-slot" data-figure="{html.escape(n)}"></div>',
                               _figure_html(n, figs, sources_md(n) if n in figs else ""))
+            for m in IA_SLOT_RE.finditer(h):
+                n, scene, fb = m.group(1), m.group(2), html.unescape(m.group(3))
+                used.append(fb)
+                used_ia.append(n)
+                h = h.replace(m.group(0), _interactive_html(n, scene, fb, ia_sources_md(n), web))
             note_html = "".join(f'<aside class="note">{html.escape(n)}</aside>' for n in notes)
             screens.append(f'<div class="screen" data-chapter="{k}">{h}{note_html}</div>')
         body.append(f'<section class="chapter" id="{cid}" data-minutes="{html.escape(c.meta.get("minutes", ""))}" '
@@ -237,15 +302,22 @@ def build(web: Path = WEB, out: Path | None = None, sources_md=None) -> Path:
     body.append(f'<section class="chapter appendix" id="za-radovedne"><div class="screen long"><h2>Za radovedne</h2>{back}'
                 f'<h3>Slovarček</h3><dl class="glossary">{gloss}</dl></div></section>')
     figures = {n: figs[n] for n in dict.fromkeys(used) if n in figs}
-    return _write(out, _document(intro_meta.get("title", "Predstavitev"), toc, body, figures, web))
+    names = [n for n in dict.fromkeys(used_ia) if n in ia_code and n in ia_data]
+    interactive = ({"data": {n: ia_data[n] for n in names}, "code": [ia_code[IA_SHARED]] + [ia_code[n] for n in names]}
+                   if names and IA_SHARED in ia_code else None)
+    return _write(out, _document(intro_meta.get("title", "Predstavitev"), toc, body, figures, web, interactive))
 
 
-def _document(page_title: str, toc: list[str], body: list[str], figures: dict, web: Path) -> str:
-    """The whole self-contained page: styles, contents, sections, figure data, plotly.js and the presenter script."""
+def _document(page_title: str, toc: list[str], body: list[str], figures: dict, web: Path, interactive: dict | None = None) -> str:
+    """The whole self-contained page: styles, contents, sections, figure data, plotly.js, the interactive elements and the presenter script.
+    Each element's code is a separate <script>, so one that fails to load cannot stop the others or the presenter script."""
     from analysis import web_theme
     import plotly
     fig_json = "".join(f'<script type="application/json" id="fig-{html.escape(n)}">{_inline(web_theme.apply(f).to_json())}</script>'
                        for n, f in figures.items())
+    if interactive:
+        fig_json += "".join(f'<script type="application/json" id="ia-{n}">{_inline(t)}</script>' for n, t in interactive["data"].items())
+        fig_json += "".join(f"<script>{_inline(c)}</script>" for c in interactive["code"])
     plotly_js = (Path(plotly.__file__).parent / "package_data" / "plotly.min.js").read_text(encoding="utf-8")
     css = (web / "assets" / "theme.css").read_text(encoding="utf-8")
     app = (web / "assets" / "app.js").read_text(encoding="utf-8")

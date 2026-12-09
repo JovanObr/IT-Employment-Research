@@ -31,6 +31,9 @@ JOLTS meri ves informacijski sektor (telekomunikacije, mediji, programska oprema
 **Zakaj mediane in permutacijski testi, ne povprečja in t-test?**
 Število zaposlenih se včasih spremeni skokovito (prevzemi, napake pri branju poročil). Povprečje bi premaknila ena sama skrajna vrednost, mediana ne. Permutacijski test ne predpostavlja nobene oblike porazdelitve: oznake »z napovedjo« in »brez« naključno premešamo 10.000-krat in pogledamo, kako pogosto je razlika tako velika kot v resnici.
 
+**Ali so animacije na zaslonih prava simulacija?**
+Da, v manjšem obsegu. Pri hipotezi E vsak klik prestavi vseh 708 napovedi na naključne dneve, vsako z njeno lastno verjetnostjo, da pade v okno ob poročilu, tako kot v registriranem testu; leto na sliki je le shema. Pri hipotezi H vsak poskus ustvari tri leta naključnega nihanja z istim modelom, kot ga uporablja registrirani test. Animacija naredi 1.000 poskusov, registrirani test jih je naredil 10.000; rezultat je isti. Pike pri hipotezi E so narisane iz seštevkov po mesecih in dnevih, zato v strani ni nobenega podjetja ali datuma.
+
 **Kako veste, da test ne najde učinka, ki ga ni?**
 Za vsak test: (1) izmišljeni podatki z vstavljenim učinkom (test ga najde) in brez njega (ne najde), (2) placebo: test na premešanih podatkih, kjer zmotno najde nekaj v približno 5 % primerov (C2: 4,4 %; pri E premiki datumov za ±30 in ±45 dni niso dali nobenega učinka), (3) izračun najmanjšega učinka, ki ga test zanesljivo opazi.
 

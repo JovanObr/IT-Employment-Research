@@ -7,6 +7,7 @@ changes are announced in `docs/STATUS.md`. The site is in **Slovenian**, for a *
 ```
 python -m analysis.web_figures_a      # Stream A: computes its figures from local data -> web/figures/a/*.json (slow, needs data)
 python -m analysis.web_figures_b      # Stream B: the same for its figures            -> web/figures/b/*.json
+python -m analysis.web_interactive_a  # Stream A: data for its interactive elements   -> web/interactive/a/*.json
 python -m analysis.web_build          # assembles everything -> web/dist/index.html (fast, needs no data, only the JSON files)
 python -m analysis.web_build --check  # checks only: time budget, figures, glossary terms, sources (also run by pytest)
 python -m analysis.web_build --sample # also writes the style guide web/build/vzorec.html (for authors)
@@ -22,6 +23,8 @@ data that GitHub does not have.
 | `web/intro.md` | Title screen and the opening question | A |
 | `web/chapters/NN_slug/chapter.md` | One chapter (format below) | 01-04, 07, 08: A; **05, 06: B** |
 | `web/figures/a/`, `web/figures/b/` | Exported figure JSON (generated, committed) | A / B |
+| `web/interactive/a/`, `web/interactive/b/` | Data for interactive elements (generated, committed) | A / B |
+| `web/assets/interactive/` | Code of interactive elements; `_skupno.js` shared helpers (A) | A / B (own elements) |
 | `analysis/web_figures_a.py`, `analysis/web_figures_b.py` | Figure builders | A / B |
 | `web/glossary/a.yml`, `web/glossary/b.yml` | Glossary terms | A / B |
 | `web/background/a.md`, `web/background/b.md` | Background page "Za radovedne" (questions and answers, methods) | A / B |
@@ -87,7 +90,29 @@ See it all on one page: `python -m analysis.web_build --sample` writes `web/buil
   number itself is the message; the same number must also appear in a figure or in text that names its source.
 - `{{poudarek: Val se je začel **po** zvišanju obrestne mere.}}` on its own line: the chapter's key takeaway (normally one per chapter, on its last screen).
   Markdown and glossary terms work inside.
+- `{{interaktivno: ...}}`: an interactive element (next section).
 - Any other `{{...: }}` element is an error in `--check` (catches typos such as `{{stevlka: ...}}`).
+
+## Interactive elements
+For a chart that is better shown happening than finished (a simulation run live, dots that move from one screen to the next). Use them for
+at most a few screens: each one needs rehearsing.
+- `{{interaktivno: ime | nadomestni_graf}}` on its own line, in place of a figure (one figure **or** one element per screen). `@N` after the name
+  (`{{interaktivno: e_pike@2 | 4w_srcni_utrip}}`) passes a scene number, so one element can continue across consecutive screens.
+- **Files:** code `web/assets/interactive/<ime>.js`, data `web/interactive/<a|b>/<ime>.json` (written by the stream's exporter, e.g.
+  `python -m analysis.web_interactive_a`), a row in `analysis/data_sources.py` `INTERACTIVE_SOURCES` (the files its data comes from; the
+  source line under it is built from that row and names the code and data files). The build inlines all of it: still one offline file.
+- **Fallback (required):** the second name is an existing figure with its own `FIGURE_SOURCES` row. If the element's code is missing, throws,
+  or the browser cannot draw on a canvas, the page shows that chart instead, so a screen is never empty.
+- **Code:** register with `IA.register("ime", (stage, data, opts) => ({ enter(dir), leave(), resize() }))`; helpers in
+  `web/assets/interactive/_skupno.js` (frame with buttons and canvas, seeded random numbers, Slovenian number format, animation loop, histogram).
+  `enter(dir)` is called when the element's screen becomes the current one (`dir` = 1 coming forward, -1 coming back), `leave()` when it
+  stops being it. **Nothing moves by itself:** arriving on a screen only shows a still picture; every step is a button click
+  (the speaker sets the pace). Canvas 2D only (no WebGL, no libraries); seeded random numbers, so every run of the talk looks the same; a
+  "Preskoči na rezultat" button; buttons give the keyboard back to the page, so Space and the arrow keys still move between screens.
+- **Data:** aggregates only, as for figures (counts, or values with nothing that identifies a company, person or date). Every number the
+  element shows must equal the registered result; the exporter checks this and stops on a mismatch.
+- `--check` fails on: an unknown element, missing code or data, invalid JSON, no `INTERACTIVE_SOURCES` row, a missing fallback figure, an
+  element written inside a sentence, or a figure and an element on the same screen.
 
 ## Glossary (`web/glossary/a.yml`, `b.yml`)
 One term per line, `izraz: razlaga v enem ali dveh stavkih.` Lowercase term, no colon inside the term. The same term must not be in both files.
@@ -114,5 +139,5 @@ A missing figure JSON is only a warning while building (a grey box says which fi
 figures exist; `--check --strict` (run before the final freeze) makes it an error.
 
 ## Presenting
-Arrow keys, Page Down/Up or Space move one screen; Home/End jump to the start or end; N shows the speaker notes; T shows a timer with the
+Arrow keys, Page Down/Up or Space move one screen (also after clicking a button of an interactive element); Home/End jump to the start or end; N shows the speaker notes; T shows a timer with the
 planned minutes of the current chapter. The table of contents (top left) jumps to any chapter. Everything also works by scrolling.

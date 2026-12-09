@@ -13,20 +13,63 @@
     Plotly.newPlot(el, fig.data, fig.layout, config);
     drawn.add(el);
   }
-  const plots = Array.from(document.querySelectorAll(".plot[data-figure]"));
+  const plots = Array.from(document.querySelectorAll(".plot[data-figure]:not(.ia-fallback)"));
   if ("IntersectionObserver" in window) {
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) draw(e.target); }), { rootMargin: "600px 0px" });
     plots.forEach(p => io.observe(p));
   } else { plots.forEach(draw); }
   window.addEventListener("beforeprint", () => plots.forEach(draw));
 
-  // current screen and progress bar
-  let current = 0;
+  // interactive elements (web/CONTRACT.md): each one's code registers in window.IA; any failure shows its fallback chart instead
+  const iaFigs = Array.from(document.querySelectorAll(".figure.interactive"));
+  const iaInst = new Map();
+  function iaFallback(fig, err) {
+    if (fig.dataset.failed) return;
+    fig.dataset.failed = "1";
+    if (window.console) console.warn("interaktivni prikaz " + fig.dataset.interactive + " ne deluje, prikazan je graf:", err);
+    const inst = iaInst.get(fig);
+    iaInst.delete(fig);
+    try { if (inst && inst.leave) inst.leave(); } catch (e) { /* already failing */ }
+    const st = fig.querySelector(".ia-stage"), fb = fig.querySelector(".ia-fallback");
+    if (st) st.remove();
+    if (fb) { fb.hidden = false; draw(fb); }
+  }
+  function iaMount(fig) {
+    if (iaInst.has(fig) || fig.dataset.failed) return iaInst.get(fig);
+    try {
+      const name = fig.dataset.interactive, make = window.IA && window.IA.registry[name];
+      if (!make) throw new Error("koda manjka");
+      const probe = document.createElement("canvas");
+      if (!probe.getContext || !probe.getContext("2d")) throw new Error("brskalnik ne riše na platno");
+      const data = JSON.parse(document.getElementById("ia-" + name).textContent);
+      const inst = make(fig.querySelector(".ia-stage"), data, { scene: +fig.dataset.scene || 1, fail: e => iaFallback(fig, e) });
+      if (!fig.dataset.failed) iaInst.set(fig, inst);
+      return inst;
+    } catch (e) { iaFallback(fig, e); }
+  }
+  function iaCall(fig, method, arg) {
+    const inst = iaMount(fig);
+    if (inst && inst[method]) { try { inst[method](arg); } catch (e) { iaFallback(fig, e); } }
+  }
+  if ("IntersectionObserver" in window) {
+    const io2 = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) iaMount(e.target); }), { rootMargin: "600px 0px" });
+    iaFigs.forEach(f => io2.observe(f));
+  } else { iaFigs.forEach(iaMount); }
+
+  // current screen and progress bar; an interactive element hears when its screen becomes current (enter, with the direction) or stops being it
+  let current = 0, entered = -1;
+  function iaOn(i, method, dir) { const s = screens[i]; if (s) s.querySelectorAll(".figure.interactive").forEach(f => iaCall(f, method, dir)); }
   function update() {
     const mid = window.innerHeight / 2;
     let best = 0;
     screens.forEach((s, i) => { if (s.getBoundingClientRect().top <= mid) best = i; });
     current = best;
+    if (current !== entered) {
+      const dir = current > entered ? 1 : -1;
+      if (entered >= 0) iaOn(entered, "leave", dir);
+      entered = current;
+      iaOn(current, "enter", dir);
+    }
     document.getElementById("progress").style.width = (100 * (current + 1) / screens.length) + "%";
     updateTimer();
   }
@@ -65,6 +108,9 @@
   btn.addEventListener("click", () => { toc.classList.toggle("open"); btn.setAttribute("aria-expanded", toc.classList.contains("open")); });
   toc.querySelectorAll("a").forEach(a => a.addEventListener("click", () => toc.classList.remove("open")));
 
-  window.addEventListener("resize", () => drawn.forEach(el => Plotly.Plots.resize(el)));
+  window.addEventListener("resize", () => {
+    drawn.forEach(el => Plotly.Plots.resize(el));
+    iaInst.forEach((inst, fig) => { if (inst.resize) { try { inst.resize(); } catch (e) { iaFallback(fig, e); } } });
+  });
   update();
 })();

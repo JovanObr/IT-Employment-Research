@@ -135,3 +135,59 @@ def test_theme_helpers():
     assert f.layout.title.text.startswith("Zaključek<br>") and "kaj graf kaže" in f.layout.title.text
     web_theme.callout(f, 2, 2, "tukaj")
     assert f.layout.annotations[-1].showarrow and f.layout.annotations[-1].text == "tukaj"
+
+
+# ---------------------------------------------------------------------------------------- interactive elements
+IA_SOURCES = {"x_sim": ["f.csv"]}
+
+
+def ia_site(tmp_path, body, code=("_skupno", "x_sim"), data=("x_sim",), figures=("1_x",)):
+    web = site(tmp_path, {"01_a": ch(body=body)}, figures=figures)
+    (web / "assets" / "interactive").mkdir(parents=True)
+    for c in code:
+        (web / "assets" / "interactive" / f"{c}.js").write_text(f"window.loaded_{c} = 1; // </script> inside code", encoding="utf-8")
+    (web / "interactive" / "a").mkdir(parents=True)
+    for d in data:
+        (web / "interactive" / "a" / f"{d}.json").write_text('{"p": [0.1, 0.2], "t": "</script>"}', encoding="utf-8")
+    return web
+
+
+def test_interactive_element_builds_with_its_data_code_and_fallback(tmp_path):
+    web = ia_site(tmp_path, "Besedilo.\n\n{{interaktivno: x_sim@2 | 1_x}}\n\n{{govor: Kliknem.}}")
+    assert wb.check(web, sources=SOURCES, ia_sources=IA_SOURCES).errors == []
+    doc = wb.build(web, out=tmp_path / "o.html", sources_md=lambda n: f"**Viri podatkov:** {n}.",
+                   ia_sources_md=lambda n: f"**Viri podatkov:** el {n}.").read_text(encoding="utf-8")
+    assert 'data-interactive="x_sim" data-scene="2"' in doc and 'class="ia-stage"' in doc
+    assert 'class="plot ia-fallback" data-figure="1_x" hidden' in doc and 'id="fig-1_x"' in doc     # fallback chart is in the page
+    assert 'id="ia-x_sim"' in doc and "window.loaded__skupno" in doc and "window.loaded_x_sim" in doc
+    assert doc.index("window.loaded__skupno") < doc.index("window.loaded_x_sim")                    # shared helpers first
+    assert "el x_sim." in doc and "web/assets/interactive/x_sim.js" in doc and "web/interactive/a/x_sim.json" in doc
+    import re
+    assert len(re.findall(r"<script", doc)) == len(re.findall(r"</script>", doc))                 # data and code cannot end a script early
+    assert "{{" not in re.sub(r"<script[^>]*>.*?</script>", "", doc, flags=re.S)
+
+
+def test_interactive_element_checks(tmp_path):
+    def errs(name, body, **kw):
+        return " ".join(wb.check(ia_site(tmp_path / name, body, **kw), sources=SOURCES, ia_sources=IA_SOURCES).errors)
+    assert "no code" in errs("code", "{{interaktivno: x_sim | 1_x}}", code=("_skupno",))
+    assert "no data" in errs("data", "{{interaktivno: x_sim | 1_x}}", data=())
+    assert "_skupno.js" in errs("shared", "{{interaktivno: x_sim | 1_x}}", code=("x_sim",))
+    assert "INTERACTIVE_SOURCES" in errs("src", "{{interaktivno: y_sim | 1_x}}", code=("_skupno", "x_sim", "y_sim"), data=("x_sim", "y_sim"))
+    assert "fallback figure '2_y'" in errs("fb", "{{interaktivno: x_sim | 2_y}}")                  # the fallback must exist
+    assert "fallback figure '9_z' has no FIGURE_SOURCES" in errs("fbs", "{{interaktivno: x_sim | 9_z}}", figures=("1_x", "9_z"))
+    assert "more than one figure or interactive" in errs("two", "{{figure: 1_x}}\n\n{{interaktivno: x_sim | 1_x}}")
+    assert "on its own line" in errs("inline", "Besedilo {{interaktivno: x_sim | 1_x}} v stavku.")
+    assert "on its own line" in errs("nofb", "{{interaktivno: x_sim}}")
+    bad = ia_site(tmp_path / "json", "{{interaktivno: x_sim | 1_x}}")
+    (bad / "interactive" / "a" / "x_sim.json").write_text("{not json", encoding="utf-8")
+    assert "not valid JSON" in " ".join(wb.check(bad, sources=SOURCES, ia_sources=IA_SOURCES).errors)
+
+
+def test_the_real_interactive_elements_have_sources_and_fallbacks():
+    from analysis.data_sources import INTERACTIVE_SOURCES, FIGURE_SOURCES
+    used = [m for c in wb.load_chapters() for s in c.screens for m in wb.IA_RE.findall(s)]
+    data, code = wb.load_interactive()
+    for name, _, fallback in used:
+        assert name in INTERACTIVE_SOURCES and name in data and name in code and fallback in FIGURE_SOURCES
+    assert wb.IA_SHARED in code

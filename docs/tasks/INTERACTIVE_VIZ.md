@@ -4,6 +4,12 @@ Written 2026-12-09. Goal: one or two visualizations that make people say "that's
 not only the result. Target: the next milestone; if done earlier, the current one. The talk stays at 15 minutes: both replace existing
 screens' charts, they do not add screens.
 
+## Status (2026-12-09)
+Both ideas built and checked in a browser (steps 1-4 and most of 5; see `docs/STATUS.md`). Decided during the build: idea 2 runs over **two**
+screens (`e_pike@1`: wave and rules; `e_pike@2`: the 708 by working day), idea 1 for E stays on the "Test" screen, so chapter 4 has one screen
+more (3.5 minutes; total 15.5). Idea 1 for H replaces `6w_register` on the 06b result screen. Open: John's review, rehearsal with the timer,
+the projector laptop, telling Petar (the contract changed; his chapters are untouched).
+
 ## The two ideas
 **1. "Test it yourself": the simulation behind E, run live.** A schematic year strip with report windows (shaded, 11 % of the year, as on
 average in the data). Button "Premešaj": all 708 announcements jump to random working days; a counter shows how many land in a window

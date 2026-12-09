@@ -89,6 +89,14 @@ _LAYOFFS = "data/processed/layoffs_clean.csv"
 _H3 = _SEC_PANEL                                        # causes.run_h3: revenue and cost growth 2019-2021 of tech companies
 _STOCK = [_LAYOFFS, "data/raw/sec_company_matches.csv", "data/raw/prices_daily.csv"]
 # Figures that show simulated data only (no data file): what the simulation is and where its code lives.
+# Interactive elements of the website (web/CONTRACT.md, "Interactive elements"): the files their data comes from, as for figures. Kept apart from
+# FIGURE_SOURCES because those names are checked against the figure builders. Each element is checked by problems() like a figure.
+INTERACTIVE_SOURCES = {
+    "e_pike": [_LAYOFFS, "data/raw/sec_company_matches.csv"],        # same data as 4w_lijak and 4w_srcni_utrip
+    "e_simulacija": [_LAYOFFS, "data/raw/sec_company_matches.csv"],  # same data as 4w_srcni_utrip
+    "h_simulacija": ["data/raw/surs_0700921S.csv"],                                            # same data as 6w_register
+}
+
 SIMULATED = {
     "6bw_kalibracija": "brez resničnih podatkov: izmišljeni (simulirani) mesečni podatki brez učinka, s katerimi smo pred registracijo "
                        "preizkusili oba testa (`analysis/hypotheses3_a.py`, funkcija `simulate`; isti preizkus je v `tests/test_hypotheses3_a.py`).",
@@ -227,9 +235,9 @@ def intermediates(files: list[str], derived: dict | None = None) -> list[str]:
 def problems(manifest: dict[str, dict] | None = None, figures: dict | None = None, derived: dict | None = None,
              labels: dict | None = None) -> list[str]:
     """Everything that would make a source line wrong: a file that is neither in the manifest nor derived, a manifest file
-    without a Slovenian label, a figure with no files. An empty list means every source line is complete."""
+    without a Slovenian label, a figure (or interactive element) with no files. An empty list means every source line is complete."""
     manifest = load_manifest() if manifest is None else manifest
-    figures = FIGURE_SOURCES if figures is None else figures
+    figures = {**FIGURE_SOURCES, **INTERACTIVE_SOURCES} if figures is None else figures
     derived = DERIVED if derived is None else derived
     labels = SOURCE_LABELS if labels is None else labels
     out = []

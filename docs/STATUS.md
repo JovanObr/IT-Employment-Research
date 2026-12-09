@@ -226,3 +226,17 @@ Reviewer notes 2026-12-06: (1) a few creative visualizations, (2) go deep on 2-3
   correct; both new screens checked in a browser at 1366x768 with WebGL: fit one screen, no console errors. Open: overlapping labels in both
   new charts, subtitles cut off; the 3D map needs WebGL; suggestions 1-2 of `FINAL_PRESENTATION.md` (A2 wording, "počasneje") not done yet.
 - (A) 2026-12-09, display fixes in B's `analysis/web_figures_b.py` (labels only, no numbers changed): `5w_putanja` labels 2016-2018 dropped (hover keeps them), pandemic note and ChatGPT callout moved to empty space, subtitle shortened; `6w_tezisce_3d` east-coast and moved west-coast bars re-placed, their labels set beside the bars at ground level, subtitle shortened. Checked in a browser at 1366x768 with WebGL: no overlapping text. Test for the path labels updated; 572 tests pass. Map size left for B to decide.
+- (A) 2026-12-09, **interactive visualizations (plan `docs/tasks/INTERACTIVE_VIZ.md`, ideas 1 and 2), built and checked, not yet reviewed by
+  John**: new element type `{{interaktivno: ime[@prizor] | nadomestni_graf}}` (`web_build`, `app.js`, `theme.css`, contract section
+  "Interactive elements"): Canvas 2D, seeded, inlined (still one offline file), fallback chart if the code fails or there is no canvas.
+  Data: `python -m analysis.web_interactive_a` -> `web/interactive/a/` (counts and anonymous p_i only; stops if any number differs from
+  `reports/`): funnel 4,626 / 911 / 905 / 864 / 708, 219 near a report, expected 79.05; H d = 0.238, noise sd 0.0138.
+  Elements: `e_pike` (chapter 4: the wave by month, the registered rules remove dots step by step, then the 708 fly to working days from
+  the nearest report), `e_simulacija` (E test run live: shuffle, 1000 runs, reveal 219), `h_simulacija` (06b result: AR(1) noise years,
+  1000 runs, reveal +0.24). Browser vs Python, 10,000 runs: E mean 78.9 (79.05), sd 8.45 (8.36); H sd 0.0137 (0.0138). Chapter 4 gets one
+  screen more (3 -> 3.5 min, **total 15.5: above the 15-minute cap**, build warns); the E test screen no longer states 79 and 219 before the
+  animation shows them; 06b's result screen shows `h_simulacija` instead of `6w_register` (now its fallback). Checked at 1366x768: every
+  screen one window high, no console errors, arrow keys and Space still move screens after clicking, fallback shown when canvas is off.
+  New tests: `tests/test_web_build.py` (element build and checks), `tests/test_web_interactive_a.py` (stages on a synthetic tracker; JS vs
+  Python when Node.js is installed). Not rehearsed aloud; not checked on the projector laptop.
+- (A) 2026-12-09, John's request: `e_pike` no longer plays by itself; each step is a click on "Naprej" ("Nazaj" one step back, "korak N od M" shown; a click during a move finishes it). Arriving on a screen shows a still picture (coming back: the last step). Contract: nothing in an interactive element moves by itself. The two simulations already waited for clicks.

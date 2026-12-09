@@ -1,7 +1,7 @@
 ---
 title: Se je res zgodilo?
 question: Napovedi se pokažejo v številu zaposlenih in so načrtovane
-minutes: 3
+minutes: 3.5
 owner: A
 ---
 ## Napoved se pokaže v številu zaposlenih
@@ -26,21 +26,31 @@ Napoved še ni odpuščanje. Zato smo preverili letna poročila: podjetja, ki so
 
 ## Podatki: od 4.626 napovedi do 708
 
-Napovedi so s seznama Layoffs.fyi, datumi poročil pa iz uradnih obvestil, ki jih podjetja oddajo ameriški borzni agenciji ob objavi rezultatov (obrazec 8-K, točka 2.02).
+Vsaka pika je ena napoved s seznama Layoffs.fyi. Pravila, zapisana vnaprej, ohranijo le napovedi podjetij, za katera poznamo datume [[četrtletno poročilo|četrtletnih poročil]] (iz uradnih obvestil ameriški borzni agenciji).
 
-{{figure: 4w_lijak}}
+{{interaktivno: e_pike@1 | 4w_lijak}}
 
-{{govor: Ostanejo le podjetja na ameriški borzi, ker samo za njih poznamo datume poročil. Napoved ohranimo le, če ima podjetje v tistem letu vsaj tri poročila, sicer njegovega koledarja ne poznamo. Pravila so bila zapisana vnaprej. Tako dobimo 708 napovedi 306 podjetij.}}
+{{govor: Najprej vidimo val: vsaka pika je ena napoved, po mesecih. Z vsakim klikom na Naprej eno pravilo vzame pike: ostanejo le podjetja na ameriški borzi, ker samo za njih poznamo datume poročil (obrazec 8-K, točka 2.02); ena napoved na podjetje in dan; obdobje od 11. 3. 2020 do 30. 6. 2026; in podjetje mora imeti v tistem letu vsaj tri poročila, sicer njegovega koledarja ne poznamo. Ostane 708 napovedi 306 podjetij.}}
 
 ---
 
-## Test: kaj bi pričakovali po naključju?
+## Kdaj so bile objavljene?
 
-V simulaciji smo vsako napoved prestavili na naključen delovni dan istega leta. Tako bi jih v okno ob poročilih padlo okoli **79**. V resnici jih je padlo **219**, največ prav na dan poročila.
+Istih 708 pik zdaj razporedimo po tem, koliko delovnih dni je bila napoved od najbližjega poročila istega podjetja.
 
-{{figure: 4w_srcni_utrip}}
+{{interaktivno: e_pike@2 | 4w_srcni_utrip}}
 
-{{govor: Za vsako napoved izračunamo, kolikšen del delovnih dni v tistem letu leži v oknih ob poročilih tega podjetja; to je verjetnost, da bi tja padla po naključju. Seštevek je pričakovano število, 79. Nato smo 10.000-krat simulirali naključne dneve: niti enkrat ni bilo 219 ali več. Zato je p manjši od 0,001 in hipoteza je potrjena tudi po popravku za štiri teste. Oranžna črta je skoraj ravna, modri stolpci pa na dan poročila poskočijo skoraj dvanajstkrat više.}}
+{{govor: Prvi klik na Naprej prestavi pike, drugi doda primerjavo z naključjem. Na dan poročila je 132 napovedi; če bi bil dan napovedi naključen, bi jih bilo tam okoli 11, kar kaže oranžna črta. V oknu treh delovnih dni pred in po poročilu jih je 219. Sivi kupčki na robovih so napovedi, ki so bile več kot 15 delovnih dni od poročila. Ali je 219 lahko naključje, pokaže naslednji zaslon.}}
+
+---
+
+## Test: koliko bi jih padlo v okno po naključju?
+
+Vsako napoved prestavimo na naključen delovni dan istega leta in preštejemo, koliko jih pade v okna ob poročilih. Nato poskus ponovimo tisočkrat.
+
+{{interaktivno: e_simulacija | 4w_srcni_utrip}}
+
+{{govor: Kliknem Premešaj: pike skočijo na naključne dni, oranžne so tiste, ki padejo v okno. Vsaka napoved pade v okno s svojo verjetnostjo, ki je delež delovnih dni tistega leta ob poročilih njenega podjetja; leto na sliki je le shema. Nato 1000-krat: nabere se kup okoli 79, kar je pričakovano število. Nato Pokaži resnico: 219, daleč desno od kupa. V registriranem testu smo naredili 10.000 poskusov in niti eden ni dosegel 219, zato je p manjši od 0,001 in hipoteza je potrjena tudi po popravku za štiri teste.}}
 
 ---
 

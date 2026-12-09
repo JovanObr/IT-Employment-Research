@@ -41,11 +41,11 @@ Preden smo zapisali hipotezo, smo test preizkusili na izmišljenih podatkih, kje
 
 ## Rezultat: v registru ni padca
 
-V IT podjetjih je bilo leta 2023 **21.475** ljudi, leta 2021 pa **18.564**: **16 % več**. Delež med vsemi zaposlenimi je zrasel z 2,06 % na 2,30 %, medtem ko je anketa kazala padec.
+V IT podjetjih je bilo leta 2023 **21.475** ljudi, leta 2021 pa **18.564**: **16 % več**. Ali je razlika med letoma večja od običajnega mesečnega nihanja?
 
-{{figure: 6w_register}}
+{{interaktivno: h_simulacija | 6w_register}}
 
-{{govor: Razlika +0,24 odstotne točke je daleč zunaj običajnega nihanja: v 10.000 simulacijah ni bila niti enkrat tako velika, zato je p manjši od 0,001 in hipoteza je potrjena tudi po popravku za dva testa. Tudi rast se ni upočasnila: 2022 in 2023 sta bili nad trendom let pred pandemijo. Skok januarja 2023 je sezonski, ker januarja vsako leto pade skupno število zaposlenih.}}
+{{govor: Kliknem Nov poskus: oranžna črta je delež, kot bi se gibal, če se ne bi zgodilo nič, samo z nihanjem, ki smo ga izmerili v letih 2015 do 2019. Razlika med povprečjema let 2023 in 2021 je tu le nekaj stotink točke. 1000-krat: vse razlike so blizu nič. Pokaži resnico: delež je zrasel z 2,06 % na 2,30 %, za 0,24 odstotne točke, daleč zunaj običajnega nihanja. V registriranem testu z 10.000 simulacijami ni bila nobena tako velika, zato je p manjši od 0,001 in hipoteza je potrjena tudi po popravku za dva testa. Tudi rast se ni upočasnila: 2022 in 2023 sta bili nad trendom let pred pandemijo. Anketa je v istem času kazala padec.}}
 
 ---
 
