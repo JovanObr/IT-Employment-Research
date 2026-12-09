@@ -134,7 +134,8 @@ def test_path_has_one_point_per_year_in_time_order():
     grey, blue = fig.data
     assert len(grey.x) + len(blue.x) == len(fl) + 1                # 2022 ends the grey part and starts the blue one
     assert grey.x[-1] == blue.x[0] and grey.y[-1] == blue.y[0]
-    assert list(grey.text) == [str(y) for y in range(2015, 2023)]
+    assert list(grey.customdata) == [str(y) for y in range(2015, 2023)]   # hover names every year
+    assert list(grey.text) == ["2015", "", "", "", "2019", "2020", "2021", "2022"]   # 2016-2018 unlabelled: they sit on 2015/2019
 
 
 def test_shift_title_names_who_was_overtaken():

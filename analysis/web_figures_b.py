@@ -166,21 +166,24 @@ def fig_path(fl: pd.DataFrame, last_month: str) -> go.Figure:
     d = pd.DataFrame({"remote": fl["remote"] * 100, "ai": fl["ai_ml"] * 100}).round(1)
     before, after = d.loc[:2022], d.loc[2022:]
     fig = go.Figure()
-    fig.add_trace(go.Scatter(x=before["remote"], y=before["ai"], mode="lines+markers+text", text=[str(y) for y in before.index],
-                             textposition="bottom center", line=dict(color=ROLE["context"], width=3), marker=dict(size=10),
-                             hovertemplate="%{text}: daljava %{x:.0f} %, umetna inteligenca %{y:.0f} %<extra></extra>", name="do 2022"))
+    # Years 2016-2018 sit almost on top of 2015 and 2019: label the ends of that cluster only (the hover still names every year).
+    fig.add_trace(go.Scatter(x=before["remote"], y=before["ai"], mode="lines+markers+text",
+                             text=["" if y in (2016, 2017, 2018) else str(y) for y in before.index], customdata=[str(y) for y in before.index],
+                             textposition=["bottom left" if y == 2021 else "bottom center" for y in before.index],
+                             line=dict(color=ROLE["context"], width=3), marker=dict(size=10),
+                             hovertemplate="%{customdata}: daljava %{x:.0f} %, umetna inteligenca %{y:.0f} %<extra></extra>", name="do 2022"))
     fig.add_trace(go.Scatter(x=after["remote"], y=after["ai"], mode="lines+markers+text",
                              text=[""] + [str(y) for y in after.index[1:]], textposition="middle right",
                              line=dict(color=ROLE["main"], width=4), marker=dict(size=12),
                              hovertemplate="daljava %{x:.0f} %, umetna inteligenca %{y:.0f} %<extra></extra>", name="po ChatGPT"))
     _layout(fig, 520)
-    if 2020 in d.index:
-        wt.callout(fig, float(d.at[2020, "remote"]), float(d.at[2020, "ai"]), "pandemija: v desno", ax=-10, ay=-70)
-    if 2023 in d.index:
-        wt.callout(fig, float(d.at[2023, "remote"]), float(d.at[2023, "ai"]), "ChatGPT: navzgor", ax=-90, ay=-40)
+    if 2019 in d.index and 2020 in d.index:          # a plain label above the flat pandemic stretch, no arrow (nothing else sits there)
+        fig.add_annotation(x=(float(d.at[2019, "remote"]) + float(d.at[2020, "remote"])) / 2, y=float(d.at[2019, "ai"]) + 6,
+                           text="pandemija: pot gre v desno →", showarrow=False, font=dict(color=PALETTE["ink"]))
+    if 2023 in d.index:                                # to the right of the blue path, where the chart is empty
+        wt.callout(fig, float(d.at[2023, "remote"]), float(d.at[2023, "ai"]), "po ChatGPT:<br>pot gre navzgor", ax=70, ay=-55)
     wt.title(fig, "Najprej je prišlo delo na daljavo, nato umetna inteligenca",
-             "vsaka pika je eno leto: delež objav na Hacker News z delom na daljavo (vodoravno) in z umetno inteligenco (navpično); "
-             + _partial(last_month))
+             "vsaka pika je eno leto objav na Hacker News; " + _partial(last_month))
     fig.update_layout(showlegend=False, xaxis=dict(title="ponuja delo na daljavo (% objav)", range=[10, 95]),
                       yaxis=dict(title="omenja umetno inteligenco (% objav)", range=[0, max(65.0, float(d["ai"].max()) + 8)]))
     return fig
@@ -238,10 +241,13 @@ def fig_shift(sh: pd.DataFrame, n: int = 12) -> go.Figure:
 
 # Where each pair of 3D bars stands (lon, lat): crowded metros are moved into the sea or away from their neighbours and joined to their
 # real location by a thin line on the ground. Extra label height (share points) where labels would overlap. Display choices only.
-BAR_BASE = {"Boston": (-61.5, 45.0), "New York": (-64.5, 40.5), "Philadelphia": (-62.5, 35.5), "Washington": (-69.5, 31.0),
-            "Baltimore": (-83.0, 41.0), "San Francisco": (-129.0, 41.5), "San Jose": (-127.5, 30.0), "Los Angeles": (-117.6, 33.8),
+BAR_BASE = {"Boston": (-60.0, 45.5), "New York": (-62.0, 41.0), "Philadelphia": (-63.5, 36.5), "Baltimore": (-66.0, 32.0),
+            "Washington": (-70.0, 27.5), "San Francisco": (-130.5, 40.0), "San Jose": (-130.5, 32.5), "Los Angeles": (-117.6, 33.8),
             "Dallas": (-96.0, 32.8), "Austin": (-100.5, 28.5)}
-LABEL_LIFT = {"Boston": 1.6, "Philadelphia": 1.5, "San Francisco": 1.0}
+# Which side of its bars each label sits on: away from the crowd (east coast to the right, moved west-coast bars to the left).
+LABEL_SIDE = {"Boston": "middle right", "New York": "middle right", "Philadelphia": "middle right", "Baltimore": "middle right",
+              "Washington": "middle right", "San Francisco": "middle left", "San Jose": "middle left"}
+LABEL_LIFT = {}
 
 
 class _Boxes:
@@ -279,7 +285,7 @@ def fig_shift_3d(sh: pd.DataFrame, n: int = 12, w: float = 1.1, gap: float = 0.2
     top = sh.head(n)
     grey, up, down = _Boxes(), _Boxes(), _Boxes()
     lead = ([], [], [])
-    lab, hov = {k: [] for k in ("x", "y", "z", "t", "c")}, {k: [] for k in ("x", "y", "z", "t")}
+    lab, hov = {k: [] for k in ("x", "y", "z", "t", "c", "p")}, {k: [] for k in ("x", "y", "z", "t")}
     for _, r in top.iterrows():
         bx, by = BAR_BASE.get(r["name"], (float(r["lon"]), float(r["lat"])))
         grey.add(bx - w - gap / 2, by - w / 2, w, w, float(r["s19"]))
@@ -289,8 +295,11 @@ def fig_shift_3d(sh: pd.DataFrame, n: int = 12, w: float = 1.1, gap: float = 0.2
                 lst += v
         col = ROLE["main"] if r["diff"] > 0.05 else ROLE["contrast"] if r["diff"] < -0.05 else ROLE["context"]
         h = max(float(r["s19"]), float(r["s24"]))
-        for k, v in (("x", bx), ("y", by), ("z", h + 0.9 + LABEL_LIFT.get(r["name"], 0.0)), ("t", f"<b>{r['name']}</b> {_pp(r['diff'])}"),
-                     ("c", col)):
+        side = LABEL_SIDE.get(r["name"])
+        lx = bx + (w + gap + 0.4 if side == "middle right" else -(w + gap + 0.4) if side == "middle left" else 0.0)
+        lz = (0.3 if side else h + 0.9) + LABEL_LIFT.get(r["name"], 0.0)   # side labels at ground level: their bases form an even column
+        for k, v in (("x", lx), ("y", by), ("z", lz), ("t", f"<b>{r['name']}</b> {_pp(r['diff'])}"), ("c", col),
+                     ("p", side or "top center")):
             lab[k].append(v)
         for k, v in (("x", bx), ("y", by), ("z", h / 2), ("t", f"<b>{r['name']}</b><br>2019: {_pct(r['s19'], 1)}<br>"
                                                                 f"2024: {_pct(r['s24'], 1)}<br>{_pp(r['diff'])}")):
@@ -307,7 +316,8 @@ def fig_shift_3d(sh: pd.DataFrame, n: int = 12, w: float = 1.1, gap: float = 0.2
     fig.add_trace(grey.mesh(ROLE["context"]).update(name="2019"))
     fig.add_trace(up.mesh(ROLE["main"]).update(name="2024, več"))
     fig.add_trace(down.mesh(ROLE["contrast"]).update(name="2024, manj"))
-    fig.add_trace(go.Scatter3d(x=lab["x"], y=lab["y"], z=lab["z"], mode="text", text=lab["t"], textfont=dict(color=lab["c"], size=13),
+    fig.add_trace(go.Scatter3d(x=lab["x"], y=lab["y"], z=lab["z"], mode="text", text=lab["t"], textposition=lab["p"],
+                               textfont=dict(color=lab["c"], size=13),
                                hoverinfo="skip", name="oznake"))
     fig.add_trace(go.Scatter3d(x=hov["x"], y=hov["y"], z=hov["z"], mode="markers", marker=dict(size=10, color="rgba(0,0,0,0)"),
                                text=hov["t"], hovertemplate="%{text}<extra></extra>", name="podatki"))
@@ -317,13 +327,12 @@ def fig_shift_3d(sh: pd.DataFrame, n: int = 12, w: float = 1.1, gap: float = 0.2
     winner, loser = top.loc[top["diff"].idxmax(), "name"], top.loc[top["diff"].idxmin(), "name"]
     head = f"{winner} je prehitel {' in '.join(passed)}" if passed else f"{winner} je pridobil največ"
     wt.title(fig, f"{head}, {loser} je izgubil največ",
-             f"delež delovnih mest v IT storitvah 2019 (siv stolpec) → 2024 (barvni), med {len(sh)} mesti ZDA s podatki za obe leti; "
-             "modro: delež se je povečal, oranžno: zmanjšal; graf lahko zavrtite z miško")
+             f"delež IT delovnih mest med {len(sh)} mesti ZDA: sivo 2019, barvno 2024 (modro več, oranžno manj); zavrtite z miško")
     hidden = dict(visible=False, showbackground=False)
     zmax = max(14.0, float(top[["s19", "s24"]].max().max()) + 3)
     fig.update_layout(showlegend=False, margin=dict(l=0, r=0, t=80, b=0),
-                      scene=dict(xaxis=dict(hidden, range=[-132, -59]), yaxis=dict(hidden, range=[24, 50]),
-                                 zaxis=dict(hidden, range=[0, zmax]), aspectmode="manual", aspectratio=dict(x=4.4, y=1.85, z=0.85),
+                      scene=dict(xaxis=dict(hidden, range=[-140, -50]), yaxis=dict(hidden, range=[24, 50]),
+                                 zaxis=dict(hidden, range=[0, zmax]), aspectmode="manual", aspectratio=dict(x=5.4, y=1.85, z=0.85),
                                  camera=dict(eye=dict(x=0.12, y=-0.82, z=0.62), center=dict(x=0, y=0, z=-0.1),
                                              projection=dict(type="orthographic"))))
     return fig

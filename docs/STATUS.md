@@ -220,3 +220,9 @@ Reviewer notes 2026-12-06: (1) a few creative visualizations, (2) go deep on 2-3
   in the hover, because 3D heights are hard to compare. `6w_tezisce` (slope) kept as a spare; `metro_shares` now carries lat/lon.
   2 new tests; 572 tests pass; `--check` 15 of 17 minutes; `web/dist/` rebuilt. Figure looked at as PNG (kaleido); not checked in the
   site at 1366x768 and not rehearsed aloud.
+- (A) 2026-12-09: candidate charts on a preview page only (`analysis/web_preview_a.py` -> `web/build/predogled.html`: story loop, dot grids,
+  evidence ruler); not in the presentation. Plan for two interactive visualizations of E: `docs/tasks/INTERACTIVE_VIZ.md`.
+- (A) 2026-12-09, review of B's `57037f8`: numbers of `6w_tezisce` recomputed (263 metros; Dallas 5.54 -> 7.87 %, Boston -1.17 points) and
+  correct; both new screens checked in a browser at 1366x768 with WebGL: fit one screen, no console errors. Open: overlapping labels in both
+  new charts, subtitles cut off; the 3D map needs WebGL; suggestions 1-2 of `FINAL_PRESENTATION.md` (A2 wording, "počasneje") not done yet.
+- (A) 2026-12-09, display fixes in B's `analysis/web_figures_b.py` (labels only, no numbers changed): `5w_putanja` labels 2016-2018 dropped (hover keeps them), pandemic note and ChatGPT callout moved to empty space, subtitle shortened; `6w_tezisce_3d` east-coast and moved west-coast bars re-placed, their labels set beside the bars at ground level, subtitle shortened. Checked in a browser at 1366x768 with WebGL: no overlapping text. Test for the path labels updated; 572 tests pass. Map size left for B to decide.
