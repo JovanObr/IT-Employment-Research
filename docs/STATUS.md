@@ -204,3 +204,19 @@ Reviewer notes 2026-12-06: (1) a few creative visualizations, (2) go deep on 2-3
   **15 minutes**. Time check now warns above 15 and fails above 17 (`web_build.MAX_MINUTES`). Theme: a screen with a chart is exactly
   one window high and the chart takes the room left (checked: no screen taller than 1366x768, no console errors).
 - [ ] (B) Review A's changes and suggestions: `docs/tasks/FINAL_PRESENTATION.md` (rule: the agent proposes, Petar decides, then edits).
+- [x] (B) 2026-12-09, reviewer note 1, **done by the coding agent (Claude), changes accepted by Petar**: two new figures in
+  `analysis/web_figures_b.py`. `5w_putanja` = one point per year, Hacker News remote share (x) against AI share (y), 2015-2026
+  (pandemic: right, 31.8 % -> 83.0 %; after ChatGPT: up and left, AI 17.6 % -> 56.8 %, remote 53.7 %). `6w_tezisce` = slope chart of each
+  metro's share of IT-services jobs 2019 -> 2024, 12 biggest metros, shares among the 263 metros usable in both years (not the US total;
+  Chicago, Houston, Atlanta withheld): Dallas 5.5 % -> 7.9 % (+2.3 points) passes San Francisco and San Jose, Boston -1.2 points.
+  Chapter 5 now has one screen (`5w_putanja`, 1.5 -> 1 min), chapter 6 opens with `6w_tezisce` instead of `6w_regije` (1.5 -> 2 min);
+  total still 15. Old figures `5w_daljava`, `5w_ui`, `6w_regije` are **kept** in the builder and `FIGURE_SOURCES` as spares (Petar's choice).
+  New helpers `metro_shares`, `_dodge`, `facts()["shares"]`; 5 new tests; 570 tests pass; `web/dist/` rebuilt. Figures looked at as PNG;
+  **not checked** as screens in a browser at 1366x768 (headless Chrome screenshot did not render the page) and not rehearsed aloud.
+- [x] (B) 2026-12-09, same day, **done by the coding agent (Claude), changes accepted by Petar**: chapter 6's first screen now shows
+  `6w_tezisce_3d` (`fig_shift_3d`): the same shares as `6w_tezisce` as a 3D map, a pair of bars per metro (grey 2019, blue/orange 2024)
+  on the US outline (`geo.US48_OUTLINE`, works offline), orthographic camera, turnable with the mouse; crowded metros (east coast,
+  SF/San Jose, Dallas/Austin) moved by `BAR_BASE` with a thin line to their real place (display only). Exact numbers above each pair and
+  in the hover, because 3D heights are hard to compare. `6w_tezisce` (slope) kept as a spare; `metro_shares` now carries lat/lon.
+  2 new tests; 572 tests pass; `--check` 15 of 17 minutes; `web/dist/` rebuilt. Figure looked at as PNG (kaleido); not checked in the
+  site at 1366x768 and not rehearsed aloud.

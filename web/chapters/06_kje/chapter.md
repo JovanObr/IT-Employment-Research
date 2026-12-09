@@ -1,16 +1,16 @@
 ---
 title: Kje?
 question: Jug ZDA proti velikim središčem, vzhodna proti zahodni obali
-minutes: 1.5
+minutes: 2
 owner: B
 ---
-## Rasla so hitro rastoča mesta, ne velika središča
+## Dallas je prehitel San Francisco in San Jose
 
-Med 2019 in 2024 se je število delovnih mest v [[it storitve|IT storitvah]] v hitro rastočih mestih, kot so Dallas (+48 %), Orlando in Miami, povečalo za približno tretjino. V velikih tehnoloških središčih je večinoma stagniralo ali padlo (srednje **−2 %**): San Francisco, Boston in Los Angeles so izgubili.
+Leta 2019 je imel Dallas 5,5 % vseh delovnih mest v [[it storitve|IT storitvah]] v 263 ameriških [[mestno območje|mestnih območjih]] s podatki, leta 2024 že **7,9 %**. San Francisco in San Jose sta delež izgubila, Boston največ (**−1,2** odstotne točke). Pridobili so tudi Austin, Denver in Seattle.
 
-{{figure: 6w_regije}}
+{{figure: 6w_tezisce_3d}}
 
-{{govor: Podatki so iz ameriškega popisa zaposlenih QCEW, ki šteje vsa delovna mesta po [[mestno območje|mestnih območjih]]. Skupini mest smo prevzeli iz študije inštituta Brookings iz leta 2022, ki je ta premik napovedala. Izjemi sta Austin, ki šteje med velika središča, a je zrasel za 40 odstotkov, in Seattle s 15 odstotki; San Diego pa je med hitro rastočimi izgubil 10 odstotkov. Za Atlanto, Kansas City in St. Louis urad števila zaposlenih ne objavi, zato jih na grafu ni.}}
+{{govor: Podatki so iz ameriškega popisa zaposlenih QCEW. Delež računamo med 263 mesti, za katera urad objavi število zaposlenih v obeh letih; Chicago, Houston in Atlanta zato manjkajo. Vsako mesto ima dva stolpca: sivi je delež leta 2019, barvni leta 2024; modri pomeni, da je delež zrasel, oranžni, da je padel. Mesta na vzhodni obali in v Kaliforniji smo zaradi gneče premaknili na morje, tanka črta kaže, kje v resnici ležijo. Graf lahko zavrtite z miško. Dallas je zrasel za 48 odstotkov. Študija inštituta Brookings iz leta 2022 je ta premik napovedala: hitro rastoča mesta, kot so Dallas, Orlando in Miami, so zrasla za približno tretjino, velika tehnološka središča pa so srednje izgubila 2 odstotka.}}
 
 ---
 

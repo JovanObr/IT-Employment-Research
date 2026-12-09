@@ -5,7 +5,7 @@
 Reads only committed files, so it runs without the raw data:
   data/processed/hn_flags_monthly.csv       (python -m analysis.hn_text flags)          remote and AI shares of Hacker News posts
   data/processed/indeed_remote_monthly.csv  (python -m analysis.compare_text_geo aggregates)  Indeed remote/hybrid share, software postings
-  data/processed/metro_map_data.csv         (python -m analysis.geo mapdata)            IT job growth 2019-2024 by metro
+  data/processed/metro_map_data.csv         (python -m analysis.geo mapdata)            IT jobs 2019 and 2024 by metro (growth, shares)
   reports/hypotheses2_b_results.json        (python -m analysis.hypotheses2_b)         A2, F and the Slovenia check B1
   reports/hypotheses3_b_results.json        (python -m analysis.hypotheses3_b)         G (figure 2w_drzave, chapter 2, text by Stream A)
 
@@ -23,6 +23,7 @@ import pandas as pd
 import plotly.graph_objects as go
 
 from analysis import web_theme as wt
+from analysis.geo import US48_OUTLINE
 from analysis.viz_theme import PALETTE, base_layout, sl_num
 
 log = logging.getLogger("covid_it_data")
@@ -86,6 +87,31 @@ def study_metros(geo: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def metro_shares(geo: pd.DataFrame) -> pd.DataFrame:
+    """Each metro's share (%) of IT-services jobs in 2019 and 2024, among the metros usable in both years (QCEW withholds the rest).
+
+    The denominator is the sum over those metros, not the US total: metros with withheld employment (Chicago, Houston, Atlanta, ...)
+    are left out of both years alike. Columns: cbsa_code, name (first city of the metro name), s19, s24, lat, lon,
+    diff (percentage points)."""
+    g = geo.assign(cbsa_code=geo["cbsa_code"].astype(str).str.zfill(5))
+    g = g[g["usable"].astype(str).str.lower().isin(["true", "1"])].dropna(subset=["emp_it_2019", "emp_it_2024"])
+    name = g["metro_name"].astype(str).str.split(",").str[0].str.split("-").str[0]
+    out = pd.DataFrame({"cbsa_code": g["cbsa_code"], "name": name,
+                        "s19": 100 * g["emp_it_2019"] / g["emp_it_2019"].sum(), "s24": 100 * g["emp_it_2024"] / g["emp_it_2024"].sum(),
+                        "lat": g["lat"] if "lat" in g else np.nan, "lon": g["lon"] if "lon" in g else np.nan})
+    out["diff"] = out["s24"] - out["s19"]
+    return out.sort_values("s19", ascending=False).reset_index(drop=True)
+
+
+def _dodge(values: pd.Series, gap: float) -> pd.Series:
+    """Label positions at least `gap` apart, keeping the order of the values (lowest stays where it is, the others move up)."""
+    pos, last = {}, -np.inf
+    for i in values.sort_values().index:
+        pos[i] = max(float(values[i]), last + gap)
+        last = pos[i]
+    return pd.Series(pos)
+
+
 def load_inputs() -> dict:
     flags = pd.read_csv(PROCESSED / "hn_flags_monthly.csv")
     indeed = pd.read_csv(PROCESSED / "indeed_remote_monthly.csv")
@@ -94,7 +120,8 @@ def load_inputs() -> dict:
     g_path = REPORTS / "hypotheses3_b_results.json"
     if g_path.exists():
         res = {**res, "G": json.loads(g_path.read_text(encoding="utf-8"))["G"]}
-    return {"flags": yearly_flags(flags), "indeed": yearly_indeed(indeed), "metros": study_metros(geo), "results": res,
+    return {"flags": yearly_flags(flags), "indeed": yearly_indeed(indeed), "metros": study_metros(geo), "shares": metro_shares(geo),
+            "results": res,
             "last_month": str(flags["month"].max())}
 
 
@@ -132,6 +159,33 @@ def fig_ai(fl: pd.DataFrame, last_month: str) -> go.Figure:
     return fig
 
 
+def fig_path(fl: pd.DataFrame, last_month: str) -> go.Figure:
+    """One point per year: remote share (x) against AI share (y) of Hacker News posts, joined in time order.
+
+    Grey up to 2022 (ChatGPT came out in November 2022), blue from 2022 on: the path first moves right (pandemic), then up and left."""
+    d = pd.DataFrame({"remote": fl["remote"] * 100, "ai": fl["ai_ml"] * 100}).round(1)
+    before, after = d.loc[:2022], d.loc[2022:]
+    fig = go.Figure()
+    fig.add_trace(go.Scatter(x=before["remote"], y=before["ai"], mode="lines+markers+text", text=[str(y) for y in before.index],
+                             textposition="bottom center", line=dict(color=ROLE["context"], width=3), marker=dict(size=10),
+                             hovertemplate="%{text}: daljava %{x:.0f} %, umetna inteligenca %{y:.0f} %<extra></extra>", name="do 2022"))
+    fig.add_trace(go.Scatter(x=after["remote"], y=after["ai"], mode="lines+markers+text",
+                             text=[""] + [str(y) for y in after.index[1:]], textposition="middle right",
+                             line=dict(color=ROLE["main"], width=4), marker=dict(size=12),
+                             hovertemplate="daljava %{x:.0f} %, umetna inteligenca %{y:.0f} %<extra></extra>", name="po ChatGPT"))
+    _layout(fig, 520)
+    if 2020 in d.index:
+        wt.callout(fig, float(d.at[2020, "remote"]), float(d.at[2020, "ai"]), "pandemija: v desno", ax=-10, ay=-70)
+    if 2023 in d.index:
+        wt.callout(fig, float(d.at[2023, "remote"]), float(d.at[2023, "ai"]), "ChatGPT: navzgor", ax=-90, ay=-40)
+    wt.title(fig, "Najprej je prišlo delo na daljavo, nato umetna inteligenca",
+             "vsaka pika je eno leto: delež objav na Hacker News z delom na daljavo (vodoravno) in z umetno inteligenco (navpično); "
+             + _partial(last_month))
+    fig.update_layout(showlegend=False, xaxis=dict(title="ponuja delo na daljavo (% objav)", range=[10, 95]),
+                      yaxis=dict(title="omenja umetno inteligenco (% objav)", range=[0, max(65.0, float(d["ai"].max()) + 8)]))
+    return fig
+
+
 # ---------------------------------------------------------------------------------------- chapter 6
 def fig_regions(m: pd.DataFrame) -> go.Figure:
     d = m.dropna(subset=["growth"]).sort_values("growth")
@@ -148,6 +202,130 @@ def fig_regions(m: pd.DataFrame) -> go.Figure:
     fig.update_layout(xaxis=dict(title="sprememba (%)", zeroline=True), yaxis=dict(title="", categoryorder="array",
                       categoryarray=list(d["name"]), dtick=1, tickfont=dict(size=14)), barmode="overlay", bargap=0.25,
                       legend=dict(orientation="h", y=-0.15, x=0))
+    return fig
+
+
+def _pp(x: float) -> str:
+    """Signed percentage points with a real minus sign: +2,3 o. t., −1,2 o. t."""
+    return ("+" if x > 0 else "−" if x < 0 else "") + f"{sl_num(abs(x), 1)} o. t."
+
+
+def fig_shift(sh: pd.DataFrame, n: int = 12) -> go.Figure:
+    """Slope chart: share of IT-services jobs 2019 -> 2024 for the n biggest metros of 2019. Blue = share rose, orange = fell."""
+    top = sh.head(n)
+    y19, y24 = _dodge(top["s19"], 0.42), _dodge(top["s24"], 0.42)
+    lead = top.loc[top["diff"].idxmax()]
+    fig = go.Figure()
+    for i, r in top.iterrows():
+        col = ROLE["main"] if r["diff"] > 0.05 else ROLE["contrast"] if r["diff"] < -0.05 else ROLE["context"]
+        fig.add_trace(go.Scatter(x=[2019, 2024], y=[round(r["s19"], 2), round(r["s24"], 2)], mode="lines+markers",
+                                 line=dict(color=col, width=5 if i == lead.name else 3), marker=dict(size=8), name=r["name"],
+                                 hovertemplate=f"{r['name']}: %{{y:.1f}} %<extra>{_pp(r['diff'])}</extra>"))
+        fig.add_annotation(x=2024, y=y24[i], text=f"<b>{r['name']}</b> {_pp(r['diff'])}", xanchor="left", xshift=10, showarrow=False,
+                           font=dict(color=col, size=13))
+        fig.add_annotation(x=2019, y=y19[i], text=r["name"], xanchor="right", xshift=-10, showarrow=False, font=dict(color=col, size=13))
+    _layout(fig, 600)
+    passed = [r["name"] for _, r in top.iterrows() if r["s19"] > lead["s19"] and r["s24"] < lead["s24"]]
+    loser = top.loc[top["diff"].idxmin(), "name"]
+    head = f"{lead['name']} je prehitel {' in '.join(passed)}" if passed else f"{lead['name']} je pridobil največ"
+    wt.title(fig, f"{head}, {loser} je izgubil največ",
+             f"delež delovnih mest v IT storitvah, {n} največjih mest (2019), med {len(sh)} mesti ZDA s podatki za obe leti; "
+             "modro: delež se je povečal, oranžno: zmanjšal")
+    fig.update_layout(showlegend=False, xaxis=dict(tickvals=[2019, 2024], range=[2016.8, 2026.4], title=""),
+                      yaxis=dict(title="delež (%)", rangemode="tozero"))
+    return fig
+
+
+# Where each pair of 3D bars stands (lon, lat): crowded metros are moved into the sea or away from their neighbours and joined to their
+# real location by a thin line on the ground. Extra label height (share points) where labels would overlap. Display choices only.
+BAR_BASE = {"Boston": (-61.5, 45.0), "New York": (-64.5, 40.5), "Philadelphia": (-62.5, 35.5), "Washington": (-69.5, 31.0),
+            "Baltimore": (-83.0, 41.0), "San Francisco": (-129.0, 41.5), "San Jose": (-127.5, 30.0), "Los Angeles": (-117.6, 33.8),
+            "Dallas": (-96.0, 32.8), "Austin": (-100.5, 28.5)}
+LABEL_LIFT = {"Boston": 1.6, "Philadelphia": 1.5, "San Francisco": 1.0}
+
+
+class _Boxes:
+    """Cuboids collected into one Mesh3d (8 corners and 12 triangles each)."""
+    FACES = ((0, 1, 2), (0, 2, 3), (4, 5, 6), (4, 6, 7), (0, 1, 5), (0, 5, 4), (1, 2, 6), (1, 6, 5), (2, 3, 7), (2, 7, 6),
+             (3, 0, 4), (3, 4, 7))
+
+    def __init__(self) -> None:
+        self.x: list[float] = []
+        self.y: list[float] = []
+        self.z: list[float] = []
+        self.ijk: list[tuple[int, int, int]] = []
+
+    def add(self, x0: float, y0: float, w: float, d: float, h: float) -> None:
+        n = len(self.x)
+        for dz in (0.0, h):
+            for dx, dy in ((0, 0), (w, 0), (w, d), (0, d)):
+                self.x.append(x0 + dx)
+                self.y.append(y0 + dy)
+                self.z.append(dz)
+        self.ijk += [(n + a, n + b, n + c) for a, b, c in self.FACES]
+
+    def mesh(self, color: str) -> go.Mesh3d:
+        i, j, k = (list(t) for t in zip(*self.ijk)) if self.ijk else ([], [], [])
+        return go.Mesh3d(x=self.x, y=self.y, z=self.z, i=i, j=j, k=k, color=color, flatshading=True, hoverinfo="skip",
+                         lighting=dict(ambient=0.8, diffuse=0.5, specular=0.1, roughness=0.9),
+                         lightposition=dict(x=-5e4, y=-1e5, z=1e5))
+
+
+def fig_shift_3d(sh: pd.DataFrame, n: int = 12, w: float = 1.1, gap: float = 0.2) -> go.Figure:
+    """US map with a pair of 3D bars per metro (n biggest of 2019): grey = share 2019, blue/orange = share 2024 (rose/fell).
+
+    Bar height in the scene's z units equals the share in percent. The camera is orthographic so bars stay upright; the scene can be
+    turned with the mouse. The exact numbers are written above each pair and in the hover, since 3D heights are hard to compare."""
+    top = sh.head(n)
+    grey, up, down = _Boxes(), _Boxes(), _Boxes()
+    lead = ([], [], [])
+    lab, hov = {k: [] for k in ("x", "y", "z", "t", "c")}, {k: [] for k in ("x", "y", "z", "t")}
+    for _, r in top.iterrows():
+        bx, by = BAR_BASE.get(r["name"], (float(r["lon"]), float(r["lat"])))
+        grey.add(bx - w - gap / 2, by - w / 2, w, w, float(r["s19"]))
+        (up if r["diff"] >= 0 else down).add(bx + gap / 2, by - w / 2, w, w, float(r["s24"]))
+        if r["name"] in BAR_BASE and pd.notna(r["lon"]):
+            for lst, v in zip(lead, ([r["lon"], bx, None], [r["lat"], by, None], [0, 0, None])):
+                lst += v
+        col = ROLE["main"] if r["diff"] > 0.05 else ROLE["contrast"] if r["diff"] < -0.05 else ROLE["context"]
+        h = max(float(r["s19"]), float(r["s24"]))
+        for k, v in (("x", bx), ("y", by), ("z", h + 0.9 + LABEL_LIFT.get(r["name"], 0.0)), ("t", f"<b>{r['name']}</b> {_pp(r['diff'])}"),
+                     ("c", col)):
+            lab[k].append(v)
+        for k, v in (("x", bx), ("y", by), ("z", h / 2), ("t", f"<b>{r['name']}</b><br>2019: {_pct(r['s19'], 1)}<br>"
+                                                                f"2024: {_pct(r['s24'], 1)}<br>{_pp(r['diff'])}")):
+            hov[k].append(v)
+    ox, oy = zip(*US48_OUTLINE)
+    rest = sh.iloc[n:].dropna(subset=["lat", "lon"])
+    fig = go.Figure()
+    fig.add_trace(go.Scatter3d(x=ox, y=oy, z=[0] * len(ox), mode="lines", line=dict(color=ROLE["context"], width=3), hoverinfo="skip",
+                               name="ZDA"))
+    fig.add_trace(go.Scatter3d(x=rest["lon"], y=rest["lat"], z=[0] * len(rest), mode="markers", hoverinfo="skip", name="ostala mesta",
+                               marker=dict(size=2, color=ROLE["muted"])))
+    fig.add_trace(go.Scatter3d(x=lead[0], y=lead[1], z=lead[2], mode="lines", line=dict(color=ROLE["context"], width=2), hoverinfo="skip",
+                               name="prava lega"))
+    fig.add_trace(grey.mesh(ROLE["context"]).update(name="2019"))
+    fig.add_trace(up.mesh(ROLE["main"]).update(name="2024, več"))
+    fig.add_trace(down.mesh(ROLE["contrast"]).update(name="2024, manj"))
+    fig.add_trace(go.Scatter3d(x=lab["x"], y=lab["y"], z=lab["z"], mode="text", text=lab["t"], textfont=dict(color=lab["c"], size=13),
+                               hoverinfo="skip", name="oznake"))
+    fig.add_trace(go.Scatter3d(x=hov["x"], y=hov["y"], z=hov["z"], mode="markers", marker=dict(size=10, color="rgba(0,0,0,0)"),
+                               text=hov["t"], hovertemplate="%{text}<extra></extra>", name="podatki"))
+    _layout(fig, 620)
+    passed = [r["name"] for _, r in top.iterrows() if r["s19"] > top.loc[top["diff"].idxmax(), "s19"]
+              and r["s24"] < top.loc[top["diff"].idxmax(), "s24"]]
+    winner, loser = top.loc[top["diff"].idxmax(), "name"], top.loc[top["diff"].idxmin(), "name"]
+    head = f"{winner} je prehitel {' in '.join(passed)}" if passed else f"{winner} je pridobil največ"
+    wt.title(fig, f"{head}, {loser} je izgubil največ",
+             f"delež delovnih mest v IT storitvah 2019 (siv stolpec) → 2024 (barvni), med {len(sh)} mesti ZDA s podatki za obe leti; "
+             "modro: delež se je povečal, oranžno: zmanjšal; graf lahko zavrtite z miško")
+    hidden = dict(visible=False, showbackground=False)
+    zmax = max(14.0, float(top[["s19", "s24"]].max().max()) + 3)
+    fig.update_layout(showlegend=False, margin=dict(l=0, r=0, t=80, b=0),
+                      scene=dict(xaxis=dict(hidden, range=[-132, -59]), yaxis=dict(hidden, range=[24, 50]),
+                                 zaxis=dict(hidden, range=[0, zmax]), aspectmode="manual", aspectratio=dict(x=4.4, y=1.85, z=0.85),
+                                 camera=dict(eye=dict(x=0.12, y=-0.82, z=0.62), center=dict(x=0, y=0, z=-0.1),
+                                             projection=dict(type="orthographic"))))
     return fig
 
 
@@ -266,6 +444,9 @@ def build_web_figures(data: dict | None = None) -> dict[str, go.Figure]:
     return {"5w_daljava": fig_remote(data["flags"], data["indeed"], data["last_month"]),
             "5w_ui": fig_ai(data["flags"], data["last_month"]),
             "6w_regije": fig_regions(data["metros"]),
+            "5w_putanja": fig_path(data["flags"], data["last_month"]),
+            "6w_tezisce": fig_shift(data["shares"]),
+            "6w_tezisce_3d": fig_shift_3d(data["shares"]),
             **({"6w_obali": fig_coasts(res["F"])} if "F" in res else {}),
             **({"6w_slovenija": fig_slovenia(res["B1"])} if "B1" in res else {}),
             **({"6w_dohitevanje": fig_catch_up(res["A2"])} if "A2" in res else {}),
@@ -283,6 +464,11 @@ def facts(data: dict) -> dict:
          "metros_median": m.dropna().groupby("group")["growth"].median().round(1).to_dict(),
          "metros_withheld": m.loc[m["growth"].isna(), "name"].tolist(),
          "metros": m.dropna().set_index("name")["growth"].round(1).to_dict()}
+    if "shares" in data:
+        sh = data["shares"]
+        f["shares"] = {"n_metros": len(sh),
+                       "top12": {r["name"]: {"2019": round(r["s19"], 1), "2024": round(r["s24"], 1), "diff_pp": round(r["diff"], 1)}
+                                 for _, r in sh.head(12).iterrows()}}
     if "F" in res:
         p = res["F"]["primary"]
         f["F"] = {k: (round(p[k], 3) if isinstance(p[k], float) else p[k]) for k in
