@@ -321,16 +321,22 @@ def fig_shift_3d(sh: pd.DataFrame, n: int = 12, w: float = 1.1, gap: float = 0.2
                                hoverinfo="skip", name="oznake"))
     fig.add_trace(go.Scatter3d(x=hov["x"], y=hov["y"], z=hov["z"], mode="markers", marker=dict(size=10, color="rgba(0,0,0,0)"),
                                text=hov["t"], hovertemplate="%{text}<extra></extra>", name="podatki"))
+    fig.update_traces(showlegend=False)
+    # legend: one square per bar colour (legend-only traces with no points, so they draw nothing in the scene)
+    for name, color in (("delež 2019", ROLE["context"]), ("2024: delež zrasel", ROLE["main"]), ("2024: delež padel", ROLE["contrast"])):
+        fig.add_trace(go.Scatter3d(x=[None], y=[None], z=[None], mode="markers", name=name, showlegend=True, hoverinfo="skip",
+                                   marker=dict(size=12, color=color, symbol="square")))
     _layout(fig, 620)
     passed = [r["name"] for _, r in top.iterrows() if r["s19"] > top.loc[top["diff"].idxmax(), "s19"]
               and r["s24"] < top.loc[top["diff"].idxmax(), "s24"]]
     winner, loser = top.loc[top["diff"].idxmax(), "name"], top.loc[top["diff"].idxmin(), "name"]
     head = f"{winner} je prehitel {' in '.join(passed)}" if passed else f"{winner} je pridobil največ"
     wt.title(fig, f"{head}, {loser} je izgubil največ",
-             f"delež IT delovnih mest med {len(sh)} mesti ZDA: sivo 2019, barvno 2024 (modro več, oranžno manj); zavrtite z miško")
+             f"delež IT delovnih mest med {len(sh)} mesti ZDA, 2019 in 2024; zavrtite z miško")
     hidden = dict(visible=False, showbackground=False)
     zmax = max(14.0, float(top[["s19", "s24"]].max().max()) + 3)
-    fig.update_layout(showlegend=False, margin=dict(l=0, r=0, t=80, b=0),
+    fig.update_layout(showlegend=True, legend=dict(orientation="h", x=0, y=1.0, yanchor="bottom", itemclick=False, itemdoubleclick=False),
+                      margin=dict(l=0, r=0, t=80, b=0),
                       scene=dict(xaxis=dict(hidden, range=[-140, -50]), yaxis=dict(hidden, range=[24, 50]),
                                  zaxis=dict(hidden, range=[0, zmax]), aspectmode="manual", aspectratio=dict(x=5.4, y=1.85, z=0.85),
                                  camera=dict(eye=dict(x=0.12, y=-0.82, z=0.62), center=dict(x=0, y=0, z=-0.1),

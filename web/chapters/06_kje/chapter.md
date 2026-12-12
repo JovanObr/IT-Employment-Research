@@ -20,7 +20,7 @@ V tipičnem mestu na zahodni obali je bilo leta 2024 za **2 %** več IT delovnih
 
 {{figure: 6w_obali}}
 
-{{govor: To je [[hipoteza]] F, zapisana vnaprej. Zahodna obala so Washington, Oregon in Kalifornija, vzhodna pa atlantske zvezne države od Maina do Floride. Vsaka pika je eno mesto in vidite, kako zelo so raztresene: nekatera majhna mesta so zrasla za več kot sto odstotkov. Zato je [[interval zaupanja]] širok, od minus 25 do plus 14,5 odstotne točke, in razlike ne moremo trditi.}}
+{{govor: To je [[raziskovalno vprašanje]] F, zapisano vnaprej. Zahodna obala so Washington, Oregon in Kalifornija, vzhodna pa atlantske zvezne države od Maina do Floride. Vsaka pika je eno mesto in vidite, kako zelo so raztresene: nekatera majhna mesta so zrasla za več kot sto odstotkov. Zato je [[interval zaupanja]] širok, od minus 25 do plus 14,5 odstotne točke, in razlike ne moremo trditi.}}
 
 ---
 

@@ -98,3 +98,52 @@ body.show-notes .note { display: block; }
 .ia-canvas canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .ia-fallback[hidden] { display: none; }
 @media print { .ia-bar { display: none; } }
+
+/* tables written in chapter text (Markdown): compact, lines between rows, numbers in a column of their own */
+.screen > table { border-collapse: collapse; margin: .3em 0 1.1em; font-size: .88em; }
+.screen > table th, .screen > table td { text-align: left; padding: .4em 1.1em .4em 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.screen > table thead th { border-bottom: 2px solid var(--ink); font-weight: 600; }
+.screen > table td:not(:first-child), .screen > table th:not(:first-child) { font-variant-numeric: tabular-nums; }
+
+/* a boxed note in chapter text, written as a Markdown quote ("> **Test:** ..."): used for how a hypothesis is tested */
+.screen > blockquote { margin: .2em 0 1em; padding: .7em 1.1em; max-width: var(--measure); border: 1px solid var(--line); border-left: 6px solid var(--ink);
+                       background: var(--tint); font-size: .92em; }
+.screen > blockquote p { margin: 0 0 .35em; }
+.screen > blockquote p:last-child { margin-bottom: 0; }
+
+/* chart entrance (app.js play()): a chart is drawn hidden, then its data comes in when its screen becomes the current one.
+   Axes, grid and titles are there from the start; only the data moves. Nothing here applies once the entrance has finished. */
+.plot.anim-wait .scatterlayer, .plot.anim-wait .barlayer, .plot.anim-wait .boxlayer, .plot.anim-wait .funnellayer,
+.plot.anim-wait .annotation, .plot.anim-wait .shapelayer, .plot.anim-wait .gl-container, .plot.anim-wait .table { opacity: 0; }
+.plot.anim-play .scatterlayer { animation: chart-sweep 1.2s cubic-bezier(.3, .7, .2, 1) both; }
+.plot.anim-play .barlayer path[data-grow] { transform-box: fill-box; animation: chart-grow-y .7s cubic-bezier(.2, .75, .2, 1) both;
+                                            animation-delay: calc(var(--i, 0) * 35ms); }
+.plot.anim-play .barlayer path[data-grow="x"] { animation-name: chart-grow-x; }
+.plot.anim-play .barlayer text, .plot.anim-play .annotation, .plot.anim-play .shapelayer { animation: chart-fade .5s ease .8s both; }
+.plot.anim-play .boxlayer, .plot.anim-play .funnellayer, .plot.anim-play .gl-container, .plot.anim-play .table { animation: chart-fade .7s ease both; }
+.plot.anim-play.anim-path .scatterlayer { animation: none; }
+.plot.anim-play.anim-path .scatterlayer .js-line { stroke-dasharray: var(--len); animation: chart-draw 1.1s ease-in-out both;
+                                                   animation-delay: calc(var(--t, 0) * 1.1s); }
+.plot.anim-play.anim-path .scatterlayer .points, .plot.anim-play.anim-path .scatterlayer .textpoint {
+  animation: chart-fade .4s ease both; animation-delay: calc(var(--t, 0) * 1.1s + .5s); }
+.plot.anim-play.anim-path .annotation, .plot.anim-play.anim-path .shapelayer { animation-delay: 1.9s; }   /* notes after the lines */
+@keyframes chart-draw { from { stroke-dashoffset: var(--len); } to { stroke-dashoffset: 0; } }
+@keyframes chart-sweep { from { clip-path: inset(-40px 100% -40px -40px); } to { clip-path: inset(-40px -40px -40px -40px); } }
+@keyframes chart-grow-y { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes chart-grow-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes chart-fade { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .plot.anim-wait * { opacity: 1 !important; animation: none !important; } }
+
+/* chapter dots (app.js): one per chapter on the right edge, the current one in the accent colour; hover shows the chapter's title */
+#dots { position: fixed; right: 18px; top: 50%; transform: translateY(-50%); z-index: 40; display: flex; flex-direction: column; gap: 12px; }
+#dots button { width: 10px; height: 10px; padding: 0; border: 0; border-radius: 50%; background: rgba(34, 34, 34, .2); cursor: pointer;
+               position: relative; transition: transform .25s ease, background .25s ease; }
+#dots button:hover { background: rgba(34, 34, 34, .45); }
+#dots button[aria-current="true"] { background: var(--accent); transform: scale(1.45); }
+#dots button span { position: absolute; right: 20px; top: 50%; transform: translate(6px, -50%); white-space: nowrap; font-size: 13px;
+                    color: var(--ink); background: #fff; border: 1px solid var(--line); padding: 3px 9px; border-radius: 5px; opacity: 0;
+                    pointer-events: none; transition: opacity .2s ease, transform .2s ease; }
+#dots button[aria-current="true"] span { font-size: 9px; padding: 2px 6px; }
+#dots button:hover span, #dots button:focus-visible span { opacity: 1; transform: translate(0, -50%); }
+@media (max-width: 700px) { #dots { display: none; } }
+@media print { #dots { display: none; } }

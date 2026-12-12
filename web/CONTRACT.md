@@ -139,5 +139,9 @@ A missing figure JSON is only a warning while building (a grey box says which fi
 figures exist; `--check --strict` (run before the final freeze) makes it an error.
 
 ## Presenting
+Charts come in when their screen becomes the current one, going forward: lines and points sweep in from left to right (a line that doubles
+back, such as a path through the years, is drawn along itself, trace by trace), bars grow from their base, notes and labels fade in last; a 3D
+chart or table fades in. Going back, the chart is simply there. Nothing to do in figure code: `app.js` and `theme.css` handle every chart, and
+viewers who ask their system for reduced motion get no animation. Dots on the right edge mark the chapters (hover: title; click: jump there).
 Arrow keys, Page Down/Up or Space move one screen (also after clicking a button of an interactive element); Home/End jump to the start or end; N shows the speaker notes; T shows a timer with the
 planned minutes of the current chapter. The table of contents (top left) jumps to any chapter. Everything also works by scrolling.

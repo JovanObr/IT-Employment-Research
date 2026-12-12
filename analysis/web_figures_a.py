@@ -250,6 +250,24 @@ def slovenia_series(raw: Path | None = None, start: int = 2015) -> dict:
             "register_level": reg, "survey_level": sv}
 
 
+def survey_by_industry(raw: Path | None = None, years=(2021, 2023, 2024)) -> dict:
+    """Check made AFTER H's registration (2026-12-10), not part of its test: the survey (Eurostat lfsa_egan22d, Labour Force Survey) also counts
+    people by the industry of the firm they work in, the register's own definition (J62 + J63, everyone in IT firms whatever their job).
+    Returns {year: (survey persons, survey share %, register persons, register share %)}; survey persons rounded to hundreds (as published,
+    in thousands with one decimal). Eurostat flags 2021 as a break in series and J63 as unreliable (small sample) in every year."""
+    from analysis import hypotheses3_a as h3
+    raw = raw or ROOT / "data" / "raw"
+    eu = pd.read_csv(raw / "eurostat_lfsa_egan22d.csv")
+    eu = eu[(eu["geo"] == "SI") & (eu["nace_r2"].isin(["J62", "J63", "TOTAL"]))].pivot_table(index="time", columns="nace_r2", values="value")
+    sh = h3.share_series(pd.read_csv(raw / "surs_0700921S.csv", parse_dates=["month"]))
+    out = {}
+    for y in years:
+        it = float(eu.loc[y, "J62"] + eu.loc[y, "J63"])
+        reg = sh[sh.index.year == y]
+        out[y] = (round(it * 1000), round(100 * it / float(eu.loc[y, "TOTAL"]), 2), round(float(reg["it"].mean())), round(float(reg["s"].mean()), 2))
+    return out
+
+
 def fig_register(d: dict) -> go.Figure:
     r, sv = d["register"], d["survey"]
     sx = [f"{y}-07-01" for y in sv.index]
@@ -420,27 +438,6 @@ def hypothesis_table(results: dict) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def fig_hypotheses(t: pd.DataFrame) -> go.Figure:
-    fill = {"da": "rgba(76,120,168,0.18)", "še računamo": "#FFFFFF"}
-    colors = [fill.get(a, "rgba(154,154,154,0.12)") for a in t["odgovor"]]
-    p = ["" if np.isnan(v) else ("< 0,001" if v < 0.001 else _fmt(v, 3)) for v in t["p_holm"]]
-    label = [f"<b>{k}</b> ({r}. krog)" for k, r in zip(t["oznaka"], t["krog"])]
-    answers = [f"<b>{a}</b>" if a == "da" else a for a in t["odgovor"]]
-    fig = go.Figure(go.Table(
-        columnwidth=[1.1, 5.2, 1.1, 1.9],
-        header=dict(values=["", "<b>vprašanje</b>", "<b>p</b>", "<b>odgovor</b>"], align="left",
-                    fill_color=PALETTE["light_grey"], font=dict(size=13, color=PALETTE["ink"]), height=24),
-        cells=dict(values=[label, t["vprasanje"], p, answers], align="left", fill_color=[colors] * 4,
-                   font=dict(size=13, color=PALETTE["ink"]), height=23)))
-    _layout(fig, height=460)
-    n_yes, n_done = int((t["odgovor"] == "da").sum()), int((t["odgovor"] != "še računamo").sum())
-    verb = {1: "je {} potrjena", 2: "sta {} potrjeni"}.get(n_yes, "so {} potrjene" if 3 <= n_yes <= 4 else "je {} potrjenih")
-    wt.title(fig, f"Od {n_done} preverjenih hipotez " + verb.format(n_yes),
-             "p je popravljen za vse teste istega kroga (Holm); »da« pomeni p < 0,05 in smer, kot smo jo napovedali")
-    fig.update_layout(margin=dict(l=10, r=10, t=84, b=0))
-    return fig
-
-
 # ---------------------------------------------------------------------------------------- all
 def build_web_figures(data: dict | None = None) -> dict[str, go.Figure]:
     """Every Stream A figure used on the site, by name."""
@@ -456,8 +453,7 @@ def build_web_figures(data: dict | None = None) -> dict[str, go.Figure]:
             **({"4w_porocila": fig_e(res["E"])} if "E" in res else {}),
             **({"6w_register": fig_register(data["slovenia"])} if data.get("slovenia") else {}),
             **({"4w_srcni_utrip": fig_heartbeat(data["e_timing"]), "4w_lijak": fig_funnel(data["e_timing"])} if data.get("e_timing") else {}),
-            **({"6bw_kalibracija": fig_calibration(data["h_calibration"])} if data.get("h_calibration") else {}),
-            "7w_hipoteze": fig_hypotheses(hypothesis_table(res))}
+            **({"6bw_kalibracija": fig_calibration(data["h_calibration"])} if data.get("h_calibration") else {})}
 
 
 def facts(data: dict) -> dict:
@@ -480,6 +476,8 @@ def facts(data: dict) -> dict:
         f["e_funnel"] = et["funnel"]
     if data.get("h_calibration"):
         f["h_calibration"] = data["h_calibration"]
+    if (ROOT / "data" / "raw" / "eurostat_lfsa_egan22d.csv").exists() and (ROOT / "data" / "raw" / "surs_0700921S.csv").exists():
+        f["h_survey_by_industry"] = survey_by_industry()     # after registration: survey vs register on the same definition
     f["hypotheses"] = hypothesis_table(data["results"])[["oznaka", "p_holm", "odgovor"]].round(4).values.tolist()
     return f
 

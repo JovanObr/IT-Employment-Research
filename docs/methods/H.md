@@ -70,6 +70,14 @@ Yearly register values: 2019: 1.88 % (16,831 people), 2021: 2.06 % (18,564 peopl
 - *Po registru, ki šteje vse zaposlene, delež zaposlenih v IT podjetjih v Sloveniji med 2021 in 2023 ni padel, ampak zrasel (z 2,06 % na 2,30 %), ljudi pa je bilo 16 % več. Padec v anketi (s 4,8 % na 3,8 %) je zato najverjetneje posledica majhnega vzorca, ne pravega upada.*
 - Limits: the register counts people **in IT firms** (including non-IT staff), the survey counts **IT specialists in any industry**; the two can differ for real. For the survey's fall to be real, IT specialists outside IT firms would have had to fall by roughly 9,000 to 12,000 in two years (the survey's -1.0 point of about 930,000 employed, plus whatever growth inside IT firms, which added about 2,900 people); possible, but unlikely. One country; no cause is tested.
 
+- **Check after registration (2026-12-10, not part of the test; asked by John):** does the mismatch of definitions explain the gap? The survey also
+  counts people by the industry of the firm they work in (Eurostat `lfsa_egan22d`, same Labour Force Survey), which is the register's own
+  definition (J62 + J63, everyone in IT firms, non-IT staff included). Survey: 23,900 (2021, 2.46 % of employed), 21,200 (2023, 2.15 %),
+  23,500 (2024, 2.36 %); register: 18,564 (2.06 %), 21,475 (2.30 %), 22,601 (2.39 %). On the same definition the survey still dips in 2023 and
+  recovers in 2024 while the register rises every year, which points to the survey's sample rather than a real fall. Eurostat flags 2021 as a
+  break in series and J63 as unreliable (`u`) every year. Levels differ (coverage), so only changes are compared. Code:
+  `analysis/web_figures_a.survey_by_industry` (printed under "numbers quoted in the chapters", key `h_survey_by_industry`).
+
 ## 8. Likely questions and answers
 - **Why are the levels so different (2.3 % vs 4.8 %)?** Different things are counted: people working in IT companies vs. IT specialists anywhere (banks, industry, the state). The test compares changes, not levels.
 - **So the survey is wrong?** We cannot say that; we can say the register shows no fall in IT employment, and that a fall of the size the survey shows would need a large, unseen loss of IT specialists outside IT firms.

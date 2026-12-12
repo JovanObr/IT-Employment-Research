@@ -10,7 +10,7 @@ Napoved še ni odpuščanje. Zato smo preverili letna poročila: podjetja, ki so
 
 {{figure: 4w_zaposleni}}
 
-{{govor: To je hipoteza C2. En primer je eno podjetje v enem letu: podjetje s poročili za obe leti šteje dvakrat, ker se napoved nanaša na leto, v katerem je bila objavljena. Prvič smo razliko opazili na letih 2022 in 2023, zato smo jo preverili na novih letih, ki je niso navdihnila. Potrjena je tudi po popravku za več testov.}}
+{{govor: To je raziskovalno vprašanje C2. En primer je eno podjetje v enem letu: podjetje s poročili za obe leti šteje dvakrat, ker se napoved nanaša na leto, v katerem je bila objavljena. Prvič smo razliko opazili na letih 2022 in 2023, zato smo jo preverili na novih letih, ki je niso navdihnila. Potrjena je tudi po popravku za več testov.}}
 
 ---
 
@@ -19,6 +19,10 @@ Napoved še ni odpuščanje. Zato smo preverili letna poročila: podjetja, ki so
 Če so odpuščanja panična reakcija, pridejo kadar koli. Če so načrtovana poslovna odločitev, jih uprava sporoči skupaj z rezultati poslovanja. To smo preverili s hipotezo E.
 
 **Hipoteza E** (zapisana 20. 11. 2026, preden smo datume sploh primerjali): med napovedmi odpuščanj ameriških borznih podjetij je delež napovedi, objavljenih največ 3 delovne dni pred ali po [[četrtletno poročilo|četrtletnem poročilu]] istega podjetja, **večji**, kot bi bil, če bi bil dan napovedi naključen delovni dan istega leta.
+
+> **Test:** preštejemo napovedi, objavljene največ 3 delovne dni pred ali po poročilu, in to število primerjamo s 10.000 simulacijami, v katerih je dan vsake napovedi naključen delovni dan istega leta.
+>
+> **Hipoteza je potrjena,** če je napovedi ob poročilih več kot v simulacijah (p < 0,05 po popravku za štiri teste).
 
 {{govor: Hipoteza je merljiva: šteje se, koliko napovedi pade v okno treh delovnih dni okoli poročila, in to primerjamo s tem, koliko bi jih padlo tja po naključju. Zapisali smo jo in shranili v git, preden smo en sam datum napovedi primerjali z datumom poročila.}}
 

@@ -29,13 +29,13 @@ Po Eurostatovi [[anketa o delovni sili|anketi]] je bil delež strokovnjakov IKT 
 
 ---
 
-## Test: načrtovani test bi nas zavedel
+## Test: razlika med letoma proti običajnemu nihanju
 
-Preden smo zapisali hipotezo, smo test preizkusili na izmišljenih podatkih, kjer spremembe ni. Običajni test bi spremembo »našel« v do **54 %** primerov namesto v 5 %. Zato smo ga zamenjali s testom, ki se drži 5 %.
+> **Test:** razliko med povprečnim deležem let 2023 in 2021 primerjamo z 10.000 simulacijami običajnega mesečnega nihanja (izmerjenega 2015-2019). **Hipoteza je potrjena,** če je razlika pozitivna in večja kot v simulacijah (p < 0,05 po popravku za dva testa).
 
 {{figure: 6bw_kalibracija}}
 
-{{govor: Mesečni podatki so si zelo podobni, isti ljudje mesec za mesecem, zato 24 mesecev nosi veliko manj informacije, kot se zdi. Naš test zato primerja razliko med letoma s tem, kako zelo delež sam od sebe niha. To nihanje smo izmerili v letih 2015 do 2019, ko se ni zgodilo nič posebnega, in ga 10.000-krat simulirali. Zamenjavo smo naredili pred registracijo, samo na izmišljenih podatkih, in jo v zapisu hipoteze tudi opisali.}}
+{{govor: Ta test smo izbrali, ker bi običajni test na izmišljenih podatkih brez spremembe spremembo »našel« v do 54 % primerov namesto v 5 %, kar kaže graf. Mesečni podatki so si zelo podobni, isti ljudje mesec za mesecem, zato 24 mesecev nosi veliko manj informacije, kot se zdi. Naš test zato primerja razliko med letoma s tem, kako zelo delež sam od sebe niha. To nihanje smo izmerili v letih 2015 do 2019, ko se ni zgodilo nič posebnega, in ga 10.000-krat simulirali. Zamenjavo smo naredili pred registracijo, samo na izmišljenih podatkih, in jo v zapisu hipoteze tudi opisali.}}
 
 ---
 
@@ -49,6 +49,17 @@ V IT podjetjih je bilo leta 2023 **21.475** ljudi, leta 2021 pa **18.564**: **16
 
 ---
 
+## Preverili smo še: ko anketa in register štejeta isto
+
+Anketa šteje ljudi tudi po dejavnosti podjetja, tako kot register: vse zaposlene v IT podjetjih, ne le programerje. Tudi tako pokaže padec leta 2023, register pa rast.
+
+| Zaposleni v IT podjetjih (J62 in J63) | 2021 | 2023 | 2024 |
+|---|---|---|---|
+| anketa (Eurostat, vzorec) | 23.900 | 21.200 | 23.500 |
+| register (SURS, vsi) | 18.564 | 21.475 | 22.601 |
+
+Preverjeno po registraciji, zato ni del testa. Primerjamo spremembe, ne ravni.
+
 {{poudarek: Slovenski padec je najverjetneje naključje majhnega vzorca ankete, ne pravi upad: register, ki šteje vse zaposlene, kaže 16 % več ljudi v IT podjetjih.}}
 
-{{govor: Omejitve povemo naglas: register in anketa merita različno, zato ne trdimo, da je anketa napačna. Za pravi padec bi moralo zunaj IT podjetij v dveh letih izginiti okoli 9.000 do 12.000 strokovnjakov, kar je malo verjetno. Test pove, ali je padec, ne zakaj.}}
+{{govor: Očitek, ki ga pričakujemo: anketa šteje strokovnjake IKT v vseh panogah, register pa vse zaposlene v IT podjetjih, tudi čistilce in računovodje. Zato smo pogledali še anketo po dejavnostih, ki šteje natanko tako kot register. Tudi ta pokaže padec v letu 2023 in hiter povratek v 2024, register pa ves čas raste; ko merita isto, se razlikujeta le še v tem, da anketa vpraša vzorec. Eurostat leto 2021 v anketi označi kot prelom v seriji, dejavnost J63 pa kot nezanesljivo zaradi majhnega vzorca. To preverjanje smo naredili po registraciji, zato ga ne štejemo v test. Test pove, ali je padec, ne zakaj.}}

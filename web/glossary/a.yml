@@ -10,3 +10,5 @@ placebo test: Isti test tam, kjer učinka ne bi smelo biti. Pokaže, kako pogost
 mediana: Srednja vrednost: polovica podatkov je pod njo, polovica nad njo. Ena skrajna vrednost je ne premakne.
 četrtletno poročilo: Poročilo o prihodkih in dobičku, ki ga javno podjetje v ZDA objavi vsake tri mesece.
 popravek za več testov: Če hkrati preverimo več hipotez, je večja možnost, da kakšno »potrdimo« po naključju. Popravek (Holm) zato zahteva močnejši dokaz.
+
+raziskovalno vprašanje: Vprašanje, ki smo ga zapisali vnaprej in preverili z enim testom, a ga v predstavitvi ne poglabljamo kot hipotezi E in H.

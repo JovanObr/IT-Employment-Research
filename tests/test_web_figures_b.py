@@ -88,7 +88,7 @@ def test_titles_follow_the_data():
 
 
 def test_at_most_two_coloured_series():
-    grey = {web_theme.ROLE["context"], web_theme.ROLE["muted"]}
+    grey = {web_theme.ROLE["context"], web_theme.ROLE["muted"], "rgba(0,0,0,0)"}   # fully transparent markers (hover targets) draw no colour
     for name, fig in wb.build_web_figures(_data()).items():
         colours = set()
         for tr in fig.data:
