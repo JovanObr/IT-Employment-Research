@@ -107,7 +107,7 @@ at most a few screens: each one needs rehearsing.
   `web/assets/interactive/_skupno.js` (frame with buttons and canvas, seeded random numbers, Slovenian number format, animation loop, histogram).
   `enter(dir)` is called when the element's screen becomes the current one (`dir` = 1 coming forward, -1 coming back), `leave()` when it
   stops being it. **Nothing moves by itself:** arriving on a screen only shows a still picture; every step is a button click
-  (the speaker sets the pace). Canvas 2D only (no WebGL, no libraries); seeded random numbers, so every run of the talk looks the same; a
+  (the speaker sets the pace). Canvas 2D or plain HTML elements only (no WebGL, no libraries); seeded random numbers, so every run of the talk looks the same; a
   "Preskoči na rezultat" button; buttons give the keyboard back to the page, so Space and the arrow keys still move between screens.
 - **Data:** aggregates only, as for figures (counts, or values with nothing that identifies a company, person or date). Every number the
   element shows must equal the registered result; the exporter checks this and stops on a mismatch.

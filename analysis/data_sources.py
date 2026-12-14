@@ -95,6 +95,7 @@ INTERACTIVE_SOURCES = {
     "e_pike": [_LAYOFFS, "data/raw/sec_company_matches.csv"],        # same data as 4w_lijak and 4w_srcni_utrip
     "e_simulacija": [_LAYOFFS, "data/raw/sec_company_matches.csv"],  # same data as 4w_srcni_utrip
     "h_simulacija": ["data/raw/surs_0700921S.csv"],                                            # same data as 6w_register
+    "odlocanje": ["data/processed/metro_panel.csv"],                    # milestone 5: the 25 metros' criteria (via decision_models)
 }
 
 SIMULATED = {
@@ -173,6 +174,10 @@ FIGURE_SOURCES = {
     "4w_srcni_utrip": [_LAYOFFS, "data/raw/sec_company_matches.csv"],   # earnings dates: SEC 8-K item 2.02 (cached SEC submissions)
     "4w_lijak": [_LAYOFFS, "data/raw/sec_company_matches.csv"],
     "6bw_kalibracija": [],
+    # milestone 5, decision models (analysis/web_decisions_a.py, from reports/decision_models_results.json)
+    "6cw_utezi": ["data/processed/metro_panel.csv"],
+    "6cw_razvrstitev": ["data/processed/metro_panel.csv"],
+    "6cw_maut_dex": ["data/processed/metro_panel.csv"],
     # notebook 09, Stream B (analysis/compare_text_geo.py); published numbers are named in the text
     "9b_daljava_primerjava": ["data/processed/hn_flags_monthly.csv", "data/processed/indeed_remote_monthly.csv"],
     "9b_ui_primerjava": ["data/processed/hn_flags_monthly.csv"],

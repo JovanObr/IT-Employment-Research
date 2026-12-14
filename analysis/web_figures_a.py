@@ -445,6 +445,8 @@ def build_web_figures(data: dict | None = None) -> dict[str, go.Figure]:
     data = data or prepare_web_data()
     res = data["results"]
     hc = data.get("headcount") or {}
+    from analysis import web_decisions_a
+    dm = web_decisions_a.build()            # milestone 5 (decision models), from the committed results file
     return {"1w_oglasi": fig_postings(data["indeed"]), "1w_ljudje": fig_people(data["quarterly"]),
             "2w_obresti": fig_rate_and_layoffs(data["macro"], data["monthly"], cs.FED_HIKE, cs.CHATGPT),
             "2w_pred_po": fig_before_after(data["studies"]), "3w_velikost": fig_size(size_deciles(data["panel"])),
@@ -453,7 +455,8 @@ def build_web_figures(data: dict | None = None) -> dict[str, go.Figure]:
             **({"4w_porocila": fig_e(res["E"])} if "E" in res else {}),
             **({"6w_register": fig_register(data["slovenia"])} if data.get("slovenia") else {}),
             **({"4w_srcni_utrip": fig_heartbeat(data["e_timing"]), "4w_lijak": fig_funnel(data["e_timing"])} if data.get("e_timing") else {}),
-            **({"6bw_kalibracija": fig_calibration(data["h_calibration"])} if data.get("h_calibration") else {})}
+            **({"6bw_kalibracija": fig_calibration(data["h_calibration"])} if data.get("h_calibration") else {}),
+            **({"6cw_utezi": dm["6cw_utezi"], "6cw_razvrstitev": dm["6cw_razvrstitev"], "6cw_maut_dex": dm["6cw_maut_dex"]} if dm else {})}
 
 
 def facts(data: dict) -> dict:

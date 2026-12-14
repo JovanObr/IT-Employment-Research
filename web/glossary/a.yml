@@ -12,3 +12,8 @@ mediana: Srednja vrednost: polovica podatkov je pod njo, polovica nad njo. Ena s
 popravek za več testov: Če hkrati preverimo več hipotez, je večja možnost, da kakšno »potrdimo« po naključju. Popravek (Holm) zato zahteva močnejši dokaz.
 
 raziskovalno vprašanje: Vprašanje, ki smo ga zapisali vnaprej in preverili z enim testom, a ga v predstavitvi ne poglabljamo kot hipotezi E in H.
+ahp: Metoda, s katero iz primerjav v parih (kaj je pomembnejše in kolikokrat) izračunamo uteži kriterijev in preverimo, ali si odgovori nasprotujejo.
+maut: Model, ki vsak kriterij preračuna v koristnost od 0 do 1 in jih sešteje z utežmi; slabost pri enem kriteriju lahko odtehta prednost pri drugem.
+dex: Model, ki namesto števil uporablja razrede (slabo, srednje, dobro) in pravila »če ... potem«; razvili so ga na Institutu Jožef Stefan (program DEXi).
+koristnost: Vrednost kriterija, preračunana na lestvico od 0 (najslabše od primerjanih mest) do 1 (najboljše).
+veto: Pravilo, po katerem ena slaba lastnost omeji skupno oceno, ne glede na to, kako dobre so druge.

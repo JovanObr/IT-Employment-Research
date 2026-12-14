@@ -4,7 +4,7 @@ How and where the project uses the three multi-criteria decision models of miles
 is, why it is used, how the three connect, exactly which data and code they use, where the results appear, and what they can and cannot say.
 The binding design (written before any result) is `docs/decisions/REGISTRATION.md`; the plan and work split are `docs/tasks/MILESTONE_5.md`.
 
-**Status (2026-12-14):** design registered; both questionnaires filled in; Petar revising four inconsistent nodes; code and tests done; results and presentation chapter not yet done. Sections marked
+**Status (2026-12-14):** registered, questionnaires filled in (Petar revised four inconsistent nodes), models run, results below, presentation chapter built. Notebook: `notebooks/12_odlocanje_SL.ipynb`. Sections marked
 *(after the run)* are filled in from `reports/decision_models_results.json` once the model has run.
 
 ---
@@ -123,22 +123,73 @@ data. DEX checks the answer with a different logic (classes and rules, including
 | Results | `reports/decision_models_results.json` |
 | DEXi models | `docs/decisions/odlocitev_P1.dxi`, `docs/decisions/odlocitev_P2.dxi` |
 | Notebook | `notebooks/12_odlocanje_SL.ipynb` |
-| Presentation | chapter `web/chapters/06c_kam/` (after "Kje?" and the Slovenian deep dive, before the summary) |
+| Presentation | chapter `web/chapters/06c_kam/` (after "Kje?" and the Slovenian deep dive, before the summary); figures `analysis/web_decisions_a.py`; element `web/assets/interactive/odlocanje.js` |
 
-## 5. In the presentation *(planned)*
-One chapter of about 1.5 minutes, three screens: (1) the decision and its tree with both personas' AHP weights; (2) the MAUT ranking for both
+## 5. In the presentation
+Chapter `web/chapters/06c_kam/` (»Kam bi šli?«, 1.5 minutes), three screens: (1) the decision and its tree with both personas' AHP weights; (2) the MAUT ranking for both
 personas, bars split by criterion, with DEX's class next to each metro; (3) "change the weights yourself": sliders for the groups, and the
-ranking rearranges live (an interactive element with a fallback chart).
+ranking rearranges live (the interactive element `odlocanje`, `web/assets/interactive/odlocanje.js`; fallback chart `6cw_razvrstitev`). Figures: `analysis/web_decisions_a.py` (`python -m analysis.web_decisions_a`), from the results file only; a test checks that the page reproduces the registered ranking and DEX classes exactly.
 
-## 6. Results *(after the run)*
+## 6. Results (run of 2026-12-14, `reports/decision_models_results.json`)
 ### 6.1 AHP weights and consistency
-*(per person and combined; CR of every matrix)*
+All 16 individual matrices (2 people x 2 personas x 4 nodes) have CR at most 0.033 after Petar's revision of four nodes (his original CRs there were 0.18, 0.25, 0.25 and 0.38; registration, Amendments). Combined matrices: CR at most 0.033.
+
+| Criterion | P1 strokovnjak IT | P2 IT podjetje |
+|---|---|---|
+| **Trg dela** (group) | **0.18** | **0.59** |
+| K1 rast zaposlenosti v IT 2019-2024 | 0.045 | 0.184 |
+| K2 rast števila IT podjetij 2019-2024 | 0.123 | 0.290 |
+| K3 delež IT med vsemi zaposlenimi | 0.017 | 0.117 |
+| **Denar** (group) | **0.59** | **0.24** |
+| K4 plača v IT | 0.371 | 0.167 |
+| K5 najemnina | 0.136 | 0.036 |
+| K6 rast cen stanovanj 2019-2024 | 0.087 | 0.036 |
+| **Okolje** (group) | **0.22** | **0.17** |
+| K7 delo od doma | 0.189 | 0.030 |
+| K8 visoko izobraženi prebivalci | 0.032 | 0.138 |
+
+Group weights in bold; criterion rows are global weights (group x local), summing to 1 per persona.
+
 ### 6.2 MAUT ranking, both personas
-*(top 10 with total utility and the main contributions)*
+| Rank | P1 strokovnjak IT | U | DEX | P2 IT podjetje | U | DEX |
+|---|---|---|---|---|---|---|
+| 1 | San Francisco | 0.678 | sprejemljivo (veto) | Denver | 0.742 | odlično |
+| 2 | San Jose | 0.658 | sprejemljivo (veto) | Charlotte | 0.699 | odlično |
+| 3 | Austin | 0.637 | odlično | Austin | 0.668 | odlično |
+| 4 | Seattle | 0.569 | odlično | Tampa | 0.661 | odlično |
+| 5 | Denver | 0.564 | odlično | Dallas | 0.636 | odlično |
+| 6 | Washington | 0.506 | sprejemljivo (veto) | Orlando | 0.610 | dobro |
+| 7 | Portland | 0.494 | dobro | Phoenix | 0.610 | dobro |
+| 8 | Boston | 0.458 | sprejemljivo (veto) | Miami | 0.589 | dobro |
+| 9 | Charlotte | 0.455 | sprejemljivo | Washington | 0.555 | sprejemljivo |
+| 10 | Phoenix | 0.413 | sprejemljivo | Portland | 0.553 | sprejemljivo |
+| 11 | Tampa | 0.410 | sprejemljivo | Cleveland | 0.539 | odlično |
+| 12 | New York | 0.405 | sprejemljivo (veto) | Seattle | 0.523 | sprejemljivo |
+| 13 | Dallas | 0.395 | neprimerno | Baltimore | 0.455 | sprejemljivo |
+| 14 | Baltimore | 0.389 | sprejemljivo (veto) | Philadelphia | 0.445 | neprimerno |
+| 15 | Orlando | 0.382 | sprejemljivo | Sacramento | 0.423 | neprimerno |
+| 16 | Philadelphia | 0.382 | sprejemljivo | San Francisco | 0.421 | sprejemljivo |
+| 17 | Pittsburgh | 0.357 | sprejemljivo | Las Vegas | 0.416 | sprejemljivo |
+| 18 | Cleveland | 0.349 | neprimerno | New York | 0.393 | neprimerno |
+| 19 | Sacramento | 0.342 | neprimerno | Detroit | 0.386 | dobro |
+| 20 | Los Angeles | 0.328 | sprejemljivo | Boston | 0.385 | neprimerno |
+| 21 | Miami | 0.323 | neprimerno | San Jose | 0.383 | sprejemljivo |
+| 22 | Detroit | 0.318 | neprimerno | Pittsburgh | 0.379 | sprejemljivo |
+| 23 | San Diego | 0.311 | neprimerno | San Diego | 0.353 | neprimerno |
+| 24 | Las Vegas | 0.293 | sprejemljivo | Los Angeles | 0.323 | neprimerno |
+| 25 | Riverside | 0.142 | neprimerno | Riverside | 0.280 | neprimerno |
+
+U = total utility (0 to 1). P1's leaders win mostly on the IT wage and on work from home; P2's on IT establishment and employment growth.
+
 ### 6.3 Sensitivity
-*(top-3 stability under +-50 %; share of draws in which each metro is first / top 3; John vs Petar; rank-based utilities)*
+- **P1 (Strokovnjak IT).** One weight at a time (-50 %, +50 %): the top 3 changes in 5 of 16 cases (K2 x1.5: San Francisco, Austin, San Jose; K4 x0.5: Austin, Denver, San Francisco; K4 x1.5: San Jose, San Francisco, Austin; K5 x1.5: San Francisco, Austin, San Jose; K7 x1.5: San Francisco, Austin, San Jose). Smallest single change that replaces the leader: K3 from 0.0166 to 0.0626 -> San Jose. 10,000 random weight vectors around the AHP weights: San Francisco 60 % first / 100 % top 3, San Jose 20 % first / 89 % top 3, Austin 19 % first / 100 % top 3, Denver 0 % first / 11 % top 3. Rankings from Jovan's and Petar's own weights: Spearman 0.92 (top 5 Jovan: San Francisco, San Jose, Austin, Denver, Seattle; Petar: San Francisco, Austin, San Jose, Seattle, Denver). Petar's original (unrevised) answers: Spearman 0.998 with the primary. Utilities from ranks: Spearman 0.91 (top 3: Austin, Seattle, San Francisco).
+- **P2 (IT podjetje).** One weight at a time (-50 %, +50 %): the top 3 changes in 10 of 16 cases (K1 x0.5: Denver, Charlotte, Tampa; K2 x0.5: Denver, Austin, Dallas; K2 x1.5: Denver, Charlotte, Tampa; K3 x0.5: Denver, Charlotte, Tampa; K3 x1.5: Denver, Austin, Charlotte; K4 x0.5: Denver, Austin, Charlotte; K4 x1.5: Denver, Charlotte, Tampa; K6 x0.5: Denver, Charlotte, Tampa; K8 x0.5: Denver, Charlotte, Tampa; K8 x1.5: Denver, Austin, Charlotte). Smallest single change that replaces the leader: K5 from 0.0364 to 0.1944 -> Charlotte. 10,000 random weight vectors around the AHP weights: Denver 93 % first / 100 % top 3, Charlotte 6 % first / 93 % top 3, Austin 0 % first / 53 % top 3, Dallas 0 % first / 9 % top 3. Rankings from Jovan's and Petar's own weights: Spearman 0.74 (top 5 Jovan: Dallas, Denver, Charlotte, Austin, Orlando; Petar: Denver, Charlotte, Austin, Tampa, Phoenix). Petar's original (unrevised) answers: Spearman 0.990 with the primary. Utilities from ranks: Spearman 0.98 (top 3: Charlotte, Denver, Dallas).
+
 ### 6.4 DEX classes and agreement with MAUT
-*(class of every metro; disagreements and why)*
+- **P1.** DEX »odlično«: Austin, Seattle, Denver. Lowered by a veto: San Francisco, San Jose, Washington, Boston, New York, Baltimore. Spearman between MAUT's U and DEX's class: 0.71. Metros more than one class apart: none.
+- **P2.** DEX »odlično«: Denver, Charlotte, Austin, Tampa, Dallas, Cleveland. Lowered by a veto: none. Spearman between MAUT's U and DEX's class: 0.80. Metros more than one class apart: none.
+
+**Reading.** For the IT professional, MAUT puts San Francisco and San Jose first because their IT wages are the highest of the 25; their IT employment fell slightly from 2019 to 2024 and their number of IT firms grew among the slowest, which MAUT lets the wage make up for. DEX does not: the job-market veto keeps both at »sprejemljivo«, and DEX's »odlično« goes to Austin, Seattle and Denver. For the IT company the two models agree at the top (MAUT's first five are all »odlično« in DEX), and Denver is first in 93 % of the random weight vectors. Austin is in the top 3 for both personas in MAUT and »odlično« in DEX for both. Washington, Philadelphia and Charlotte use the flagged fallback for IT employment growth.
 
 ## 7. What the models can and cannot say
 - They rank 25 metros on 8 indicators for two stylised viewpoints: a worked example of the methods on our data, not advice to a real person

@@ -14,6 +14,12 @@ Criteria tree (the same in all three): **Trg dela** (K1 IT employment growth, K2
 **Denar** (K4 IT wage, K5 rent, K6 house-price growth), **Okolje** (K7 work from home, K8 degree share). Data: all from files we already have
 (`data/processed/metro_panel.csv`); **no new downloads.**
 
+## Status (2026-12-14)
+Steps 1-5, 7 and 8 done: registration committed 12 Dec; questionnaires filled 14 Dec (Petar revised four inconsistent nodes); models run
+(`reports/decision_models_results.json`); notebook `notebooks/12_odlocanje_SL.ipynb` (+ `reports/12_odlocanje_SL.html`); results in
+`docs/methods/DECISION_MODELS.md`; chapter `web/chapters/06c_kam/` with the interactive element `odlocanje`. Open: step 6 (DEXi check, optional,
+Petar) and step 9 (rehearsal). Optional polish for Petar: `docs/tasks/PETAR_OPTIONAL.md`.
+
 ## Order (the order matters: weights before rankings)
 | # | Step | Who | Done when |
 |---|---|---|---|
@@ -39,5 +45,6 @@ The new chapter is planned at 1.5 minutes, which brings the talk to 17 minutes (
   not a reaction to the numbers.
 
 ## Decision log
+- 2026-12-14: Petar's four inconsistent nodes revised before any ranking; results: P1 San Francisco, San Jose, Austin (DEX vetoes SF and SJ to "sprejemljivo"); P2 Denver, Charlotte, Austin.
 - 2026-12-12: all three models (AHP for weights, MAUT for the ranking, DEX as a qualitative cross-check); US metros only; two personas;
   questionnaire as a fillable PDF; no time cut for now.

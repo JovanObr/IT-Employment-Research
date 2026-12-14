@@ -1,0 +1,3698 @@
+{
+ "alternatives": [
+  {
+   "metro": "New York",
+   "K1": 4.5068,
+   "K2": 12.2159,
+   "K3": 1.6677,
+   "K4": 3784.0,
+   "K5": 1830.0,
+   "K6": 49.5108,
+   "K7": 16.6934,
+   "K8": 44.1517
+  },
+  {
+   "metro": "Los Angeles",
+   "K1": -11.8103,
+   "K2": 7.5353,
+   "K3": 0.9956,
+   "K4": 3167.25,
+   "K5": 2063.0,
+   "K6": 46.0641,
+   "K7": 17.4649,
+   "K8": 37.9706
+  },
+  {
+   "metro": "Dallas",
+   "K1": 48.1305,
+   "K2": 38.7165,
+   "K3": 3.3808,
+   "K4": 2621.25,
+   "K5": 1614.0,
+   "K6": 56.1208,
+   "K7": 17.7948,
+   "K8": 39.387
+  },
+  {
+   "metro": "Washington",
+   "K1": -4.0885,
+   "K2": 18.21,
+   "K3": 6.7666,
+   "K4": 3319.0,
+   "K5": 2027.0,
+   "K6": 36.9643,
+   "K7": 25.4348,
+   "K8": 54.3696
+  },
+  {
+   "metro": "Philadelphia",
+   "K1": -9.8652,
+   "K2": 25.9058,
+   "K3": 1.2434,
+   "K4": 2743.75,
+   "K5": 1480.0,
+   "K6": 52.6193,
+   "K7": 18.9287,
+   "K8": 42.1894
+  },
+  {
+   "metro": "Miami",
+   "K1": 32.6769,
+   "K2": 56.008,
+   "K3": 1.2181,
+   "K4": 2775.75,
+   "K5": 1869.0,
+   "K6": 81.603,
+   "K7": 14.5244,
+   "K8": 36.6584
+  },
+  {
+   "metro": "Phoenix",
+   "K1": -2.1108,
+   "K2": 75.0329,
+   "K3": 1.3958,
+   "K4": 2532.0,
+   "K5": 1702.0,
+   "K6": 72.7777,
+   "K7": 20.4685,
+   "K8": 35.3104
+  },
+  {
+   "metro": "Boston",
+   "K1": -18.3972,
+   "K2": 12.5054,
+   "K3": 2.6567,
+   "K4": 4056.75,
+   "K5": 2023.0,
+   "K6": 53.1165,
+   "K7": 20.8806,
+   "K8": 51.9481
+  },
+  {
+   "metro": "Riverside",
+   "K1": -36.1284,
+   "K2": 20.5812,
+   "K3": 0.2824,
+   "K4": 1879.75,
+   "K5": 1846.0,
+   "K6": 58.7225,
+   "K7": 11.655,
+   "K8": 24.5167
+  },
+  {
+   "metro": "San Francisco",
+   "K1": -2.0754,
+   "K2": 13.1086,
+   "K3": 4.8916,
+   "K4": 5680.75,
+   "K5": 2474.0,
+   "K6": 20.2747,
+   "K7": 25.7872,
+   "K8": 52.8601
+  },
+  {
+   "metro": "Detroit",
+   "K1": -22.3225,
+   "K2": 20.8244,
+   "K3": 1.4811,
+   "K4": 2356.0,
+   "K5": 1207.0,
+   "K6": 46.6217,
+   "K7": 15.7027,
+   "K8": 34.7795
+  },
+  {
+   "metro": "Seattle",
+   "K1": 15.1663,
+   "K2": 33.8829,
+   "K3": 3.1044,
+   "K4": 4297.5,
+   "K5": 2000.0,
+   "K6": 51.5142,
+   "K7": 24.0466,
+   "K8": 47.2295
+  },
+  {
+   "metro": "Tampa",
+   "K1": 17.1983,
+   "K2": 77.2353,
+   "K3": 1.6734,
+   "K4": 2462.25,
+   "K5": 1628.0,
+   "K6": 81.6527,
+   "K7": 20.087,
+   "K8": 34.9396
+  },
+  {
+   "metro": "San Diego",
+   "K1": -10.2431,
+   "K2": 6.6212,
+   "K3": 1.7318,
+   "K4": 3072.75,
+   "K5": 2246.0,
+   "K6": 58.118,
+   "K7": 18.7165,
+   "K8": 43.1598
+  },
+  {
+   "metro": "Denver",
+   "K1": 32.4703,
+   "K2": 65.3197,
+   "K3": 3.7826,
+   "K4": 3244.0,
+   "K5": 1874.0,
+   "K6": 43.9851,
+   "K7": 23.8926,
+   "K8": 49.4042
+  },
+  {
+   "metro": "Baltimore",
+   "K1": -2.0509,
+   "K2": 15.539,
+   "K3": 3.0319,
+   "K4": 2911.5,
+   "K5": 1611.0,
+   "K6": 39.6188,
+   "K7": 18.2124,
+   "K8": 43.9888
+  },
+  {
+   "metro": "Orlando",
+   "K1": 34.4396,
+   "K2": 54.0313,
+   "K3": 1.5712,
+   "K4": 2707.25,
+   "K5": 1760.0,
+   "K6": 67.3612,
+   "K7": 17.5207,
+   "K8": 36.6965
+  },
+  {
+   "metro": "Charlotte",
+   "K1": 22.3154,
+   "K2": 75.4188,
+   "K3": 1.7399,
+   "K4": 2477.0,
+   "K5": 1473.0,
+   "K6": 72.914,
+   "K7": 21.2824,
+   "K8": 39.8783
+  },
+  {
+   "metro": "Portland",
+   "K1": -6.8411,
+   "K2": 51.6867,
+   "K3": 1.3243,
+   "K4": 2977.25,
+   "K5": 1724.0,
+   "K6": 37.3025,
+   "K7": 22.7321,
+   "K8": 42.5466
+  },
+  {
+   "metro": "Pittsburgh",
+   "K1": -20.1031,
+   "K2": 13.6847,
+   "K3": 1.1348,
+   "K4": 2450.0,
+   "K5": 1053.0,
+   "K6": 43.1051,
+   "K7": 17.4615,
+   "K8": 38.1776
+  },
+  {
+   "metro": "Austin",
+   "K1": 39.9019,
+   "K2": 41.086,
+   "K3": 5.2423,
+   "K4": 4104.0,
+   "K5": 1726.0,
+   "K6": 54.2833,
+   "K7": 26.7737,
+   "K8": 50.9389
+  },
+  {
+   "metro": "Sacramento",
+   "K1": -9.7571,
+   "K2": 22.0116,
+   "K3": 1.3091,
+   "K4": 2386.0,
+   "K5": 1819.0,
+   "K6": 42.6098,
+   "K7": 19.8582,
+   "K8": 37.0875
+  },
+  {
+   "metro": "Las Vegas",
+   "K1": 27.5453,
+   "K2": 21.2409,
+   "K3": 0.7466,
+   "K4": 2873.75,
+   "K5": 1626.0,
+   "K6": 53.9006,
+   "K7": 12.2333,
+   "K8": 27.8097
+  },
+  {
+   "metro": "Cleveland",
+   "K1": 4.3846,
+   "K2": 46.7288,
+   "K3": 1.5089,
+   "K4": 2227.0,
+   "K5": 1050.0,
+   "K6": 52.8037,
+   "K7": 14.4286,
+   "K8": 34.103
+  },
+  {
+   "metro": "San Jose",
+   "K1": -2.6213,
+   "K2": -0.7673,
+   "K3": 8.2436,
+   "K4": 6463.75,
+   "K5": 2840.0,
+   "K6": 30.6633,
+   "K7": 23.4944,
+   "K8": 55.4636
+  }
+ ],
+ "emp_basis": {
+  "New York": "matched",
+  "Los Angeles": "matched",
+  "Dallas": "matched",
+  "Washington": "unmatched",
+  "Philadelphia": "unmatched",
+  "Miami": "matched",
+  "Phoenix": "matched",
+  "Boston": "matched",
+  "Riverside": "matched",
+  "San Francisco": "matched",
+  "Detroit": "matched",
+  "Seattle": "matched",
+  "Tampa": "matched",
+  "San Diego": "matched",
+  "Denver": "matched",
+  "Baltimore": "matched",
+  "Orlando": "matched",
+  "Charlotte": "unmatched",
+  "Portland": "matched",
+  "Pittsburgh": "matched",
+  "Austin": "matched",
+  "Sacramento": "matched",
+  "Las Vegas": "matched",
+  "Cleveland": "matched",
+  "San Jose": "matched"
+ },
+ "revisions": {
+  "petar": {
+   "P1": [
+    "trg",
+    "denar"
+   ],
+   "P2": [
+    "root",
+    "trg"
+   ]
+  }
+ },
+ "personas": {
+  "P1": {
+   "weights": {
+    "nodes": {
+     "root": {
+      "labels": [
+       "trg",
+       "denar",
+       "okolje"
+      ],
+      "combined": {
+       "w": {
+        "trg": 0.184301,
+        "denar": 0.594365,
+        "okolje": 0.221334
+       },
+       "cr": 0.029
+      },
+      "jovan": {
+       "w": {
+        "trg": 0.258285,
+        "denar": 0.636986,
+        "okolje": 0.104729
+       },
+       "cr": 0.0332
+      },
+      "petar": {
+       "w": {
+        "trg": 0.113972,
+        "denar": 0.48064,
+        "okolje": 0.405388
+       },
+       "cr": 0.0251
+      }
+     },
+     "trg": {
+      "labels": [
+       "K1",
+       "K2",
+       "K3"
+      ],
+      "combined": {
+       "w": {
+        "K1": 0.244637,
+        "K2": 0.665424,
+        "K3": 0.089939
+       },
+       "cr": 0.0083
+      },
+      "jovan": {
+       "w": {
+        "K1": 0.258285,
+        "K2": 0.636986,
+        "K3": 0.104729
+       },
+       "cr": 0.0332
+      },
+      "petar": {
+       "w": {
+        "K1": 0.230769,
+        "K2": 0.692308,
+        "K3": 0.076923
+       },
+       "cr": 0.0
+      }
+     },
+     "denar": {
+      "labels": [
+       "K4",
+       "K5",
+       "K6"
+      ],
+      "combined": {
+       "w": {
+        "K4": 0.624319,
+        "K5": 0.229525,
+        "K6": 0.146156
+       },
+       "cr": 0.0083
+      },
+      "jovan": {
+       "w": {
+        "K4": 0.6,
+        "K5": 0.2,
+        "K6": 0.2
+       },
+       "cr": 0.0
+      },
+      "petar": {
+       "w": {
+        "K4": 0.636986,
+        "K5": 0.258285,
+        "K6": 0.104729
+       },
+       "cr": 0.0332
+      }
+     },
+     "okolje": {
+      "labels": [
+       "K7",
+       "K8"
+      ],
+      "combined": {
+       "w": {
+        "K7": 0.855409,
+        "K8": 0.144591
+       },
+       "cr": 0.0
+      },
+      "jovan": {
+       "w": {
+        "K7": 0.833333,
+        "K8": 0.166667
+       },
+       "cr": 0.0
+      },
+      "petar": {
+       "w": {
+        "K7": 0.875,
+        "K8": 0.125
+       },
+       "cr": 0.0
+      }
+     }
+    },
+    "global": {
+     "K1": 0.045086843737,
+     "K2": 0.12263830862399999,
+     "K3": 0.016575847639,
+     "K4": 0.371073362435,
+     "K5": 0.13642162662500001,
+     "K6": 0.08687001094,
+     "K7": 0.189331095606,
+     "K8": 0.032002904394
+    },
+    "person_global": {
+     "jovan": {
+      "K1": 0.06671114122499999,
+      "K2": 0.16452392901000001,
+      "K3": 0.027049929764999998,
+      "K4": 0.3821916,
+      "K5": 0.12739720000000002,
+      "K6": 0.12739720000000002,
+      "K7": 0.087274131757,
+      "K8": 0.017454868243
+     },
+     "petar": {
+      "K1": 0.026301204468,
+      "K2": 0.078903727376,
+      "K3": 0.008767068156,
+      "K4": 0.30616095104,
+      "K5": 0.1241421024,
+      "K6": 0.050336946560000005,
+      "K7": 0.35471450000000004,
+      "K8": 0.0506735
+     }
+    }
+   },
+   "maut": [
+    {
+     "metro": "San Francisco",
+     "K1": 0.018222,
+     "K2": 0.021816,
+     "K3": 0.009597,
+     "K4": 0.30769,
+     "K5": 0.027894,
+     "K6": 0.08687,
+     "K7": 0.176977,
+     "K8": 0.029311,
+     "U": 0.678376,
+     "rank": 1
+    },
+    {
+     "metro": "San Jose",
+     "K1": 0.01793,
+     "K2": 0.0,
+     "K3": 0.016576,
+     "K4": 0.371073,
+     "K5": 0.0,
+     "K6": 0.072167,
+     "K7": 0.148264,
+     "K8": 0.032003,
+     "U": 0.658013,
+     "rank": 2
+    },
+    {
+     "metro": "Austin",
+     "K1": 0.040684,
+     "K2": 0.065803,
+     "K3": 0.010327,
+     "K4": 0.180052,
+     "K5": 0.084902,
+     "K6": 0.038737,
+     "K7": 0.189331,
+     "K8": 0.027324,
+     "U": 0.637159,
+     "rank": 3
+    },
+    {
+     "metro": "Seattle",
+     "K1": 0.027448,
+     "K2": 0.054478,
+     "K3": 0.005876,
+     "K4": 0.195716,
+     "K5": 0.064019,
+     "K6": 0.042656,
+     "K7": 0.15518,
+     "K8": 0.023488,
+     "U": 0.56886,
+     "rank": 4
+    },
+    {
+     "metro": "Denver",
+     "K1": 0.036707,
+     "K2": 0.103904,
+     "K3": 0.007288,
+     "K4": 0.110436,
+     "K5": 0.073622,
+     "K6": 0.053312,
+     "K7": 0.153251,
+     "K8": 0.025737,
+     "U": 0.564257,
+     "rank": 5
+    },
+    {
+     "metro": "Washington",
+     "K1": 0.017145,
+     "K2": 0.029837,
+     "K3": 0.013501,
+     "K4": 0.116507,
+     "K5": 0.061961,
+     "K6": 0.063249,
+     "K7": 0.172564,
+     "K8": 0.030872,
+     "U": 0.505634,
+     "rank": 6
+    },
+    {
+     "metro": "Portland",
+     "K1": 0.015672,
+     "K2": 0.08247,
+     "K3": 0.002169,
+     "K4": 0.088842,
+     "K5": 0.085054,
+     "K6": 0.06277,
+     "K7": 0.138719,
+     "K8": 0.018645,
+     "U": 0.494341,
+     "rank": 7
+    },
+    {
+     "metro": "Boston",
+     "K1": 0.009488,
+     "K2": 0.020868,
+     "K3": 0.004944,
+     "K4": 0.176227,
+     "K5": 0.062266,
+     "K6": 0.040388,
+     "K7": 0.115532,
+     "K8": 0.028367,
+     "U": 0.45808,
+     "rank": 8
+    },
+    {
+     "metro": "Charlotte",
+     "K1": 0.031273,
+     "K2": 0.119782,
+     "K3": 0.003035,
+     "K4": 0.048347,
+     "K5": 0.104183,
+     "K6": 0.012368,
+     "K7": 0.120563,
+     "K8": 0.015886,
+     "U": 0.455438,
+     "rank": 9
+    },
+    {
+     "metro": "Phoenix",
+     "K1": 0.018203,
+     "K2": 0.119176,
+     "K3": 0.002318,
+     "K4": 0.052799,
+     "K5": 0.086731,
+     "K6": 0.012561,
+     "K7": 0.110372,
+     "K8": 0.011162,
+     "U": 0.413321,
+     "rank": 10
+    },
+    {
+     "metro": "Tampa",
+     "K1": 0.028535,
+     "K2": 0.122638,
+     "K3": 0.002896,
+     "K4": 0.047153,
+     "K5": 0.09237,
+     "K6": 0.0,
+     "K7": 0.105594,
+     "K8": 0.010779,
+     "U": 0.409966,
+     "rank": 11
+    },
+    {
+     "metro": "New York",
+     "K1": 0.021744,
+     "K2": 0.020413,
+     "K3": 0.002884,
+     "K4": 0.154148,
+     "K5": 0.076975,
+     "K6": 0.045491,
+     "K7": 0.063096,
+     "K8": 0.020305,
+     "U": 0.405057,
+     "rank": 12
+    },
+    {
+     "metro": "Dallas",
+     "K1": 0.045087,
+     "K2": 0.062078,
+     "K3": 0.006451,
+     "K4": 0.060024,
+     "K5": 0.093437,
+     "K6": 0.036136,
+     "K7": 0.076889,
+     "K8": 0.015378,
+     "U": 0.39548,
+     "rank": 13
+    },
+    {
+     "metro": "Baltimore",
+     "K1": 0.018235,
+     "K2": 0.025637,
+     "K3": 0.005725,
+     "K4": 0.08352,
+     "K5": 0.093666,
+     "K6": 0.059492,
+     "K7": 0.082118,
+     "K8": 0.020137,
+     "U": 0.388529,
+     "rank": 14
+    },
+    {
+     "metro": "Orlando",
+     "K1": 0.037761,
+     "K2": 0.086156,
+     "K3": 0.002683,
+     "K4": 0.066986,
+     "K5": 0.08231,
+     "K6": 0.020227,
+     "K7": 0.073456,
+     "K8": 0.012595,
+     "U": 0.382176,
+     "rank": 15
+    },
+    {
+     "metro": "Philadelphia",
+     "K1": 0.014053,
+     "K2": 0.041936,
+     "K3": 0.002001,
+     "K4": 0.069941,
+     "K5": 0.10365,
+     "K6": 0.041092,
+     "K7": 0.091088,
+     "K8": 0.018276,
+     "U": 0.382036,
+     "rank": 16
+    },
+    {
+     "metro": "Pittsburgh",
+     "K1": 0.008575,
+     "K2": 0.022722,
+     "K3": 0.001775,
+     "K4": 0.046162,
+     "K5": 0.136193,
+     "K6": 0.054557,
+     "K7": 0.072714,
+     "K8": 0.014127,
+     "U": 0.356825,
+     "rank": 17
+    },
+    {
+     "metro": "Cleveland",
+     "K1": 0.021678,
+     "K2": 0.074675,
+     "K3": 0.002554,
+     "K4": 0.02811,
+     "K5": 0.136422,
+     "K6": 0.040831,
+     "K7": 0.034734,
+     "K8": 0.009913,
+     "U": 0.348917,
+     "rank": 18
+    },
+    {
+     "metro": "Sacramento",
+     "K1": 0.014111,
+     "K2": 0.035814,
+     "K3": 0.002138,
+     "K4": 0.040981,
+     "K5": 0.077814,
+     "K6": 0.055258,
+     "K7": 0.102728,
+     "K8": 0.013,
+     "U": 0.341844,
+     "rank": 19
+    },
+    {
+     "metro": "Los Angeles",
+     "K1": 0.013013,
+     "K2": 0.013054,
+     "K3": 0.001485,
+     "K4": 0.104223,
+     "K5": 0.059218,
+     "K6": 0.05037,
+     "K7": 0.072757,
+     "K8": 0.013913,
+     "U": 0.328031,
+     "rank": 20
+    },
+    {
+     "metro": "Miami",
+     "K1": 0.036818,
+     "K2": 0.089264,
+     "K3": 0.001948,
+     "K4": 0.072531,
+     "K5": 0.074003,
+     "K6": 7e-05,
+     "K7": 0.035934,
+     "K8": 0.012556,
+     "U": 0.323124,
+     "rank": 21
+    },
+    {
+     "metro": "Detroit",
+     "K1": 0.007388,
+     "K2": 0.033947,
+     "K3": 0.002496,
+     "K4": 0.038552,
+     "K5": 0.124456,
+     "K6": 0.04958,
+     "K7": 0.05069,
+     "K8": 0.010613,
+     "U": 0.317722,
+     "rank": 22
+    },
+    {
+     "metro": "San Diego",
+     "K1": 0.013851,
+     "K2": 0.011616,
+     "K3": 0.003018,
+     "K4": 0.096573,
+     "K5": 0.045271,
+     "K6": 0.033309,
+     "K7": 0.088431,
+     "K8": 0.019279,
+     "U": 0.311349,
+     "rank": 23
+    },
+    {
+     "metro": "Las Vegas",
+     "K1": 0.034072,
+     "K2": 0.034602,
+     "K3": 0.000967,
+     "K4": 0.080464,
+     "K5": 0.092523,
+     "K6": 0.039278,
+     "K7": 0.007242,
+     "K8": 0.003405,
+     "U": 0.292552,
+     "rank": 24
+    },
+    {
+     "metro": "Riverside",
+     "K1": 0.0,
+     "K2": 0.033565,
+     "K3": 0.0,
+     "K4": 0.0,
+     "K5": 0.075756,
+     "K6": 0.032454,
+     "K7": 0.0,
+     "K8": 0.0,
+     "U": 0.141774,
+     "rank": 25
+    }
+   ],
+   "dex": [
+    {
+     "metro": "New York",
+     "K1": 1,
+     "K2": 0,
+     "K3": 1,
+     "K4": 2,
+     "K5": 1,
+     "K6": 1,
+     "K7": 0,
+     "K8": 2,
+     "trg": 0,
+     "denar": 2,
+     "okolje": 0,
+     "root": 1,
+     "root_before_veto": 2,
+     "veto": "trg dela slabo"
+    },
+    {
+     "metro": "Los Angeles",
+     "K1": 0,
+     "K2": 0,
+     "K3": 0,
+     "K4": 1,
+     "K5": 0,
+     "K6": 1,
+     "K7": 0,
+     "K8": 1,
+     "trg": 0,
+     "denar": 1,
+     "okolje": 0,
+     "root": 1,
+     "root_before_veto": 1,
+     "veto": ""
+    },
+    {
+     "metro": "Dallas",
+     "K1": 2,
+     "K2": 1,
+     "K3": 2,
+     "K4": 0,
+     "K5": 2,
+     "K6": 0,
+     "K7": 1,
+     "K8": 1,
+     "trg": 1,
+     "denar": 0,
+     "okolje": 1,
+     "root": 0,
+     "root_before_veto": 0,
+     "veto": ""
+    },
+    {
+     "metro": "Washington",
+     "K1": 1,
+     "K2": 0,
+     "K3": 2,
+     "K4": 2,
+     "K5": 0,
+     "K6": 2,
+     "K7": 2,
+     "K8": 2,
+     "trg": 0,
+     "denar": 2,
+     "okolje": 2,
+     "root": 1,
+     "root_before_veto": 3,
+     "veto": "trg dela slabo"
+    },
+    {
+     "metro": "Philadelphia",
+     "K1": 0,
+     "K2": 1,
+     "K3": 0,
+     "K4": 1,
+     "K5": 2,
+     "K6": 1,
+     "K7": 1,
+     "K8": 1,
+     "trg": 1,
+     "denar": 1,
+     "okolje": 1,
+     "root": 1,
+     "root_before_veto": 1,
+     "veto": ""
+    },
+    {
+     "metro": "Miami",
+     "K1": 2,
+     "K2": 2,
+     "K3": 0,
+     "K4": 1,
+     "K5": 0,
+     "K6": 0,
+     "K7": 0,
+     "K8": 0,
+     "trg": 2,
+     "denar": 0,
+     "okolje": 0,
+     "root": 0,
+     "root_before_veto": 0,
+     "veto": ""
+    },
+    {
+     "metro": "Phoenix",
+     "K1": 1,
+     "K2": 2,
+     "K3": 0,
+     "K4": 0,
+     "K5": 1,
+     "K6": 0,
+     "K7": 1,
+     "K8": 0,
+     "trg": 2,
+     "denar": 0,
+     "okolje": 1,
+     "root": 1,
+     "root_before_veto": 1,
+     "veto": ""
+    },
+    {
+     "metro": "Boston",
+     "K1": 0,
+     "K2": 0,
+     "K3": 1,
+     "K4": 2,
+     "K5": 0,
+     "K6": 1,
+     "K7": 1,
+     "K8": 2,
+     "trg": 0,
+     "denar": 2,
+     "okolje": 1,
+     "root": 1,
+     "root_before_veto": 2,
+     "veto": "trg dela slabo"
+    },
+    {
+     "metro": "Riverside",
+     "K1": 0,
+     "K2": 1,
+     "K3": 0,
+     "K4": 0,
+     "K5": 1,
+     "K6": 0,
+     "K7": 0,
+     "K8": 0,
+     "trg": 1,
+     "denar": 0,
+     "okolje": 0,
+     "root": 0,
+     "root_before_veto": 0,
+     "veto": ""
+    },
+    {
+     "metro": "San Francisco",
+     "K1": 1,
+     "K2": 0,
+     "K3": 2,
+     "K4": 2,
+     "K5": 0,
+     "K6": 2,
+     "K7": 2,
+     "K8": 2,
+     "trg": 0,
+     "denar": 2,
+     "okolje": 2,
+     "root": 1,
+     "root_before_veto": 3,
+     "veto": "trg dela slabo"
+    },
+    {
+     "metro": "Detroit",
+     "K1": 0,
+     "K2": 1,
+     "K3": 1,
+     "K4": 0,
+     "K5": 2,
+     "K6": 1,
+     "K7": 0,
+     "K8": 0,
+     "trg": 1,
+     "denar": 0,
+     "okolje": 0,
+     "root": 0,
+     "root_before_veto": 0,
+     "veto": ""
+    },
+    {
+     "metro": "Seattle",
+     "K1": 1,
+     "K2": 1,
+     "K3": 2,
+     "K4": 2,
+     "K5": 0,
+     "K6": 1,
+     "K7": 2,
+     "K8": 2,
+     "trg": 1,
+     "denar": 2,
+     "okolje": 2,
+     "root": 3,
+     "root_before_veto": 3,
+     "veto": ""
+    },
+    {
+     "metro": "Tampa",
+     "K1": 2,
+     "K2": 2,
+     "K3": 1,
+     "K4": 0,
+     "K5": 1,
+     "K6": 0,
+     "K7": 1,
+     "K8": 0,
+     "trg": 2,
+     "denar": 0,
+     "okolje": 1,
+     "root": 1,
+     "root_before_veto": 1,
+     "veto": ""
+    },
+    {
+     "metro": "San Diego",
+     "K1": 0,
+     "K2": 0,
+     "K3": 1,
+     "K4": 1,
+     "K5": 0,
+     "K6": 0,
+     "K7": 1,
+     "K8": 1,
+     "trg": 0,
+     "denar": 0,
+     "okolje": 1,
+     "root": 0,
+     "root_before_veto": 0,
+     "veto": ""
+    },
+    {
+     "metro": "Denver",
+     "K1": 2,
+     "K2": 2,
+     "K3": 2,
+     "K4": 2,
+     "K5": 0,
+     "K6": 2,
+     "K7": 2,
+     "K8": 2,
+     "trg": 2,
+     "denar": 2,
+     "okolje": 2,
+     "root": 3,
+     "root_before_veto": 3,
+     "veto": ""
+    },
+    {
+     "metro": "Baltimore",
+     "K1": 1,
+     "K2": 0,
+     "K3": 2,
+     "K4": 1,
+     "K5": 2,
+     "K6": 2,
+     "K7": 1,
+     "K8": 1,
+     "trg": 0,
+     "denar": 2,
+     "okolje": 1,
+     "root": 1,
+     "root_before_veto": 2,
+     "veto": "trg dela slabo"
+    },
+    {
+     "metro": "Orlando",
+     "K1": 2,
+     "K2": 2,
+     "K3": 1,
+     "K4": 1,
+     "K5": 1,
+     "K6": 0,
+     "K7": 0,
+     "K8": 0,
+     "trg": 2,
+     "denar": 1,
+     "okolje": 0,
+     "root": 1,
+     "root_before_veto": 1,
+     "veto": ""
+    },
+    {
+     "metro": "Charlotte",
+     "K1": 2,
+     "K2": 2,
+     "K3": 1,
+     "K4": 0,
+     "K5": 2,
+     "K6": 0,
+     "K7": 2,
+     "K8": 1,
+     "trg": 2,
+     "denar": 0,
+     "okolje": 2,
+     "root": 1,
+     "root_before_veto": 1,
+     "veto": ""
+    },
+    {
+     "metro": "Portland",
+     "K1": 0,
+     "K2": 2,
+     "K3": 0,
+     "K4": 1,
+     "K5": 1,
+     "K6": 2,
+     "K7": 2,
+     "K8": 1,
+     "trg": 1,
+     "denar": 1,
+     "okolje": 2,
+     "root": 2,
+     "root_before_veto": 2,
+     "veto": ""
+    },
+    {
+     "metro": "Pittsburgh",
+     "K1": 0,
+     "K2": 0,
+     "K3": 0,
+     "K4": 0,
+     "K5": 2,
+     "K6": 2,
+     "K7": 0,
+     "K8": 1,
+     "trg": 0,
+     "denar": 1,
+     "okolje": 0,
+     "root": 1,
+     "root_before_veto": 1,
+     "veto": ""
+    },
+    {
+     "metro": "Austin",
+     "K1": 2,
+     "K2": 1,
+     "K3": 2,
+     "K4": 2,
+     "K5": 1,
+     "K6": 0,
+     "K7": 2,
+     "K8": 2,
+     "trg": 1,
+     "denar": 2,
+     "okolje": 2,
+     "root": 3,
+     "root_before_veto": 3,
+     "veto": ""
+    },
+    {
+     "metro": "Sacramento",
+     "K1": 0,
+     "K2": 1,
+     "K3": 0,
+     "K4": 0,
+     "K5": 1,
+     "K6": 2,
+     "K7": 1,
+     "K8": 0,
+     "trg": 1,
+     "denar": 0,
+     "okolje": 1,
+     "root": 0,
+     "root_before_veto": 0,
+     "veto": ""
+    },
+    {
+     "metro": "Las Vegas",
+     "K1": 2,
+     "K2": 1,
+     "K3": 0,
+     "K4": 1,
+     "K5": 2,
+     "K6": 1,
+     "K7": 0,
+     "K8": 0,
+     "trg": 1,
+     "denar": 1,
+     "okolje": 0,
+     "root": 1,
+     "root_before_veto": 1,
+     "veto": ""
+    },
+    {
+     "metro": "Cleveland",
+     "K1": 1,
+     "K2": 2,
+     "K3": 1,
+     "K4": 0,
+     "K5": 2,
+     "K6": 1,
+     "K7": 0,
+     "K8": 0,
+     "trg": 2,
+     "denar": 0,
+     "okolje": 0,
+     "root": 0,
+     "root_before_veto": 0,
+     "veto": ""
+    },
+    {
+     "metro": "San Jose",
+     "K1": 1,
+     "K2": 0,
+     "K3": 2,
+     "K4": 2,
+     "K5": 0,
+     "K6": 2,
+     "K7": 2,
+     "K8": 2,
+     "trg": 0,
+     "denar": 2,
+     "okolje": 2,
+     "root": 1,
+     "root_before_veto": 3,
+     "veto": "trg dela slabo"
+    }
+   ],
+   "dex_tables": {
+    "trg": {
+     "000": 0,
+     "001": 0,
+     "002": 0,
+     "010": 1,
+     "011": 1,
+     "012": 1,
+     "020": 1,
+     "021": 2,
+     "022": 2,
+     "100": 0,
+     "101": 0,
+     "102": 0,
+     "110": 1,
+     "111": 1,
+     "112": 1,
+     "120": 2,
+     "121": 2,
+     "122": 2,
+     "200": 0,
+     "201": 0,
+     "202": 1,
+     "210": 1,
+     "211": 1,
+     "212": 1,
+     "220": 2,
+     "221": 2,
+     "222": 2
+    },
+    "denar": {
+     "000": 0,
+     "001": 0,
+     "002": 0,
+     "010": 0,
+     "011": 0,
+     "012": 0,
+     "020": 0,
+     "021": 0,
+     "022": 1,
+     "100": 0,
+     "101": 1,
+     "102": 1,
+     "110": 1,
+     "111": 1,
+     "112": 1,
+     "120": 1,
+     "121": 1,
+     "122": 2,
+     "200": 1,
+     "201": 2,
+     "202": 2,
+     "210": 2,
+     "211": 2,
+     "212": 2,
+     "220": 2,
+     "221": 2,
+     "222": 2
+    },
+    "okolje": {
+     "00": 0,
+     "01": 0,
+     "02": 0,
+     "10": 1,
+     "11": 1,
+     "12": 1,
+     "20": 2,
+     "21": 2,
+     "22": 2
+    },
+    "root": {
+     "000": 0,
+     "001": 0,
+     "002": 0,
+     "010": 1,
+     "011": 1,
+     "012": 1,
+     "020": 1,
+     "021": 1,
+     "022": 1,
+     "100": 0,
+     "101": 0,
+     "102": 1,
+     "110": 1,
+     "111": 1,
+     "112": 2,
+     "120": 2,
+     "121": 3,
+     "122": 3,
+     "200": 0,
+     "201": 1,
+     "202": 1,
+     "210": 1,
+     "211": 2,
+     "212": 2,
+     "220": 3,
+     "221": 3,
+     "222": 3
+    },
+    "root_before_veto": {
+     "000": 0,
+     "001": 0,
+     "002": 0,
+     "010": 1,
+     "011": 1,
+     "012": 2,
+     "020": 2,
+     "021": 2,
+     "022": 3,
+     "100": 0,
+     "101": 0,
+     "102": 1,
+     "110": 1,
+     "111": 1,
+     "112": 2,
+     "120": 2,
+     "121": 3,
+     "122": 3,
+     "200": 0,
+     "201": 1,
+     "202": 1,
+     "210": 1,
+     "211": 2,
+     "212": 2,
+     "220": 3,
+     "221": 3,
+     "222": 3
+    }
+   },
+   "one_at_a_time": {
+    "rows": [
+     {
+      "criterion": "K1",
+      "factor": 0.5,
+      "top3": [
+       "San Francisco",
+       "San Jose",
+       "Austin"
+      ],
+      "top3_same": true,
+      "first": "San Francisco"
+     },
+     {
+      "criterion": "K1",
+      "factor": 1.5,
+      "top3": [
+       "San Francisco",
+       "San Jose",
+       "Austin"
+      ],
+      "top3_same": true,
+      "first": "San Francisco"
+     },
+     {
+      "criterion": "K2",
+      "factor": 0.5,
+      "top3": [
+       "San Francisco",
+       "San Jose",
+       "Austin"
+      ],
+      "top3_same": true,
+      "first": "San Francisco"
+     },
+     {
+      "criterion": "K2",
+      "factor": 1.5,
+      "top3": [
+       "San Francisco",
+       "Austin",
+       "San Jose"
+      ],
+      "top3_same": false,
+      "first": "San Francisco"
+     },
+     {
+      "criterion": "K3",
+      "factor": 0.5,
+      "top3": [
+       "San Francisco",
+       "San Jose",
+       "Austin"
+      ],
+      "top3_same": true,
+      "first": "San Francisco"
+     },
+     {
+      "criterion": "K3",
+      "factor": 1.5,
+      "top3": [
+       "San Francisco",
+       "San Jose",
+       "Austin"
+      ],
+      "top3_same": true,
+      "first": "San Francisco"
+     },
+     {
+      "criterion": "K4",
+      "factor": 0.5,
+      "top3": [
+       "Austin",
+       "Denver",
+       "San Francisco"
+      ],
+      "top3_same": false,
+      "first": "Austin"
+     },
+     {
+      "criterion": "K4",
+      "factor": 1.5,
+      "top3": [
+       "San Jose",
+       "San Francisco",
+       "Austin"
+      ],
+      "top3_same": false,
+      "first": "San Jose"
+     },
+     {
+      "criterion": "K5",
+      "factor": 0.5,
+      "top3": [
+       "San Francisco",
+       "San Jose",
+       "Austin"
+      ],
+      "top3_same": true,
+      "first": "San Francisco"
+     },
+     {
+      "criterion": "K5",
+      "factor": 1.5,
+      "top3": [
+       "San Francisco",
+       "Austin",
+       "San Jose"
+      ],
+      "top3_same": false,
+      "first": "San Francisco"
+     },
+     {
+      "criterion": "K6",
+      "factor": 0.5,
+      "top3": [
+       "San Francisco",
+       "San Jose",
+       "Austin"
+      ],
+      "top3_same": true,
+      "first": "San Francisco"
+     },
+     {
+      "criterion": "K6",
+      "factor": 1.5,
+      "top3": [
+       "San Francisco",
+       "San Jose",
+       "Austin"
+      ],
+      "top3_same": true,
+      "first": "San Francisco"
+     },
+     {
+      "criterion": "K7",
+      "factor": 0.5,
+      "top3": [
+       "San Francisco",
+       "San Jose",
+       "Austin"
+      ],
+      "top3_same": true,
+      "first": "San Francisco"
+     },
+     {
+      "criterion": "K7",
+      "factor": 1.5,
+      "top3": [
+       "San Francisco",
+       "Austin",
+       "San Jose"
+      ],
+      "top3_same": false,
+      "first": "San Francisco"
+     },
+     {
+      "criterion": "K8",
+      "factor": 0.5,
+      "top3": [
+       "San Francisco",
+       "San Jose",
+       "Austin"
+      ],
+      "top3_same": true,
+      "first": "San Francisco"
+     },
+     {
+      "criterion": "K8",
+      "factor": 1.5,
+      "top3": [
+       "San Francisco",
+       "San Jose",
+       "Austin"
+      ],
+      "top3_same": true,
+      "first": "San Francisco"
+     }
+    ],
+    "top3_always_same": false,
+    "smallest_change_of_leader": {
+     "criterion": "K3",
+     "change": 0.046,
+     "from": 0.0166,
+     "to": 0.0626,
+     "new_first": "San Jose"
+    }
+   },
+   "dirichlet": [
+    {
+     "metro": "San Francisco",
+     "first": 0.605,
+     "top3": 0.9954
+    },
+    {
+     "metro": "San Jose",
+     "first": 0.2021,
+     "top3": 0.8872
+    },
+    {
+     "metro": "Austin",
+     "first": 0.1907,
+     "top3": 0.999
+    },
+    {
+     "metro": "Denver",
+     "first": 0.0022,
+     "top3": 0.1126
+    },
+    {
+     "metro": "Charlotte",
+     "first": 0.0,
+     "top3": 0.0043
+    },
+    {
+     "metro": "Seattle",
+     "first": 0.0,
+     "top3": 0.0014
+    },
+    {
+     "metro": "Portland",
+     "first": 0.0,
+     "top3": 0.0001
+    },
+    {
+     "metro": "New York",
+     "first": 0.0,
+     "top3": 0.0
+    },
+    {
+     "metro": "Los Angeles",
+     "first": 0.0,
+     "top3": 0.0
+    },
+    {
+     "metro": "Dallas",
+     "first": 0.0,
+     "top3": 0.0
+    },
+    {
+     "metro": "Washington",
+     "first": 0.0,
+     "top3": 0.0
+    },
+    {
+     "metro": "Philadelphia",
+     "first": 0.0,
+     "top3": 0.0
+    },
+    {
+     "metro": "Miami",
+     "first": 0.0,
+     "top3": 0.0
+    },
+    {
+     "metro": "Phoenix",
+     "first": 0.0,
+     "top3": 0.0
+    },
+    {
+     "metro": "Boston",
+     "first": 0.0,
+     "top3": 0.0
+    },
+    {
+     "metro": "Riverside",
+     "first": 0.0,
+     "top3": 0.0
+    },
+    {
+     "metro": "Detroit",
+     "first": 0.0,
+     "top3": 0.0
+    },
+    {
+     "metro": "Tampa",
+     "first": 0.0,
+     "top3": 0.0
+    },
+    {
+     "metro": "San Diego",
+     "first": 0.0,
+     "top3": 0.0
+    },
+    {
+     "metro": "Baltimore",
+     "first": 0.0,
+     "top3": 0.0
+    },
+    {
+     "metro": "Orlando",
+     "first": 0.0,
+     "top3": 0.0
+    },
+    {
+     "metro": "Pittsburgh",
+     "first": 0.0,
+     "top3": 0.0
+    },
+    {
+     "metro": "Sacramento",
+     "first": 0.0,
+     "top3": 0.0
+    },
+    {
+     "metro": "Las Vegas",
+     "first": 0.0,
+     "top3": 0.0
+    },
+    {
+     "metro": "Cleveland",
+     "first": 0.0,
+     "top3": 0.0
+    }
+   ],
+   "by_person": {
+    "jovan": [
+     "San Francisco",
+     "San Jose",
+     "Austin",
+     "Denver",
+     "Seattle",
+     "Portland",
+     "Washington",
+     "Charlotte",
+     "Boston",
+     "Dallas",
+     "New York",
+     "Phoenix",
+     "Tampa",
+     "Orlando",
+     "Baltimore",
+     "Cleveland",
+     "Philadelphia",
+     "Miami",
+     "Pittsburgh",
+     "Las Vegas",
+     "Sacramento",
+     "Detroit",
+     "Los Angeles",
+     "San Diego",
+     "Riverside"
+    ],
+    "petar": [
+     "San Francisco",
+     "Austin",
+     "San Jose",
+     "Seattle",
+     "Denver",
+     "Washington",
+     "Portland",
+     "Boston",
+     "Charlotte",
+     "Phoenix",
+     "Tampa",
+     "Philadelphia",
+     "Baltimore",
+     "New York",
+     "Dallas",
+     "Sacramento",
+     "Orlando",
+     "Pittsburgh",
+     "San Diego",
+     "Los Angeles",
+     "Cleveland",
+     "Detroit",
+     "Miami",
+     "Las Vegas",
+     "Riverside"
+    ]
+   },
+   "spearman_people": 0.9176923076923077,
+   "original_answers": {
+    "weights": {
+     "K1": 0.04492889778,
+     "K2": 0.125811971844,
+     "K3": 0.013560130376,
+     "K4": 0.39505480145500005,
+     "K5": 0.13338501584,
+     "K6": 0.065925182705,
+     "K7": 0.189331095606,
+     "K8": 0.032002904394
+    },
+    "ranking": [
+     "San Francisco",
+     "San Jose",
+     "Austin",
+     "Seattle",
+     "Denver",
+     "Washington",
+     "Portland",
+     "Boston",
+     "Charlotte",
+     "Phoenix",
+     "Tampa",
+     "New York",
+     "Dallas",
+     "Orlando",
+     "Baltimore",
+     "Philadelphia",
+     "Pittsburgh",
+     "Cleveland",
+     "Sacramento",
+     "Miami",
+     "Los Angeles",
+     "San Diego",
+     "Detroit",
+     "Las Vegas",
+     "Riverside"
+    ],
+    "spearman_with_primary": 0.9976923076923077
+   },
+   "rank_utilities": {
+    "ranking": [
+     "Austin",
+     "Seattle",
+     "San Francisco",
+     "Denver",
+     "San Jose",
+     "Washington",
+     "Portland",
+     "Boston",
+     "Baltimore",
+     "Charlotte",
+     "New York",
+     "Philadelphia",
+     "Dallas",
+     "Phoenix",
+     "Tampa",
+     "Orlando",
+     "Las Vegas",
+     "Los Angeles",
+     "San Diego",
+     "Miami",
+     "Sacramento",
+     "Pittsburgh",
+     "Cleveland",
+     "Detroit",
+     "Riverside"
+    ],
+    "spearman_with_primary": 0.913076923076923
+   },
+   "maut_vs_dex": {
+    "table": [
+     {
+      "metro": "San Francisco",
+      "maut_rank": 1,
+      "maut_class": 2,
+      "dex_class": 1,
+      "veto": "trg dela slabo",
+      "gap": 1
+     },
+     {
+      "metro": "San Jose",
+      "maut_rank": 2,
+      "maut_class": 2,
+      "dex_class": 1,
+      "veto": "trg dela slabo",
+      "gap": 1
+     },
+     {
+      "metro": "Austin",
+      "maut_rank": 3,
+      "maut_class": 2,
+      "dex_class": 3,
+      "veto": "",
+      "gap": 1
+     },
+     {
+      "metro": "Seattle",
+      "maut_rank": 4,
+      "maut_class": 2,
+      "dex_class": 3,
+      "veto": "",
+      "gap": 1
+     },
+     {
+      "metro": "Denver",
+      "maut_rank": 5,
+      "maut_class": 2,
+      "dex_class": 3,
+      "veto": "",
+      "gap": 1
+     },
+     {
+      "metro": "Washington",
+      "maut_rank": 6,
+      "maut_class": 2,
+      "dex_class": 1,
+      "veto": "trg dela slabo",
+      "gap": 1
+     },
+     {
+      "metro": "Portland",
+      "maut_rank": 7,
+      "maut_class": 1,
+      "dex_class": 2,
+      "veto": "",
+      "gap": 1
+     },
+     {
+      "metro": "Boston",
+      "maut_rank": 8,
+      "maut_class": 1,
+      "dex_class": 1,
+      "veto": "trg dela slabo",
+      "gap": 0
+     },
+     {
+      "metro": "Charlotte",
+      "maut_rank": 9,
+      "maut_class": 1,
+      "dex_class": 1,
+      "veto": "",
+      "gap": 0
+     },
+     {
+      "metro": "Phoenix",
+      "maut_rank": 10,
+      "maut_class": 1,
+      "dex_class": 1,
+      "veto": "",
+      "gap": 0
+     },
+     {
+      "metro": "Tampa",
+      "maut_rank": 11,
+      "maut_class": 1,
+      "dex_class": 1,
+      "veto": "",
+      "gap": 0
+     },
+     {
+      "metro": "New York",
+      "maut_rank": 12,
+      "maut_class": 1,
+      "dex_class": 1,
+      "veto": "trg dela slabo",
+      "gap": 0
+     },
+     {
+      "metro": "Dallas",
+      "maut_rank": 13,
+      "maut_class": 1,
+      "dex_class": 0,
+      "veto": "",
+      "gap": 1
+     },
+     {
+      "metro": "Baltimore",
+      "maut_rank": 14,
+      "maut_class": 1,
+      "dex_class": 1,
+      "veto": "trg dela slabo",
+      "gap": 0
+     },
+     {
+      "metro": "Orlando",
+      "maut_rank": 15,
+      "maut_class": 1,
+      "dex_class": 1,
+      "veto": "",
+      "gap": 0
+     },
+     {
+      "metro": "Philadelphia",
+      "maut_rank": 16,
+      "maut_class": 1,
+      "dex_class": 1,
+      "veto": "",
+      "gap": 0
+     },
+     {
+      "metro": "Pittsburgh",
+      "maut_rank": 17,
+      "maut_class": 1,
+      "dex_class": 1,
+      "veto": "",
+      "gap": 0
+     },
+     {
+      "metro": "Cleveland",
+      "maut_rank": 18,
+      "maut_class": 1,
+      "dex_class": 0,
+      "veto": "",
+      "gap": 1
+     },
+     {
+      "metro": "Sacramento",
+      "maut_rank": 19,
+      "maut_class": 1,
+      "dex_class": 0,
+      "veto": "",
+      "gap": 1
+     },
+     {
+      "metro": "Los Angeles",
+      "maut_rank": 20,
+      "maut_class": 1,
+      "dex_class": 1,
+      "veto": "",
+      "gap": 0
+     },
+     {
+      "metro": "Miami",
+      "maut_rank": 21,
+      "maut_class": 1,
+      "dex_class": 0,
+      "veto": "",
+      "gap": 1
+     },
+     {
+      "metro": "Detroit",
+      "maut_rank": 22,
+      "maut_class": 1,
+      "dex_class": 0,
+      "veto": "",
+      "gap": 1
+     },
+     {
+      "metro": "San Diego",
+      "maut_rank": 23,
+      "maut_class": 1,
+      "dex_class": 0,
+      "veto": "",
+      "gap": 1
+     },
+     {
+      "metro": "Las Vegas",
+      "maut_rank": 24,
+      "maut_class": 1,
+      "dex_class": 1,
+      "veto": "",
+      "gap": 0
+     },
+     {
+      "metro": "Riverside",
+      "maut_rank": 25,
+      "maut_class": 0,
+      "dex_class": 0,
+      "veto": "",
+      "gap": 0
+     }
+    ],
+    "disagree_by_more_than_one": [],
+    "spearman_U_vs_dex": 0.7099588053241769
+   }
+  },
+  "P2": {
+   "weights": {
+    "nodes": {
+     "root": {
+      "labels": [
+       "trg",
+       "denar",
+       "okolje"
+      ],
+      "combined": {
+       "w": {
+        "trg": 0.591627,
+        "denar": 0.239893,
+        "okolje": 0.16848
+       },
+       "cr": 0.0083
+      },
+      "jovan": {
+       "w": {
+        "trg": 0.454545,
+        "denar": 0.454545,
+        "okolje": 0.090909
+       },
+       "cr": 0.0
+      },
+      "petar": {
+       "w": {
+        "trg": 0.636986,
+        "denar": 0.104729,
+        "okolje": 0.258285
+       },
+       "cr": 0.0332
+      }
+     },
+     "trg": {
+      "labels": [
+       "K1",
+       "K2",
+       "K3"
+      ],
+      "combined": {
+       "w": {
+        "K1": 0.311799,
+        "K2": 0.489655,
+        "K3": 0.198545
+       },
+       "cr": 0.0332
+      },
+      "jovan": {
+       "w": {
+        "K1": 0.636986,
+        "K2": 0.258285,
+        "K3": 0.104729
+       },
+       "cr": 0.0332
+      },
+      "petar": {
+       "w": {
+        "K1": 0.104729,
+        "K2": 0.636986,
+        "K3": 0.258285
+       },
+       "cr": 0.0332
+      }
+     },
+     "denar": {
+      "labels": [
+       "K4",
+       "K5",
+       "K6"
+      ],
+      "combined": {
+       "w": {
+        "K4": 0.696168,
+        "K5": 0.151916,
+        "K6": 0.151916
+       },
+       "cr": 0.0
+      },
+      "jovan": {
+       "w": {
+        "K4": 0.6,
+        "K5": 0.2,
+        "K6": 0.2
+       },
+       "cr": 0.0
+      },
+      "petar": {
+       "w": {
+        "K4": 0.777778,
+        "K5": 0.111111,
+        "K6": 0.111111
+       },
+       "cr": 0.0
+      }
+     },
+     "okolje": {
+      "labels": [
+       "K7",
+       "K8"
+      ],
+      "combined": {
+       "w": {
+        "K7": 0.179129,
+        "K8": 0.820871
+       },
+       "cr": 0.0
+      },
+      "jovan": {
+       "w": {
+        "K7": 0.25,
+        "K8": 0.75
+       },
+       "cr": 0.0
+      },
+      "petar": {
+       "w": {
+        "K7": 0.125,
+        "K8": 0.875
+       },
+       "cr": 0.0
+      }
+     }
+    },
+    "global": {
+     "K1": 0.18446881610973223,
+     "K2": 0.2896932900753721,
+     "K3": 0.11746465221025977,
+     "K4": 0.1670059288292166,
+     "K5": 0.0364436065490216,
+     "K6": 0.0364436065490216,
+     "K7": 0.03017967177510867,
+     "K8": 0.13830042790226724
+    },
+    "person_global": {
+     "jovan": {
+      "K1": 0.2895390909090909,
+      "K2": 0.11740227272727273,
+      "K3": 0.04760409090909091,
+      "K4": 0.2727272727272727,
+      "K5": 0.09090909090909091,
+      "K6": 0.09090909090909091,
+      "K7": 0.022727272727272728,
+      "K8": 0.06818181818181818
+     },
+     "petar": {
+      "K1": 0.066710906794,
+      "K2": 0.40575116419600005,
+      "K3": 0.16452392901000001,
+      "K4": 0.081455912162,
+      "K5": 0.011636543919,
+      "K6": 0.011636543919,
+      "K7": 0.032285625,
+      "K8": 0.225999375
+     }
+    }
+   },
+   "maut": [
+    {
+     "metro": "Denver",
+     "K1": 0.150184,
+     "K2": 0.24544,
+     "K3": 0.051645,
+     "K4": 0.117303,
+     "K5": 0.019667,
+     "K6": 0.022365,
+     "K7": 0.024429,
+     "K8": 0.111221,
+     "U": 0.742254,
+     "rank": 1
+    },
+    {
+     "metro": "Charlotte",
+     "K1": 0.127951,
+     "K2": 0.282947,
+     "K3": 0.021505,
+     "K4": 0.145247,
+     "K5": 0.027832,
+     "K6": 0.005189,
+     "K7": 0.019218,
+     "K8": 0.06865,
+     "U": 0.698539,
+     "rank": 2
+    },
+    {
+     "metro": "Austin",
+     "K1": 0.166454,
+     "K2": 0.155439,
+     "K3": 0.073181,
+     "K4": 0.085971,
+     "K5": 0.022681,
+     "K6": 0.016251,
+     "K7": 0.03018,
+     "K8": 0.118079,
+     "U": 0.668235,
+     "rank": 3
+    },
+    {
+     "metro": "Tampa",
+     "K1": 0.116749,
+     "K2": 0.289693,
+     "K3": 0.020523,
+     "K4": 0.145784,
+     "K5": 0.024676,
+     "K6": 0.0,
+     "K7": 0.016832,
+     "K8": 0.046579,
+     "U": 0.660836,
+     "rank": 4
+    },
+    {
+     "metro": "Dallas",
+     "K1": 0.184469,
+     "K2": 0.146638,
+     "K3": 0.045716,
+     "K4": 0.139991,
+     "K5": 0.024961,
+     "K6": 0.01516,
+     "K7": 0.012256,
+     "K8": 0.066455,
+     "U": 0.635645,
+     "rank": 5
+    },
+    {
+     "metro": "Orlando",
+     "K1": 0.154495,
+     "K2": 0.203516,
+     "K3": 0.019015,
+     "K4": 0.136858,
+     "K5": 0.021988,
+     "K6": 0.008486,
+     "K7": 0.011709,
+     "K8": 0.054431,
+     "U": 0.610499,
+     "rank": 6
+    },
+    {
+     "metro": "Phoenix",
+     "K1": 0.074475,
+     "K2": 0.281514,
+     "K3": 0.016427,
+     "K4": 0.143243,
+     "K5": 0.023169,
+     "K6": 0.00527,
+     "K7": 0.017593,
+     "K8": 0.048236,
+     "U": 0.609927,
+     "rank": 7
+    },
+    {
+     "metro": "Miami",
+     "K1": 0.150636,
+     "K2": 0.210857,
+     "K3": 0.013806,
+     "K4": 0.134363,
+     "K5": 0.019769,
+     "K6": 2.9e-05,
+     "K7": 0.005728,
+     "K8": 0.05426,
+     "U": 0.589448,
+     "rank": 8
+    },
+    {
+     "metro": "Washington",
+     "K1": 0.070145,
+     "K2": 0.070479,
+     "K3": 0.095672,
+     "K4": 0.114571,
+     "K5": 0.016552,
+     "K6": 0.026534,
+     "K7": 0.027507,
+     "K8": 0.133411,
+     "U": 0.554872,
+     "rank": 9
+    },
+    {
+     "metro": "Portland",
+     "K1": 0.064119,
+     "K2": 0.194808,
+     "K3": 0.015372,
+     "K4": 0.127021,
+     "K5": 0.022721,
+     "K6": 0.026333,
+     "K7": 0.022112,
+     "K8": 0.080575,
+     "U": 0.553062,
+     "rank": 10
+    },
+    {
+     "metro": "Cleveland",
+     "K1": 0.088696,
+     "K2": 0.176395,
+     "K3": 0.018096,
+     "K4": 0.154355,
+     "K5": 0.036444,
+     "K6": 0.017129,
+     "K7": 0.005537,
+     "K8": 0.042841,
+     "U": 0.539492,
+     "rank": 11
+    },
+    {
+     "metro": "Seattle",
+     "K1": 0.1123,
+     "K2": 0.128687,
+     "K3": 0.041638,
+     "K4": 0.078922,
+     "K5": 0.017102,
+     "K6": 0.017895,
+     "K7": 0.024736,
+     "K8": 0.101503,
+     "U": 0.522782,
+     "rank": 12
+    },
+    {
+     "metro": "Baltimore",
+     "K1": 0.074606,
+     "K2": 0.06056,
+     "K3": 0.040568,
+     "K4": 0.129417,
+     "K5": 0.025022,
+     "K6": 0.024958,
+     "K7": 0.01309,
+     "K8": 0.08702,
+     "U": 0.45524,
+     "rank": 13
+    },
+    {
+     "metro": "Philadelphia",
+     "K1": 0.057498,
+     "K2": 0.099061,
+     "K3": 0.014179,
+     "K4": 0.135528,
+     "K5": 0.027689,
+     "K6": 0.017239,
+     "K7": 0.01452,
+     "K8": 0.078978,
+     "U": 0.444692,
+     "rank": 14
+    },
+    {
+     "metro": "Sacramento",
+     "K1": 0.057735,
+     "K2": 0.084598,
+     "K3": 0.015149,
+     "K4": 0.148562,
+     "K5": 0.020787,
+     "K6": 0.023182,
+     "K7": 0.016375,
+     "K8": 0.056178,
+     "U": 0.422567,
+     "rank": 15
+    },
+    {
+     "metro": "San Francisco",
+     "K1": 0.074553,
+     "K2": 0.051534,
+     "K3": 0.068007,
+     "K4": 0.028527,
+     "K5": 0.007452,
+     "K6": 0.036444,
+     "K7": 0.02821,
+     "K8": 0.126665,
+     "U": 0.42139,
+     "rank": 16
+    },
+    {
+     "metro": "Las Vegas",
+     "K1": 0.139401,
+     "K2": 0.081736,
+     "K3": 0.006849,
+     "K4": 0.130792,
+     "K5": 0.024717,
+     "K6": 0.016478,
+     "K7": 0.001154,
+     "K8": 0.014716,
+     "U": 0.415843,
+     "rank": 17
+    },
+    {
+     "metro": "New York",
+     "K1": 0.088963,
+     "K2": 0.048218,
+     "K3": 0.02044,
+     "K4": 0.09763,
+     "K5": 0.020563,
+     "K6": 0.019084,
+     "K7": 0.010058,
+     "K8": 0.087748,
+     "U": 0.392704,
+     "rank": 18
+    },
+    {
+     "metro": "Detroit",
+     "K1": 0.030225,
+     "K2": 0.080189,
+     "K3": 0.017687,
+     "K4": 0.149655,
+     "K5": 0.033247,
+     "K6": 0.0208,
+     "K7": 0.00808,
+     "K8": 0.045864,
+     "U": 0.385748,
+     "rank": 19
+    },
+    {
+     "metro": "Boston",
+     "K1": 0.038819,
+     "K2": 0.049293,
+     "K3": 0.035032,
+     "K4": 0.087693,
+     "K5": 0.016634,
+     "K6": 0.016944,
+     "K7": 0.018416,
+     "K8": 0.12259,
+     "U": 0.38542,
+     "rank": 20
+    },
+    {
+     "metro": "San Jose",
+     "K1": 0.073357,
+     "K2": 0.0,
+     "K3": 0.117465,
+     "K4": 0.0,
+     "K5": 0.0,
+     "K6": 0.030275,
+     "K7": 0.023634,
+     "K8": 0.1383,
+     "U": 0.383031,
+     "rank": 21
+    },
+    {
+     "metro": "Pittsburgh",
+     "K1": 0.035084,
+     "K2": 0.053673,
+     "K3": 0.012577,
+     "K4": 0.14623,
+     "K5": 0.036383,
+     "K6": 0.022888,
+     "K7": 0.011591,
+     "K8": 0.06105,
+     "U": 0.379476,
+     "rank": 22
+    },
+    {
+     "metro": "San Diego",
+     "K1": 0.056671,
+     "K2": 0.02744,
+     "K3": 0.021385,
+     "K4": 0.123542,
+     "K5": 0.012094,
+     "K6": 0.013974,
+     "K7": 0.014096,
+     "K8": 0.083315,
+     "U": 0.352517,
+     "rank": 23
+    },
+    {
+     "metro": "Los Angeles",
+     "K1": 0.05324,
+     "K2": 0.030835,
+     "K3": 0.010523,
+     "K4": 0.120099,
+     "K5": 0.015819,
+     "K6": 0.021131,
+     "K7": 0.011598,
+     "K8": 0.060125,
+     "U": 0.323369,
+     "rank": 24
+    },
+    {
+     "metro": "Riverside",
+     "K1": 0.0,
+     "K2": 0.079286,
+     "K3": 0.0,
+     "K4": 0.167006,
+     "K5": 0.020237,
+     "K6": 0.013615,
+     "K7": 0.0,
+     "K8": 0.0,
+     "U": 0.280144,
+     "rank": 25
+    }
+   ],
+   "dex": [
+    {
+     "metro": "New York",
+     "K1": 1,
+     "K2": 0,
+     "K3": 1,
+     "K4": 0,
+     "K5": 1,
+     "K6": 1,
+     "K7": 0,
+     "K8": 2,
+     "trg": 0,
+     "denar": 0,
+     "okolje": 2,
+     "root": 0,
+     "root_before_veto": 0,
+     "veto": ""
+    },
+    {
+     "metro": "Los Angeles",
+     "K1": 0,
+     "K2": 0,
+     "K3": 0,
+     "K4": 0,
+     "K5": 0,
+     "K6": 1,
+     "K7": 0,
+     "K8": 1,
+     "trg": 0,
+     "denar": 0,
+     "okolje": 1,
+     "root": 0,
+     "root_before_veto": 0,
+     "veto": ""
+    },
+    {
+     "metro": "Dallas",
+     "K1": 2,
+     "K2": 1,
+     "K3": 2,
+     "K4": 1,
+     "K5": 2,
+     "K6": 0,
+     "K7": 1,
+     "K8": 1,
+     "trg": 2,
+     "denar": 1,
+     "okolje": 1,
+     "root": 3,
+     "root_before_veto": 3,
+     "veto": ""
+    },
+    {
+     "metro": "Washington",
+     "K1": 1,
+     "K2": 0,
+     "K3": 2,
+     "K4": 0,
+     "K5": 0,
+     "K6": 2,
+     "K7": 2,
+     "K8": 2,
+     "trg": 1,
+     "denar": 0,
+     "okolje": 2,
+     "root": 1,
+     "root_before_veto": 1,
+     "veto": ""
+    },
+    {
+     "metro": "Philadelphia",
+     "K1": 0,
+     "K2": 1,
+     "K3": 0,
+     "K4": 1,
+     "K5": 2,
+     "K6": 1,
+     "K7": 1,
+     "K8": 1,
+     "trg": 0,
+     "denar": 1,
+     "okolje": 1,
+     "root": 0,
+     "root_before_veto": 0,
+     "veto": ""
+    },
+    {
+     "metro": "Miami",
+     "K1": 2,
+     "K2": 2,
+     "K3": 0,
+     "K4": 1,
+     "K5": 0,
+     "K6": 0,
+     "K7": 0,
+     "K8": 0,
+     "trg": 2,
+     "denar": 1,
+     "okolje": 0,
+     "root": 2,
+     "root_before_veto": 2,
+     "veto": ""
+    },
+    {
+     "metro": "Phoenix",
+     "K1": 1,
+     "K2": 2,
+     "K3": 0,
+     "K4": 2,
+     "K5": 1,
+     "K6": 0,
+     "K7": 1,
+     "K8": 0,
+     "trg": 1,
+     "denar": 2,
+     "okolje": 0,
+     "root": 2,
+     "root_before_veto": 2,
+     "veto": ""
+    },
+    {
+     "metro": "Boston",
+     "K1": 0,
+     "K2": 0,
+     "K3": 1,
+     "K4": 0,
+     "K5": 0,
+     "K6": 1,
+     "K7": 1,
+     "K8": 2,
+     "trg": 0,
+     "denar": 0,
+     "okolje": 2,
+     "root": 0,
+     "root_before_veto": 0,
+     "veto": ""
+    },
+    {
+     "metro": "Riverside",
+     "K1": 0,
+     "K2": 1,
+     "K3": 0,
+     "K4": 2,
+     "K5": 1,
+     "K6": 0,
+     "K7": 0,
+     "K8": 0,
+     "trg": 0,
+     "denar": 2,
+     "okolje": 0,
+     "root": 0,
+     "root_before_veto": 0,
+     "veto": ""
+    },
+    {
+     "metro": "San Francisco",
+     "K1": 1,
+     "K2": 0,
+     "K3": 2,
+     "K4": 0,
+     "K5": 0,
+     "K6": 2,
+     "K7": 2,
+     "K8": 2,
+     "trg": 1,
+     "denar": 0,
+     "okolje": 2,
+     "root": 1,
+     "root_before_veto": 1,
+     "veto": ""
+    },
+    {
+     "metro": "Detroit",
+     "K1": 0,
+     "K2": 1,
+     "K3": 1,
+     "K4": 2,
+     "K5": 2,
+     "K6": 1,
+     "K7": 0,
+     "K8": 0,
+     "trg": 1,
+     "denar": 2,
+     "okolje": 0,
+     "root": 2,
+     "root_before_veto": 2,
+     "veto": ""
+    },
+    {
+     "metro": "Seattle",
+     "K1": 1,
+     "K2": 1,
+     "K3": 2,
+     "K4": 0,
+     "K5": 0,
+     "K6": 1,
+     "K7": 2,
+     "K8": 2,
+     "trg": 1,
+     "denar": 0,
+     "okolje": 2,
+     "root": 1,
+     "root_before_veto": 1,
+     "veto": ""
+    },
+    {
+     "metro": "Tampa",
+     "K1": 2,
+     "K2": 2,
+     "K3": 1,
+     "K4": 2,
+     "K5": 1,
+     "K6": 0,
+     "K7": 1,
+     "K8": 0,
+     "trg": 2,
+     "denar": 2,
+     "okolje": 0,
+     "root": 3,
+     "root_before_veto": 3,
+     "veto": ""
+    },
+    {
+     "metro": "San Diego",
+     "K1": 0,
+     "K2": 0,
+     "K3": 1,
+     "K4": 1,
+     "K5": 0,
+     "K6": 0,
+     "K7": 1,
+     "K8": 1,
+     "trg": 0,
+     "denar": 1,
+     "okolje": 1,
+     "root": 0,
+     "root_before_veto": 0,
+     "veto": ""
+    },
+    {
+     "metro": "Denver",
+     "K1": 2,
+     "K2": 2,
+     "K3": 2,
+     "K4": 0,
+     "K5": 0,
+     "K6": 2,
+     "K7": 2,
+     "K8": 2,
+     "trg": 2,
+     "denar": 0,
+     "okolje": 2,
+     "root": 3,
+     "root_before_veto": 3,
+     "veto": ""
+    },
+    {
+     "metro": "Baltimore",
+     "K1": 1,
+     "K2": 0,
+     "K3": 2,
+     "K4": 1,
+     "K5": 2,
+     "K6": 2,
+     "K7": 1,
+     "K8": 1,
+     "trg": 1,
+     "denar": 1,
+     "okolje": 1,
+     "root": 1,
+     "root_before_veto": 1,
+     "veto": ""
+    },
+    {
+     "metro": "Orlando",
+     "K1": 2,
+     "K2": 2,
+     "K3": 1,
+     "K4": 1,
+     "K5": 1,
+     "K6": 0,
+     "K7": 0,
+     "K8": 0,
+     "trg": 2,
+     "denar": 1,
+     "okolje": 0,
+     "root": 2,
+     "root_before_veto": 2,
+     "veto": ""
+    },
+    {
+     "metro": "Charlotte",
+     "K1": 2,
+     "K2": 2,
+     "K3": 1,
+     "K4": 2,
+     "K5": 2,
+     "K6": 0,
+     "K7": 2,
+     "K8": 1,
+     "trg": 2,
+     "denar": 2,
+     "okolje": 1,
+     "root": 3,
+     "root_before_veto": 3,
+     "veto": ""
+    },
+    {
+     "metro": "Portland",
+     "K1": 0,
+     "K2": 2,
+     "K3": 0,
+     "K4": 1,
+     "K5": 1,
+     "K6": 2,
+     "K7": 2,
+     "K8": 1,
+     "trg": 1,
+     "denar": 1,
+     "okolje": 1,
+     "root": 1,
+     "root_before_veto": 1,
+     "veto": ""
+    },
+    {
+     "metro": "Pittsburgh",
+     "K1": 0,
+     "K2": 0,
+     "K3": 0,
+     "K4": 2,
+     "K5": 2,
+     "K6": 2,
+     "K7": 0,
+     "K8": 1,
+     "trg": 0,
+     "denar": 2,
+     "okolje": 1,
+     "root": 1,
+     "root_before_veto": 1,
+     "veto": ""
+    },
+    {
+     "metro": "Austin",
+     "K1": 2,
+     "K2": 1,
+     "K3": 2,
+     "K4": 0,
+     "K5": 1,
+     "K6": 0,
+     "K7": 2,
+     "K8": 2,
+     "trg": 2,
+     "denar": 0,
+     "okolje": 2,
+     "root": 3,
+     "root_before_veto": 3,
+     "veto": ""
+    },
+    {
+     "metro": "Sacramento",
+     "K1": 0,
+     "K2": 1,
+     "K3": 0,
+     "K4": 2,
+     "K5": 1,
+     "K6": 2,
+     "K7": 1,
+     "K8": 0,
+     "trg": 0,
+     "denar": 2,
+     "okolje": 0,
+     "root": 0,
+     "root_before_veto": 0,
+     "veto": ""
+    },
+    {
+     "metro": "Las Vegas",
+     "K1": 2,
+     "K2": 1,
+     "K3": 0,
+     "K4": 1,
+     "K5": 2,
+     "K6": 1,
+     "K7": 0,
+     "K8": 0,
+     "trg": 1,
+     "denar": 1,
+     "okolje": 0,
+     "root": 1,
+     "root_before_veto": 1,
+     "veto": ""
+    },
+    {
+     "metro": "Cleveland",
+     "K1": 1,
+     "K2": 2,
+     "K3": 1,
+     "K4": 2,
+     "K5": 2,
+     "K6": 1,
+     "K7": 0,
+     "K8": 0,
+     "trg": 2,
+     "denar": 2,
+     "okolje": 0,
+     "root": 3,
+     "root_before_veto": 3,
+     "veto": ""
+    },
+    {
+     "metro": "San Jose",
+     "K1": 1,
+     "K2": 0,
+     "K3": 2,
+     "K4": 0,
+     "K5": 0,
+     "K6": 2,
+     "K7": 2,
+     "K8": 2,
+     "trg": 1,
+     "denar": 0,
+     "okolje": 2,
+     "root": 1,
+     "root_before_veto": 1,
+     "veto": ""
+    }
+   ],
+   "dex_tables": {
+    "trg": {
+     "000": 0,
+     "001": 0,
+     "002": 0,
+     "010": 0,
+     "011": 1,
+     "012": 1,
+     "020": 1,
+     "021": 1,
+     "022": 2,
+     "100": 0,
+     "101": 0,
+     "102": 1,
+     "110": 1,
+     "111": 1,
+     "112": 1,
+     "120": 1,
+     "121": 2,
+     "122": 2,
+     "200": 0,
+     "201": 1,
+     "202": 1,
+     "210": 1,
+     "211": 1,
+     "212": 2,
+     "220": 2,
+     "221": 2,
+     "222": 2
+    },
+    "denar": {
+     "000": 0,
+     "001": 0,
+     "002": 0,
+     "010": 0,
+     "011": 0,
+     "012": 0,
+     "020": 0,
+     "021": 0,
+     "022": 0,
+     "100": 1,
+     "101": 1,
+     "102": 1,
+     "110": 1,
+     "111": 1,
+     "112": 1,
+     "120": 1,
+     "121": 1,
+     "122": 1,
+     "200": 2,
+     "201": 2,
+     "202": 2,
+     "210": 2,
+     "211": 2,
+     "212": 2,
+     "220": 2,
+     "221": 2,
+     "222": 2
+    },
+    "okolje": {
+     "00": 0,
+     "01": 1,
+     "02": 2,
+     "10": 0,
+     "11": 1,
+     "12": 2,
+     "20": 0,
+     "21": 1,
+     "22": 2
+    },
+    "root": {
+     "000": 0,
+     "001": 0,
+     "002": 0,
+     "010": 0,
+     "011": 0,
+     "012": 1,
+     "020": 0,
+     "021": 1,
+     "022": 1,
+     "100": 1,
+     "101": 1,
+     "102": 1,
+     "110": 1,
+     "111": 1,
+     "112": 2,
+     "120": 2,
+     "121": 2,
+     "122": 2,
+     "200": 2,
+     "201": 2,
+     "202": 3,
+     "210": 2,
+     "211": 3,
+     "212": 3,
+     "220": 3,
+     "221": 3,
+     "222": 3
+    },
+    "root_before_veto": {
+     "000": 0,
+     "001": 0,
+     "002": 0,
+     "010": 0,
+     "011": 0,
+     "012": 1,
+     "020": 0,
+     "021": 1,
+     "022": 1,
+     "100": 1,
+     "101": 1,
+     "102": 1,
+     "110": 1,
+     "111": 1,
+     "112": 2,
+     "120": 2,
+     "121": 2,
+     "122": 2,
+     "200": 2,
+     "201": 2,
+     "202": 3,
+     "210": 2,
+     "211": 3,
+     "212": 3,
+     "220": 3,
+     "221": 3,
+     "222": 3
+    }
+   },
+   "one_at_a_time": {
+    "rows": [
+     {
+      "criterion": "K1",
+      "factor": 0.5,
+      "top3": [
+       "Denver",
+       "Charlotte",
+       "Tampa"
+      ],
+      "top3_same": false,
+      "first": "Denver"
+     },
+     {
+      "criterion": "K1",
+      "factor": 1.5,
+      "top3": [
+       "Denver",
+       "Charlotte",
+       "Austin"
+      ],
+      "top3_same": true,
+      "first": "Denver"
+     },
+     {
+      "criterion": "K2",
+      "factor": 0.5,
+      "top3": [
+       "Denver",
+       "Austin",
+       "Dallas"
+      ],
+      "top3_same": false,
+      "first": "Denver"
+     },
+     {
+      "criterion": "K2",
+      "factor": 1.5,
+      "top3": [
+       "Denver",
+       "Charlotte",
+       "Tampa"
+      ],
+      "top3_same": false,
+      "first": "Denver"
+     },
+     {
+      "criterion": "K3",
+      "factor": 0.5,
+      "top3": [
+       "Denver",
+       "Charlotte",
+       "Tampa"
+      ],
+      "top3_same": false,
+      "first": "Denver"
+     },
+     {
+      "criterion": "K3",
+      "factor": 1.5,
+      "top3": [
+       "Denver",
+       "Austin",
+       "Charlotte"
+      ],
+      "top3_same": false,
+      "first": "Denver"
+     },
+     {
+      "criterion": "K4",
+      "factor": 0.5,
+      "top3": [
+       "Denver",
+       "Austin",
+       "Charlotte"
+      ],
+      "top3_same": false,
+      "first": "Denver"
+     },
+     {
+      "criterion": "K4",
+      "factor": 1.5,
+      "top3": [
+       "Denver",
+       "Charlotte",
+       "Tampa"
+      ],
+      "top3_same": false,
+      "first": "Denver"
+     },
+     {
+      "criterion": "K5",
+      "factor": 0.5,
+      "top3": [
+       "Denver",
+       "Charlotte",
+       "Austin"
+      ],
+      "top3_same": true,
+      "first": "Denver"
+     },
+     {
+      "criterion": "K5",
+      "factor": 1.5,
+      "top3": [
+       "Denver",
+       "Charlotte",
+       "Austin"
+      ],
+      "top3_same": true,
+      "first": "Denver"
+     },
+     {
+      "criterion": "K6",
+      "factor": 0.5,
+      "top3": [
+       "Denver",
+       "Charlotte",
+       "Tampa"
+      ],
+      "top3_same": false,
+      "first": "Denver"
+     },
+     {
+      "criterion": "K6",
+      "factor": 1.5,
+      "top3": [
+       "Denver",
+       "Charlotte",
+       "Austin"
+      ],
+      "top3_same": true,
+      "first": "Denver"
+     },
+     {
+      "criterion": "K7",
+      "factor": 0.5,
+      "top3": [
+       "Denver",
+       "Charlotte",
+       "Austin"
+      ],
+      "top3_same": true,
+      "first": "Denver"
+     },
+     {
+      "criterion": "K7",
+      "factor": 1.5,
+      "top3": [
+       "Denver",
+       "Charlotte",
+       "Austin"
+      ],
+      "top3_same": true,
+      "first": "Denver"
+     },
+     {
+      "criterion": "K8",
+      "factor": 0.5,
+      "top3": [
+       "Denver",
+       "Charlotte",
+       "Tampa"
+      ],
+      "top3_same": false,
+      "first": "Denver"
+     },
+     {
+      "criterion": "K8",
+      "factor": 1.5,
+      "top3": [
+       "Denver",
+       "Austin",
+       "Charlotte"
+      ],
+      "top3_same": false,
+      "first": "Denver"
+     }
+    ],
+    "top3_always_same": false,
+    "smallest_change_of_leader": {
+     "criterion": "K5",
+     "change": 0.158,
+     "from": 0.0364,
+     "to": 0.1944,
+     "new_first": "Charlotte"
+    }
+   },
+   "dirichlet": [
+    {
+     "metro": "Denver",
+     "first": 0.9332,
+     "top3": 1.0
+    },
+    {
+     "metro": "Charlotte",
+     "first": 0.0645,
+     "top3": 0.9289
+    },
+    {
+     "metro": "Austin",
+     "first": 0.0021,
+     "top3": 0.5327
+    },
+    {
+     "metro": "Dallas",
+     "first": 0.0001,
+     "top3": 0.0914
+    },
+    {
+     "metro": "Washington",
+     "first": 0.0001,
+     "top3": 0.0192
+    },
+    {
+     "metro": "Tampa",
+     "first": 0.0,
+     "top3": 0.4278
+    },
+    {
+     "metro": "New York",
+     "first": 0.0,
+     "top3": 0.0
+    },
+    {
+     "metro": "Los Angeles",
+     "first": 0.0,
+     "top3": 0.0
+    },
+    {
+     "metro": "Philadelphia",
+     "first": 0.0,
+     "top3": 0.0
+    },
+    {
+     "metro": "Miami",
+     "first": 0.0,
+     "top3": 0.0
+    },
+    {
+     "metro": "Phoenix",
+     "first": 0.0,
+     "top3": 0.0
+    },
+    {
+     "metro": "Boston",
+     "first": 0.0,
+     "top3": 0.0
+    },
+    {
+     "metro": "Riverside",
+     "first": 0.0,
+     "top3": 0.0
+    },
+    {
+     "metro": "San Francisco",
+     "first": 0.0,
+     "top3": 0.0
+    },
+    {
+     "metro": "Detroit",
+     "first": 0.0,
+     "top3": 0.0
+    },
+    {
+     "metro": "Seattle",
+     "first": 0.0,
+     "top3": 0.0
+    },
+    {
+     "metro": "San Diego",
+     "first": 0.0,
+     "top3": 0.0
+    },
+    {
+     "metro": "Baltimore",
+     "first": 0.0,
+     "top3": 0.0
+    },
+    {
+     "metro": "Orlando",
+     "first": 0.0,
+     "top3": 0.0
+    },
+    {
+     "metro": "Portland",
+     "first": 0.0,
+     "top3": 0.0
+    },
+    {
+     "metro": "Pittsburgh",
+     "first": 0.0,
+     "top3": 0.0
+    },
+    {
+     "metro": "Sacramento",
+     "first": 0.0,
+     "top3": 0.0
+    },
+    {
+     "metro": "Las Vegas",
+     "first": 0.0,
+     "top3": 0.0
+    },
+    {
+     "metro": "Cleveland",
+     "first": 0.0,
+     "top3": 0.0
+    },
+    {
+     "metro": "San Jose",
+     "first": 0.0,
+     "top3": 0.0
+    }
+   ],
+   "by_person": {
+    "jovan": [
+     "Dallas",
+     "Denver",
+     "Charlotte",
+     "Austin",
+     "Orlando",
+     "Tampa",
+     "Cleveland",
+     "Miami",
+     "Phoenix",
+     "Las Vegas",
+     "Portland",
+     "Washington",
+     "Baltimore",
+     "Seattle",
+     "Sacramento",
+     "Philadelphia",
+     "Pittsburgh",
+     "Detroit",
+     "New York",
+     "San Diego",
+     "Los Angeles",
+     "San Francisco",
+     "Boston",
+     "Riverside",
+     "San Jose"
+    ],
+    "petar": [
+     "Denver",
+     "Charlotte",
+     "Austin",
+     "Tampa",
+     "Phoenix",
+     "Washington",
+     "Portland",
+     "Orlando",
+     "Dallas",
+     "Miami",
+     "Seattle",
+     "Cleveland",
+     "San Francisco",
+     "San Jose",
+     "Boston",
+     "Philadelphia",
+     "Baltimore",
+     "Sacramento",
+     "New York",
+     "Detroit",
+     "San Diego",
+     "Pittsburgh",
+     "Las Vegas",
+     "Los Angeles",
+     "Riverside"
+    ]
+   },
+   "spearman_people": 0.7361538461538463,
+   "original_answers": {
+    "weights": {
+     "K1": 0.18268701774899998,
+     "K2": 0.35977166275800004,
+     "K3": 0.119760319493,
+     "K4": 0.133251428376,
+     "K5": 0.029077785811999997,
+     "K6": 0.029077785811999997,
+     "K7": 0.026219828246000002,
+     "K8": 0.120154171754
+    },
+    "ranking": [
+     "Denver",
+     "Charlotte",
+     "Tampa",
+     "Austin",
+     "Phoenix",
+     "Dallas",
+     "Orlando",
+     "Miami",
+     "Portland",
+     "Cleveland",
+     "Washington",
+     "Seattle",
+     "Baltimore",
+     "Philadelphia",
+     "San Francisco",
+     "Las Vegas",
+     "Sacramento",
+     "New York",
+     "San Jose",
+     "Detroit",
+     "Boston",
+     "Pittsburgh",
+     "San Diego",
+     "Los Angeles",
+     "Riverside"
+    ],
+    "spearman_with_primary": 0.9900000000000001
+   },
+   "rank_utilities": {
+    "ranking": [
+     "Charlotte",
+     "Denver",
+     "Dallas",
+     "Tampa",
+     "Austin",
+     "Orlando",
+     "Cleveland",
+     "Phoenix",
+     "Miami",
+     "Seattle",
+     "Portland",
+     "Washington",
+     "Baltimore",
+     "Sacramento",
+     "Philadelphia",
+     "San Francisco",
+     "Las Vegas",
+     "Detroit",
+     "San Jose",
+     "New York",
+     "Pittsburgh",
+     "Boston",
+     "Riverside",
+     "San Diego",
+     "Los Angeles"
+    ],
+    "spearman_with_primary": 0.9753846153846154
+   },
+   "maut_vs_dex": {
+    "table": [
+     {
+      "metro": "Denver",
+      "maut_rank": 1,
+      "maut_class": 2,
+      "dex_class": 3,
+      "veto": "",
+      "gap": 1
+     },
+     {
+      "metro": "Charlotte",
+      "maut_rank": 2,
+      "maut_class": 2,
+      "dex_class": 3,
+      "veto": "",
+      "gap": 1
+     },
+     {
+      "metro": "Austin",
+      "maut_rank": 3,
+      "maut_class": 2,
+      "dex_class": 3,
+      "veto": "",
+      "gap": 1
+     },
+     {
+      "metro": "Tampa",
+      "maut_rank": 4,
+      "maut_class": 2,
+      "dex_class": 3,
+      "veto": "",
+      "gap": 1
+     },
+     {
+      "metro": "Dallas",
+      "maut_rank": 5,
+      "maut_class": 2,
+      "dex_class": 3,
+      "veto": "",
+      "gap": 1
+     },
+     {
+      "metro": "Orlando",
+      "maut_rank": 6,
+      "maut_class": 2,
+      "dex_class": 2,
+      "veto": "",
+      "gap": 0
+     },
+     {
+      "metro": "Phoenix",
+      "maut_rank": 7,
+      "maut_class": 2,
+      "dex_class": 2,
+      "veto": "",
+      "gap": 0
+     },
+     {
+      "metro": "Miami",
+      "maut_rank": 8,
+      "maut_class": 2,
+      "dex_class": 2,
+      "veto": "",
+      "gap": 0
+     },
+     {
+      "metro": "Washington",
+      "maut_rank": 9,
+      "maut_class": 2,
+      "dex_class": 1,
+      "veto": "",
+      "gap": 1
+     },
+     {
+      "metro": "Portland",
+      "maut_rank": 10,
+      "maut_class": 2,
+      "dex_class": 1,
+      "veto": "",
+      "gap": 1
+     },
+     {
+      "metro": "Cleveland",
+      "maut_rank": 11,
+      "maut_class": 2,
+      "dex_class": 3,
+      "veto": "",
+      "gap": 1
+     },
+     {
+      "metro": "Seattle",
+      "maut_rank": 12,
+      "maut_class": 2,
+      "dex_class": 1,
+      "veto": "",
+      "gap": 1
+     },
+     {
+      "metro": "Baltimore",
+      "maut_rank": 13,
+      "maut_class": 1,
+      "dex_class": 1,
+      "veto": "",
+      "gap": 0
+     },
+     {
+      "metro": "Philadelphia",
+      "maut_rank": 14,
+      "maut_class": 1,
+      "dex_class": 0,
+      "veto": "",
+      "gap": 1
+     },
+     {
+      "metro": "Sacramento",
+      "maut_rank": 15,
+      "maut_class": 1,
+      "dex_class": 0,
+      "veto": "",
+      "gap": 1
+     },
+     {
+      "metro": "San Francisco",
+      "maut_rank": 16,
+      "maut_class": 1,
+      "dex_class": 1,
+      "veto": "",
+      "gap": 0
+     },
+     {
+      "metro": "Las Vegas",
+      "maut_rank": 17,
+      "maut_class": 1,
+      "dex_class": 1,
+      "veto": "",
+      "gap": 0
+     },
+     {
+      "metro": "New York",
+      "maut_rank": 18,
+      "maut_class": 1,
+      "dex_class": 0,
+      "veto": "",
+      "gap": 1
+     },
+     {
+      "metro": "Detroit",
+      "maut_rank": 19,
+      "maut_class": 1,
+      "dex_class": 2,
+      "veto": "",
+      "gap": 1
+     },
+     {
+      "metro": "Boston",
+      "maut_rank": 20,
+      "maut_class": 1,
+      "dex_class": 0,
+      "veto": "",
+      "gap": 1
+     },
+     {
+      "metro": "San Jose",
+      "maut_rank": 21,
+      "maut_class": 1,
+      "dex_class": 1,
+      "veto": "",
+      "gap": 0
+     },
+     {
+      "metro": "Pittsburgh",
+      "maut_rank": 22,
+      "maut_class": 1,
+      "dex_class": 1,
+      "veto": "",
+      "gap": 0
+     },
+     {
+      "metro": "San Diego",
+      "maut_rank": 23,
+      "maut_class": 1,
+      "dex_class": 0,
+      "veto": "",
+      "gap": 1
+     },
+     {
+      "metro": "Los Angeles",
+      "maut_rank": 24,
+      "maut_class": 1,
+      "dex_class": 0,
+      "veto": "",
+      "gap": 1
+     },
+     {
+      "metro": "Riverside",
+      "maut_rank": 25,
+      "maut_class": 1,
+      "dex_class": 0,
+      "veto": "",
+      "gap": 1
+     }
+    ],
+    "disagree_by_more_than_one": [],
+    "spearman_U_vs_dex": 0.8013430357426646
+   }
+  }
+ }
+}
