@@ -1,0 +1,31 @@
+{
+ "ime": "Petar Kojadinović",
+ "brez_podatkov": false,
+ "answers": {
+  "P1": {
+   "P1_root_trg_denar": "R5",
+   "P1_root_trg_okolje": "R3",
+   "P1_root_denar_okolje": "1",
+   "P1_trg_K1_K2": "R5",
+   "P1_trg_K1_K3": "L7",
+   "P1_trg_K2_K3": "L9",
+   "P1_denar_K4_K5": "L5",
+   "P1_denar_K4_K6": "L7",
+   "P1_denar_K5_K6": "L7",
+   "P1_okolje_K7_K8": "L7"
+  },
+  "P2": {
+   "P2_root_trg_denar": "L7",
+   "P2_root_trg_okolje": "L7",
+   "P2_root_denar_okolje": "R5",
+   "P2_trg_K1_K2": "R5",
+   "P2_trg_K1_K3": "R5",
+   "P2_trg_K2_K3": "L7",
+   "P2_denar_K4_K5": "L7",
+   "P2_denar_K4_K6": "L7",
+   "P2_denar_K5_K6": "1",
+   "P2_okolje_K7_K8": "R7"
+  }
+ },
+ "missing": []
+}

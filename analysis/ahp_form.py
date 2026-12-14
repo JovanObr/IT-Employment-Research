@@ -1,7 +1,8 @@
 """The AHP questionnaire of milestone 5 (docs/decisions/REGISTRATION.md, section 3): build the fillable PDF and read the answers back.
 
     python -m analysis.ahp_form build                       # -> docs/decisions/vprasalnik_AHP.pdf
-    python -m analysis.ahp_form read FILLED.pdf john        # -> docs/decisions/odgovori_john.json
+    python -m analysis.ahp_form read FILLED.pdf jovan       # -> docs/decisions/odgovori_jovan.json
+    python -m analysis.ahp_form read-revision FILLED.pdf petar P1:trg,P2:root   # -> docs/decisions/odgovori_petar_popravek.json
 
 The criteria tree and the pairs are defined once here and imported by analysis.decision_models, so the form and the model cannot drift apart.
 Each answer is one point of Saaty's scale: "L9" (left extremely more important) ... "L3", "1" (equal), "R3" ... "R9" (right ... more important).
@@ -86,8 +87,13 @@ def _font():
     raise SystemExit("no font with Slovenian letters found (DejaVu Sans or Arial)")
 
 
-def build(out: Path = FORM) -> Path:
-    """A4 landscape: page 1 instructions and criteria, then one page per persona (10 comparisons each)."""
+def build(out: Path = FORM, only: dict[str, list[str]] | None = None, notes: dict[tuple[str, str], str] | None = None,
+          earlier: dict[str, dict[str, str]] | None = None, who: str = "") -> Path:
+    """A4 landscape: page 1 instructions and criteria, then one page per persona (10 comparisons each).
+
+    Revision form (registration, section 3: a node with CR above 0.10 may be revised, before any ranking): `only` = {persona: [nodes]}
+    keeps only those nodes, `notes` = {(persona, node): text} explains each node's conflict, `earlier` = {persona: {field: answer}} pre-selects
+    the earlier answers, so only what is changed needs a click. Field names are the same as in the full form."""
     from reportlab.lib.colors import HexColor, white
     from reportlab.lib.pagesizes import A4, landscape
     from reportlab.pdfgen import canvas
@@ -119,60 +125,76 @@ def build(out: Path = FORM) -> Path:
             text(x, y, cur, size, bold, color)
         return y - lead
 
-    # ---- page 1: instructions
-    text(M, H - M - 10, "Vprašalnik AHP: kje v ZDA je najboljše mesto za delo v IT?", 18, True)
-    text(M, H - M - 30, "Milestone 5, odločitveni modeli (AHP, MAUT, DEX). Registracija: docs/decisions/REGISTRATION.md", 9, color=muted)
-    y = H - M - 60
-    text(M, y, "Ime:", 11, True)
-    c.acroForm.textfield(name="ime", x=M + 40, y=y - 6, width=220, height=18, borderColor=line, fillColor=white, textColor=ink,
-                         fontName="Helvetica", fontSize=10, tooltip="ime")
-    text(M + 300, y, "Datum:", 11, True)
-    c.acroForm.textfield(name="datum", x=M + 350, y=y - 6, width=120, height=18, borderColor=line, fillColor=white, textColor=ink,
-                         fontName="Helvetica", fontSize=10, value=date.today().strftime("%d. %m. %Y"), tooltip="datum")
-    y -= 34
-    y = wrap(M, y, "Kako izpolniti: za vsak par obkrožite (kliknite) en krogec. Krogec bližje levemu kriteriju pomeni, da je levi pomembnejši; "
-                   "bolj ko je krogec na levi, močnejša je razlika. Srednji krogec pomeni, da sta enako pomembna. Ne sprašujemo, katero mesto je "
-                   "boljše, ampak koliko vam je pri izbiri mesta pomemben kriterij.", W - 2 * M, 10.5)
-    y = wrap(M, y - 4, "Izpolnite sami, ne da bi videli odgovore drugega, in preden pogledate kakršnekoli podatke o mestih (plače, najemnine, rast). "
-                       "Vprašalnik ima dve vlogi (strani 2 in 3): enkrat odgovarjate kot strokovnjak IT, enkrat kot IT podjetje.", W - 2 * M, 10.5)
-    y -= 8
-    text(M, y, "Lestvica (Saaty)", 11, True)
-    y -= 16
-    for k, word in ((9, "izjemno pomembnejši"), (7, "zelo močno pomembnejši"), (5, "močno pomembnejši"), (3, "zmerno pomembnejši"), (1, "enako pomembna")):
-        text(M + 10, y, f"{k}", 10, True)
-        text(M + 30, y, word, 10)
-        y -= 14
-    y -= 8
-    text(M, y, "Kriteriji (enaki za obe vlogi; smer pove, katera vrednost je za vlogo boljša)", 11, True)
-    y -= 6
-    cols = [M, M + 30, M + 245, M + 545, M + 680]
-    c.setFillColor(tint)
-    c.rect(M - 4, y - 16, W - 2 * M + 8, 16, stroke=0, fill=1)
-    for x, h in zip(cols, ("", "Kriterij", "Kaj meri", "Strokovnjak IT", "IT podjetje")):
-        text(x, y - 12, h, 9.5, True)
-    y -= 16
-    group_of = {code: g[0] for g in GROUPS.values() for code, _ in g[1]}
-    last = None
-    for code, label, what, d1, d2 in CRITERIA_HELP:
-        if group_of[code] != last:
-            y -= 14
-            text(M, y, group_of[code], 9.5, True, accent)
-            last = group_of[code]
-        y -= 14
-        for x, s in zip(cols, (code, label, what, d1, d2)):
-            text(x, y, s, 9.5, color=ink if x != cols[0] else muted)
-    y -= 26
-    c.acroForm.checkbox(name="brez_podatkov", x=M, y=y - 3, size=12, borderColor=ink, fillColor=white, buttonStyle="check",
-                        tooltip="potrdilo")
-    text(M + 20, y, "Potrjujem, da pred izpolnjevanjem nisem gledal(a) podatkov o teh mestih in da sem izpolnjeval(a) sam(a).", 10)
-    text(W - M, M - 10, "stran 1 od 3", 8, color=muted, align="right")
-    c.showPage()
+    personas = [p for p in PERSONAS if not only or only.get(p)]
+    pages = 1 + len(personas)
+    if only:
+        # ---- page 1 of a revision form: what to do
+        text(M, H - M - 10, f"Popravek vprašalnika AHP{': ' + who if who else ''}", 18, True)
+        text(M, H - M - 30, "Registracija, razdelek 3: skupino s CR nad 0,10 lahko popravite, preden obstaja kakršnakoli razvrstitev.", 9, color=muted)
+        y = H - M - 60
+        y = wrap(M, y, "Pri nekaterih skupinah si odgovori med seboj nasprotujejo (razmerje skladnosti CR je nad 0,10). Na naslednjih straneh so "
+                       "samo te skupine. Vaši prejšnji odgovori so že označeni; pod vsako skupino piše, kje je protislovje. Spremenite, kar se vam "
+                       "zdi prav, ali pustite, kot je: oboje je dovoljeno in obe različici bomo navedli v rezultatih.", W - 2 * M, 10.5)
+        y = wrap(M, y - 6, "Primer skladnosti: če je A trikrat pomembnejši od B in B trikrat pomembnejši od C, potem je A približno devetkrat "
+                           "pomembnejši od C.", W - 2 * M, 10.5, color=muted)
+        text(W - M, M - 10, f"stran 1 od {pages}", 8, color=muted, align="right")
+        c.showPage()
+    else:
+      # ---- page 1: instructions
+      text(M, H - M - 10, "Vprašalnik AHP: kje v ZDA je najboljše mesto za delo v IT?", 18, True)
+      text(M, H - M - 30, "Milestone 5, odločitveni modeli (AHP, MAUT, DEX). Registracija: docs/decisions/REGISTRATION.md", 9, color=muted)
+      y = H - M - 60
+      text(M, y, "Ime:", 11, True)
+      c.acroForm.textfield(name="ime", x=M + 40, y=y - 6, width=220, height=18, borderColor=line, fillColor=white, textColor=ink,
+                           fontName="Helvetica", fontSize=10, tooltip="ime")
+      text(M + 300, y, "Datum:", 11, True)
+      c.acroForm.textfield(name="datum", x=M + 350, y=y - 6, width=120, height=18, borderColor=line, fillColor=white, textColor=ink,
+                           fontName="Helvetica", fontSize=10, value=date.today().strftime("%d. %m. %Y"), tooltip="datum")
+      y -= 34
+      y = wrap(M, y, "Kako izpolniti: za vsak par obkrožite (kliknite) en krogec. Krogec bližje levemu kriteriju pomeni, da je levi pomembnejši; "
+                     "bolj ko je krogec na levi, močnejša je razlika. Srednji krogec pomeni, da sta enako pomembna. Ne sprašujemo, katero mesto je "
+                     "boljše, ampak koliko vam je pri izbiri mesta pomemben kriterij.", W - 2 * M, 10.5)
+      y = wrap(M, y - 4, "Izpolnite sami, ne da bi videli odgovore drugega, in preden pogledate kakršnekoli podatke o mestih (plače, najemnine, rast). "
+                         "Vprašalnik ima dve vlogi (strani 2 in 3): enkrat odgovarjate kot strokovnjak IT, enkrat kot IT podjetje.", W - 2 * M, 10.5)
+      y -= 8
+      text(M, y, "Lestvica (Saaty)", 11, True)
+      y -= 16
+      for k, word in ((9, "izjemno pomembnejši"), (7, "zelo močno pomembnejši"), (5, "močno pomembnejši"), (3, "zmerno pomembnejši"), (1, "enako pomembna")):
+          text(M + 10, y, f"{k}", 10, True)
+          text(M + 30, y, word, 10)
+          y -= 14
+      y -= 8
+      text(M, y, "Kriteriji (enaki za obe vlogi; smer pove, katera vrednost je za vlogo boljša)", 11, True)
+      y -= 6
+      cols = [M, M + 30, M + 245, M + 545, M + 680]
+      c.setFillColor(tint)
+      c.rect(M - 4, y - 16, W - 2 * M + 8, 16, stroke=0, fill=1)
+      for x, h in zip(cols, ("", "Kriterij", "Kaj meri", "Strokovnjak IT", "IT podjetje")):
+          text(x, y - 12, h, 9.5, True)
+      y -= 16
+      group_of = {code: g[0] for g in GROUPS.values() for code, _ in g[1]}
+      last = None
+      for code, label, what, d1, d2 in CRITERIA_HELP:
+          if group_of[code] != last:
+              y -= 14
+              text(M, y, group_of[code], 9.5, True, accent)
+              last = group_of[code]
+          y -= 14
+          for x, s in zip(cols, (code, label, what, d1, d2)):
+              text(x, y, s, 9.5, color=ink if x != cols[0] else muted)
+      y -= 26
+      c.acroForm.checkbox(name="brez_podatkov", x=M, y=y - 3, size=12, borderColor=ink, fillColor=white, buttonStyle="check",
+                          tooltip="potrdilo")
+      text(M + 20, y, "Potrjujem, da pred izpolnjevanjem nisem gledal(a) podatkov o teh mestih in da sem izpolnjeval(a) sam(a).", 10)
+      text(W - M, M - 10, f"stran 1 od {pages}", 8, color=muted, align="right")
+      c.showPage()
 
     # ---- one page per persona
     xs0, step = M + 225, 43
     xs = [xs0 + i * step for i in range(9)]
-    for pi, (pkey, (pname, pdesc)) in enumerate(PERSONAS.items(), 2):
-        text(M, H - M - 10, f"Vloga {pi - 1}: {pname}", 18, True, accent)
+    for pi, pkey in enumerate(personas, 2):
+        pname, pdesc = PERSONAS[pkey]
+        text(M, H - M - 10, f"Vloga {list(PERSONAS).index(pkey) + 1}: {pname}", 18, True, accent)
         y = wrap(M, H - M - 32, pdesc, W - 2 * M, 11)
         y -= 4
         # scale header
@@ -183,8 +205,12 @@ def build(out: Path = FORM) -> Path:
         text(xs[-1] + 20, y - 11, "→ desni pomembnejši", 8.5, color=muted)
         y -= 22
         for node, title, _ in nodes():
+            if only and node not in only.get(pkey, []):
+                continue
             y -= 26
             text(M, y, title, 10.5, True)
+            if notes and (pkey, node) in notes:
+                y = wrap(M, y - 15, notes[(pkey, node)], W - 2 * M, 9.5, lead=12, color=HexColor("#b4530a")) + 10
             y -= 2
             for (n, lc, ll, rc, rl) in [p for p in pairs() if p[0] == node]:
                 y -= 22
@@ -194,18 +220,19 @@ def build(out: Path = FORM) -> Path:
                 text(xs[-1] + 22, y, rl, 10)
                 name = field(pkey, n, lc, rc)
                 for x, val in zip(xs, SCALE):
-                    c.acroForm.radio(name=name, value=val, selected=False, x=x - 7, y=y - 4, size=14, buttonStyle="circle",
+                    c.acroForm.radio(name=name, value=val, selected=bool(earlier) and earlier.get(pkey, {}).get(name) == val, x=x - 7, y=y - 4, size=14, buttonStyle="circle",
                                      borderColor=accent if val == "1" else ink, fillColor=white, textColor=accent, forceBorder=True,
                                      tooltip=f"{ll} / {rl}: {val}")
-        text(W - M, M - 10, f"stran {pi} od 3", 8, color=muted, align="right")
+        text(W - M, M - 10, f"stran {pi} od {pages}", 8, color=muted, align="right")
         c.showPage()
     c.save()
     return out
 
 
 # ---------------------------------------------------------------------------------------- answers
-def read(pdf: Path) -> dict:
-    """A filled questionnaire -> {"ime", "brez_podatkov", "answers": {persona: {field: answer}}, "missing": [fields]}."""
+def read(pdf: Path, only: dict[str, list[str]] | None = None) -> dict:
+    """A filled questionnaire -> {"ime", "brez_podatkov", "answers": {persona: {field: answer}}, "missing": [fields]}.
+    With `only` (a revision form), just those personas' nodes are read."""
     from pypdf import PdfReader
     fields = PdfReader(str(pdf)).get_fields() or {}
 
@@ -216,12 +243,23 @@ def read(pdf: Path) -> dict:
     for p in PERSONAS:
         out["answers"][p] = {}
         for node, lc, _, rc, _ in pairs():
+            if only is not None and node not in only.get(p, []):
+                continue
             name = field(p, node, lc, rc)
             a = val(name)
             if a in SCALE:
                 out["answers"][p][name] = a
             else:
                 out["missing"].append(name)
+    return out
+
+
+def parse_only(spec: str) -> dict[str, list[str]]:
+    """"P1:trg,P2:root" -> {"P1": ["trg"], "P2": ["root"]}."""
+    out: dict[str, list[str]] = {}
+    for item in spec.split(","):
+        p, n = item.split(":")
+        out.setdefault(p, []).append(n)
     return out
 
 
@@ -236,6 +274,15 @@ def main() -> None:
         target = DECISIONS / f"odgovori_{args[2]}.json"
         target.write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
         print("written", target, "| declared no data seen:", res["brez_podatkov"])
+    elif args[:1] == ["read-revision"] and len(args) == 4:
+        only = parse_only(args[3])
+        res = read(Path(args[1]), only)
+        if res["missing"]:
+            raise SystemExit(f"{len(res['missing'])} comparisons have no answer: {res['missing']}")
+        res["nodes"] = {p: n for p, n in only.items()}
+        target = DECISIONS / f"odgovori_{args[2]}_popravek.json"
+        target.write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
+        print("written", target)
     else:
         print(__doc__)
 

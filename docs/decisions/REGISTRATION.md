@@ -123,4 +123,17 @@ K8 is the talent pool (P2) and the kind of city (P1). K6 is how fast living ther
   `docs/methods/DECISION_MODELS.md`.
 
 ## Amendments
-(none)
+- **2026-12-14, clarifications before any ranking (no change to the design):** (1) the DEX model is written as one DEXi file per persona,
+  `docs/decisions/odlocitev_P1.dxi` and `odlocitev_P2.dxi`, because the two personas have different directions and rules; (2) the answer files
+  are `odgovori_jovan.json` and `odgovori_petar.json`, a revision of a node goes into `odgovori_<name>_popravek.json` (the original file is
+  kept and both versions are reported); (3) check 5 needs MAUT on DEX's scale: a metro's MAUT class is DEX's root cut points applied to 2 x U
+  (2 x U is the continuous counterpart of DEX's weighted mean of classes), and "disagree by more than one class" compares these two classes;
+  (4) the confirmation box on page 1 of the questionnaire was left unticked by both. John (2026-12-14): neither of them saw the box, and
+  neither looked at any metro data before filling in the questionnaire; it is to be read as ticked for both.
+- **2026-12-14, consistency (section 3, before any ranking):** Jovan's 8 matrices have CR at most 0.033. Petar's have CR above 0.10 in four
+  nodes: P1 Trg dela (0.18), P1 Denar (0.25), P2 groups (0.25), P2 Trg dela (0.38). He received a revision form with only those nodes, his
+  earlier answers pre-selected and each conflict explained (`docs/decisions/vprasalnik_AHP_popravek_petar.pdf`).
+- **2026-12-14, Petar's revision (still before any ranking):** returned `docs/decisions/vprasalnik_AHP_popravek_petar_izpolnjen.pdf`, read into
+  `odgovori_petar_popravek.json`. CR after revision: P1 Trg dela 0.18 -> 0.000, P1 Denar 0.25 -> 0.033, P2 groups 0.25 -> 0.033,
+  P2 Trg dela 0.38 -> 0.033. Every matrix of both people now has CR at most 0.033; the combined matrices at most 0.033. The primary run uses
+  the revised answers; the ranking with his original answers is reported next to it.

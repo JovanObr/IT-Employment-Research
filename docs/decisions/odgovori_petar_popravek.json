@@ -1,0 +1,33 @@
+{
+ "ime": "",
+ "brez_podatkov": false,
+ "answers": {
+  "P1": {
+   "P1_trg_K1_K2": "R3",
+   "P1_trg_K1_K3": "L3",
+   "P1_trg_K2_K3": "L9",
+   "P1_denar_K4_K5": "L3",
+   "P1_denar_K4_K6": "L5",
+   "P1_denar_K5_K6": "L3"
+  },
+  "P2": {
+   "P2_root_trg_denar": "L5",
+   "P2_root_trg_okolje": "L3",
+   "P2_root_denar_okolje": "R3",
+   "P2_trg_K1_K2": "R5",
+   "P2_trg_K1_K3": "R3",
+   "P2_trg_K2_K3": "L3"
+  }
+ },
+ "missing": [],
+ "nodes": {
+  "P1": [
+   "trg",
+   "denar"
+  ],
+  "P2": [
+   "root",
+   "trg"
+  ]
+ }
+}

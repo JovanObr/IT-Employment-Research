@@ -18,11 +18,11 @@ Criteria tree (the same in all three): **Trg dela** (K1 IT employment growth, K2
 | # | Step | Who | Done when |
 |---|---|---|---|
 | 1 | Read and agree on `docs/decisions/REGISTRATION.md`; commit it (that commit is the registration) | both read, John commits | committed and pushed |
-| 2 | Fill in the questionnaire `docs/decisions/vprasalnik_AHP.pdf` **alone**, without looking at the other's answers or at metro data | both | two filled PDFs in `docs/decisions/` (`vprasalnik_AHP_john.pdf`, `vprasalnik_AHP_petar.pdf`) |
-| 3 | Read the answers into `docs/decisions/odgovori_john.json`, `odgovori_petar.json`; consistency check; anyone above CR 0.10 revises only that node | A (code), each person for their own revision | both answer files committed |
+| 2 | Fill in the questionnaire `docs/decisions/vprasalnik_AHP.pdf` **alone**, without looking at the other's answers or at metro data | both | two filled PDFs in `docs/decisions/` (`vprasalnik_AHP_jovan.pdf`, `vprasalnik_AHP_petar.pdf`) |
+| 3 | Read the answers into `docs/decisions/odgovori_jovan.json`, `odgovori_petar.json`; consistency check; anyone above CR 0.10 revises only that node | A (code), each person for their own revision | both answer files committed |
 | 4 | Code: AHP, MAUT, DEX, sensitivity, .dxi export; tests on textbook and invented data | A | `pytest` green, synthetic checks pass |
 | 5 | One real run: `python -m analysis.decision_models` -> `reports/decision_models_results.json` | A | results committed |
-| 6 | Optional check in the DEXi program: open `docs/decisions/odlocitev.dxi`, evaluate the 25 metros, compare with the code | B (Petar) | one line in `docs/STATUS.md`: same classes or the differences |
+| 6 | Optional check in the DEXi program: open `docs/decisions/odlocitev_P1.dxi` and `odlocitev_P2.dxi`, evaluate the 25 metros, compare with the code | B (Petar) | one line in `docs/STATUS.md`: same classes or the differences |
 | 7 | Notebook `notebooks/12_odlocanje_SL.ipynb`; `docs/methods/DECISION_MODELS.md` results sections | A | notebook runs end to end |
 | 8 | Presentation chapter `web/chapters/06c_kam/` (after "Kje?" and the Slovenian deep dive, before the summary): criteria tree, ranking for both personas, "change the weights yourself" (interactive), DEX next to MAUT | A writes, B reviews | `web_build --check` clean, every screen one window at 1366x768 |
 | 9 | Rehearsal with the timer | both | time known (see below) |
