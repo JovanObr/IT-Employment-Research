@@ -6,11 +6,11 @@ Vsaka hipoteza ima svoj opis: vprašanje, točni podatki in od kod, vsi koraki p
 
 | Hipoteza | Vprašanje | Odgovor | Opis metode |
 |---|---|---|---|
-| A (1. krog) | Ali je delež strokovnjakov IKT 2021-2024 v Sloveniji zrasel bolj kot v večini držav EU? | ne moremo trditi (delež je padel) | [A.md](https://github.com/JovanObr/IT-Employment-Research/blob/main/docs/methods/A.md) |
-| B (1. krog) | Ali je San Francisco po zvišanju obrestne mere izgubil IT delovna mesta v primerjavi z Austinom? | ne moremo trditi | [B.md](https://github.com/JovanObr/IT-Employment-Research/blob/main/docs/methods/B.md) |
-| A2 (2. krog) | Ali so države EU z več strokovnjaki IKT pred letom 2021 do 2024 rasle počasneje? | ne moremo trditi | [A2.md](https://github.com/JovanObr/IT-Employment-Research/blob/main/docs/methods/A2.md) |
-| F (2. krog) | Ali je bila rast IT delovnih mest 2019-2024 na zahodni obali drugačna kot na vzhodni? | ne moremo trditi | [F.md](https://github.com/JovanObr/IT-Employment-Research/blob/main/docs/methods/F.md) |
-| G (3. krog) | Ali so prosta delovna mesta v IKT v državah EU sledila domači centralni banki? | ne moremo trditi | [G.md](https://github.com/JovanObr/IT-Employment-Research/blob/main/docs/methods/G.md) |
+| A | Ali je delež strokovnjakov IKT 2021-2024 v Sloveniji zrasel bolj kot v večini držav EU? | ne moremo trditi (delež je padel) | [A.md](https://github.com/JovanObr/IT-Employment-Research/blob/main/docs/methods/A.md) |
+| B | Ali je San Francisco po zvišanju obrestne mere izgubil IT delovna mesta v primerjavi z Austinom? | ne moremo trditi | [B.md](https://github.com/JovanObr/IT-Employment-Research/blob/main/docs/methods/B.md) |
+| A2 | Ali so države EU z več strokovnjaki IKT pred letom 2021 do 2024 rasle počasneje? | ne moremo trditi | [A2.md](https://github.com/JovanObr/IT-Employment-Research/blob/main/docs/methods/A2.md) |
+| F | Ali je bila rast IT delovnih mest 2019-2024 na zahodni obali drugačna kot na vzhodni? | ne moremo trditi | [F.md](https://github.com/JovanObr/IT-Employment-Research/blob/main/docs/methods/F.md) |
+| G | Ali so prosta delovna mesta v IKT v državah EU sledila domači centralni banki? | ne moremo trditi | [G.md](https://github.com/JovanObr/IT-Employment-Research/blob/main/docs/methods/G.md) |
 
 Vnaprejšnji registraciji: [1. krog](https://github.com/JovanObr/IT-Employment-Research/blob/main/docs/hypotheses/PREREGISTRATION.md), [2. krog (A2, F)](https://github.com/JovanObr/IT-Employment-Research/blob/main/docs/hypotheses/round2/A2_F.md), [3. krog (G)](https://github.com/JovanObr/IT-Employment-Research/blob/main/docs/hypotheses/round3/G.md).
 

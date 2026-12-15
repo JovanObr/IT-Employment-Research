@@ -8,12 +8,12 @@ owner: A
 
 | | Hipoteza | Test | Odgovor |
 |---|---|---|---|
-| **E** | Podjetja odpuščanja napovedo ob četrtletnih poročilih. | napovedi ±3 delovne dni ob poročilu proti 10.000 simulacijam z naključnimi dnevi | **potrjena**: 219 namesto okoli 79 |
-| **H** | Delež zaposlenih v IT podjetjih v Sloveniji je po registru 2021-2023 zrasel, čeprav anketa kaže padec. | razlika med letoma proti 10.000 simulacijam običajnega nihanja | **potrjena**: +0,24 odstotne točke |
+| **E** | Podjetja odpuščanja napovedo ob četrtletnih poročilih. | [[monte carlo test|Monte Carlo test]] | **potrjena**: 219 namesto okoli 79 |
+| **H** | Delež zaposlenih v IT podjetjih v Sloveniji je po registru 2021-2023 zrasel, čeprav anketa kaže padec. | [[monte carlo test|Monte Carlo test]] z modelom AR(1) | **potrjena**: +0,24 odstotne točke |
 
 Obe smo zapisali, preden smo videli rezultat, in obe zdržita tudi po popravku za več testov.
 
-{{govor: Vsako [[hipoteza|hipotezo]] smo zapisali, preden smo videli rezultat, to je [[vnaprejšnja registracija]]. Tako ne moremo naknadno prilagajati vprašanja podatkom. Ti dve smo poglobili: za vsako je zapisano, kaj točno trdi, s katerim testom jo preverimo in kdaj je potrjena.}}
+{{govor: Vsako [[hipoteza|hipotezo]] smo zapisali, preden smo videli rezultat, to je [[vnaprejšnja registracija]]. Tako ne moremo naknadno prilagajati vprašanja podatkom. Ti dve smo poglobili: za vsako je zapisano, kaj točno trdi, s katerim testom jo preverimo in kdaj je potrjena. Oba testa sta Monte Carlo testa: pri E 10.000-krat prestavimo napovedi na naključne dni in štejemo, koliko jih pade ob poročila; pri H 10.000-krat simuliramo tri leta običajnega mesečnega nihanja (model AR(1)) in primerjamo razliko med letoma.}}
 
 ---
 

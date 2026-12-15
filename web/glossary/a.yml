@@ -17,3 +17,4 @@ maut: Model, ki vsak kriterij preračuna v koristnost od 0 do 1 in jih sešteje 
 dex: Model, ki namesto števil uporablja razrede (slabo, srednje, dobro) in pravila »če ... potem«; razvili so ga na Institutu Jožef Stefan (program DEXi).
 koristnost: Vrednost kriterija, preračunana na lestvico od 0 (najslabše od primerjanih mest) do 1 (najboljše).
 veto: Pravilo, po katerem ena slaba lastnost omeji skupno oceno, ne glede na to, kako dobre so druge.
+monte carlo test: Test, pri katerem rezultat primerjamo s tisočimi simulacijami sveta, v katerem učinka ni; p je delež simulacij, ki so vsaj tako skrajne kot resničnost.
